@@ -1,0 +1,6 @@
+14:13:15.620 T src/core/analysis/rnn_scorer_gbeam.cc:440 Loaded RNN model header: nce_bias=5.62844 scale=0.0176
+unk exception, 1 cps, from BOS: -6.4048
+unk exception, 2 cps, from BOS: -9.3347
+unk exception, 3 cps, from BOS: -12.2647
+dic step scores, from BOS      n=1845 min=-18.1246 p10=-12.7086 p25=-10.8060 p50=-9.1489 p75=-7.1473 p90=-6.0773 max=-1.9903
+dic step scores, from mid-chain n=1838 min=-18.6519 p10=-13.9633 p25=-11.6760 p50=-9.3347 p75=-7.3900 p90=-5.8486 max=1.0247

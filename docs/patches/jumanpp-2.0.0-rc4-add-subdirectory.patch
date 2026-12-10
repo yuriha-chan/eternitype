@@ -1,0 +1,202 @@
+# jumanpp 2.0.0-rc4 — add_subdirectory consumer integration patch
+#
+# Purpose: allow using jumanpp as an add_subdirectory() dependency from an
+# external CMake project with tests disabled:
+#     set(JPP_ENABLE_TESTS OFF CACHE BOOL "" FORCE)
+#     set(JPP_USE_PROTOBUF OFF CACHE BOOL "" FORCE)
+#     add_subdirectory(<path-to-jumanpp> jumanpp_build_dir)
+#     target_link_libraries(<your-target> jpp_core jpp_rnn)
+#
+# Changes (build system only; no C++ source changes):
+#   1. CMAKE_SOURCE_DIR -> CMAKE_CURRENT_SOURCE_DIR (top CMakeLists.txt), so
+#      module path and include dirs resolve relative to jumanpp itself.
+#   2. Quote variables in the Protobuf if() block (empty vars are an error
+#      under new-style CMake policy; consumers no longer need dummy
+#      -DProtobuf_PROTOC_EXECUTABLE/-DProtobuf_VERSION defines).
+#   3. Gate add_subdirectory(test) on JPP_ENABLE_TESTS (test/ unconditionally
+#      downloads testlm files at configure time otherwise).
+#   4. jpp_test_executable() early-returns when JPP_ENABLE_TESTS is OFF, and
+#      every reference to a target it creates is guarded by if(JPP_ENABLE_TESTS)
+#      (8 files: src/rnn, src/util, src/jumandic, src/core, src/core/{spec,
+#      analysis, training, codegen}).
+#
+# Validated: consumer project configures with cmake 4.5.1
+# (-DCMAKE_POLICY_VERSION_MINIMUM=3.5), builds all 23 targets with Ninja
+# (gcc 12.2), links jpp_core+jpp_rnn, and constructs jumanpp::core::JumanppEnv.
+#
+# Apply from the directory CONTAINING the jumanpp tree (paths below are
+# a/jumanpp/...):  patch -p1 < this-file    (or: git apply)
+--- a/jumanpp/CMakeLists.txt
++++ b/jumanpp/CMakeLists.txt
+@@ -4,7 +4,7 @@
+ include(version.cmake)
+ 
+ if(IS_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
+-    set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_SOURCE_DIR}/cmake/")
++    set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_CURRENT_SOURCE_DIR}/cmake/")
+     include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/GitUpdate.cmake)
+     include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/GitVersion.cmake)
+     set(JUMANPP_FULL_VERSION "${PROJECT_VERSION}${GIT_VERSION_STRING}")
+@@ -32,7 +32,7 @@
+     add_definitions("-D_WIN32_WINNT=0x0600") # VISTA
+ endif()
+ 
+-include_directories("${CMAKE_SOURCE_DIR}/libs")
++include_directories("${CMAKE_CURRENT_SOURCE_DIR}/libs")
+ 
+ if (NOT JPP_MAX_DIC_FIELDS)
+ set(JPP_MAX_DIC_FIELDS 16)
+@@ -60,10 +60,10 @@
+ message("Detecting protobuf... ${Protobuf_FOUND}")
+ message("protobuf library: ${Protobuf_VERSION}")
+ message("protoc binary: ${Protobuf_PROTOC_EXECUTABLE}")
+-if ((NOT EXISTS ${Protobuf_PROTOC_EXECUTABLE})
+-    OR (NOT ${Protobuf_FOUND})
+-    OR (${Protobuf_VERSION} VERSION_LESS "3.1.0")
+-    OR (NOT ${JPP_USE_PROTOBUF}))
++if ((NOT EXISTS "${Protobuf_PROTOC_EXECUTABLE}")
++    OR (NOT Protobuf_FOUND)
++    OR ("${Protobuf_VERSION}" VERSION_LESS "3.1.0")
++    OR (NOT JPP_USE_PROTOBUF))
+     set(JPP_USE_PROTOBUF OFF)
+     message("Not using Protobuf-based components")
+ else()
+@@ -72,7 +72,9 @@
+ endif()
+ 
+ add_subdirectory(libs)
+-add_subdirectory(test) #need to set variable here
++if (JPP_ENABLE_TESTS)
++    add_subdirectory(test) #need to set variable here
++endif()
+ add_subdirectory(src)
+ if (IS_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/model)
+     add_subdirectory(model)
+--- a/jumanpp/src/CMakeLists.txt
++++ b/jumanpp/src/CMakeLists.txt
+@@ -25,6 +25,9 @@
+ endfunction()
+ 
+ function(jpp_test_executable executable_name)
++    if (NOT JPP_ENABLE_TESTS)
++        return()
++    endif()
+     set(TEST_SOURCES ${ARGN})
+     add_executable(${executable_name} ${TEST_SOURCES} ${JPP_TEST_STANDALONE_HDRS} ${libs3p_catch_header})
+     target_link_libraries(${executable_name} jpp_test_catch_main_lib)
+--- a/jumanpp/src/rnn/CMakeLists.txt
++++ b/jumanpp/src/rnn/CMakeLists.txt
+@@ -7,6 +7,8 @@
+ 
+ jpp_test_executable(jpp_rnn_tests ${jpp_rnn_tests})
+ target_link_libraries(jpp_rnn jpp_util)
+-target_link_libraries(jpp_rnn_tests jpp_rnn jumanpp_rnn_legacy)
++if(JPP_ENABLE_TESTS)
++    target_link_libraries(jpp_rnn_tests jpp_rnn jumanpp_rnn_legacy)
++endif()
+ 
+ target_link_libraries(jumanpp_rnn_legacy jpp_util)
+\ No newline at end of file
+--- a/jumanpp/src/util/CMakeLists.txt
++++ b/jumanpp/src/util/CMakeLists.txt
+@@ -32,7 +32,9 @@
+ 
+ add_library(jpp_util ${jpp_util_sources} ${jpp_util_headers} ${BACKWARD_headers})
+ jpp_test_executable(jpp_util_test ${jpp_util_test_srcs} ${jpp_util_headers})
+-target_link_libraries(jpp_util_test jpp_util)
++if(JPP_ENABLE_TESTS)
++    target_link_libraries(jpp_util_test jpp_util)
++endif()
+ target_link_libraries(jpp_util ${CMAKE_THREAD_LIBS_INIT} ${BACKWARD_libs})
+ target_include_directories(jpp_util PUBLIC ${JPP_LIBS_DIR} ${JPP_SRC_DIR} ${CMAKE_CURRENT_BINARY_DIR}/cfg)
+ target_compile_features(jpp_util PUBLIC
+--- a/jumanpp/src/jumandic/CMakeLists.txt
++++ b/jumanpp/src/jumandic/CMakeLists.txt
+@@ -55,7 +55,9 @@
+ 
+ jpp_test_executable(jpp_jumandic_tests ${jumandic_tests})
+ jpp_test_executable(jpp_bug_tests ${bug_test_sources})
+-target_include_directories(jpp_jumandic_tests PRIVATE ${jpp_jumandic_cg_INCLUDE})
++if(JPP_ENABLE_TESTS)
++    target_include_directories(jpp_jumandic_tests PRIVATE ${jpp_jumandic_cg_INCLUDE})
++endif()
+ 
+ add_executable(jpp_jumandic_bootstrap main/bootstrap.cc)
+ add_executable(jumanpp_v2 main/jumanpp.cc)
+@@ -64,8 +66,10 @@
+ target_include_directories(jpp_jumandic_pathdiff PRIVATE ${jpp_jumandic_cg_INCLUDE})
+ 
+ target_link_libraries(jpp_jumandic jpp_jumandic_spec)
+-target_link_libraries(jpp_jumandic_tests jpp_jumandic jpp_core_train)
+-target_link_libraries(jpp_bug_tests jpp_jumandic jpp_core_train)
++if(JPP_ENABLE_TESTS)
++    target_link_libraries(jpp_jumandic_tests jpp_jumandic jpp_core_train)
++    target_link_libraries(jpp_bug_tests jpp_jumandic jpp_core_train)
++endif()
+ target_link_libraries(jpp_jumandic_bootstrap jpp_jumandic)
+ target_link_libraries(jumanpp_v2 jpp_jumandic)
+ target_link_libraries(jumanpp_v2_train jpp_jumandic jpp_core_train)
+--- a/jumanpp/src/core/spec/CMakeLists.txt
++++ b/jumanpp/src/core/spec/CMakeLists.txt
+@@ -34,4 +34,6 @@
+   )
+ 
+ jpp_test_executable(jpp_core_spec_tests ${core_spec_tsrc} ${libs3p_pegtl_headers})
+-target_link_libraries(jpp_core_spec_tests jpp_core)
+\ No newline at end of file
++if(JPP_ENABLE_TESTS)
++    target_link_libraries(jpp_core_spec_tests jpp_core)
++endif()
+\ No newline at end of file
+--- a/jumanpp/src/core/analysis/CMakeLists.txt
++++ b/jumanpp/src/core/analysis/CMakeLists.txt
+@@ -80,4 +80,6 @@
+ 
+ 
+ jpp_test_executable(jpp_core_analysis_tests ${core_analysis_tsrc})
+-target_link_libraries(jpp_core_analysis_tests jpp_core)
++if(JPP_ENABLE_TESTS)
++    target_link_libraries(jpp_core_analysis_tests jpp_core)
++endif()
+--- a/jumanpp/src/core/training/CMakeLists.txt
++++ b/jumanpp/src/core/training/CMakeLists.txt
+@@ -42,4 +42,6 @@
+ jpp_test_executable(jpp_core_train_tests ${core_train_tsrc})
+ 
+ target_link_libraries(jpp_core_train jpp_core)
+-target_link_libraries(jpp_core_train_tests jpp_core_train)
+\ No newline at end of file
++if(JPP_ENABLE_TESTS)
++    target_link_libraries(jpp_core_train_tests jpp_core_train)
++endif()
+\ No newline at end of file
+--- a/jumanpp/src/core/CMakeLists.txt
++++ b/jumanpp/src/core/CMakeLists.txt
+@@ -68,7 +68,9 @@
+ target_include_directories(jpp_core PUBLIC ${jpp_core_cfg_dir})
+ 
+ target_link_libraries(jpp_core PUBLIC jpp_util jpp_rnn PRIVATE pathie)
+-target_link_libraries(jpp_core_tests jpp_core jpp_core_train)
++if(JPP_ENABLE_TESTS)
++    target_link_libraries(jpp_core_tests jpp_core jpp_core_train)
++endif()
+ 
+ if (${JPP_USE_PROTOBUF})
+   target_include_directories(jpp_core PUBLIC ${Protobuf_INCLUDE_DIR} ${CMAKE_CURRENT_BINARY_DIR})
+--- a/jumanpp/src/core/codegen/CMakeLists.txt
++++ b/jumanpp/src/core/codegen/CMakeLists.txt
+@@ -31,6 +31,10 @@
+ add_library(jpp_core_codegen ${jpp_codegen_srcs} ${jpp_codegen_hdrs})
+ 
+ jpp_test_executable(jpp_codegen_tests ${jpp_codegen_tsrcs})
+-target_include_directories(jpp_codegen_tests PRIVATE ${cgtest02_INCLUDE})
++if(JPP_ENABLE_TESTS)
++    target_include_directories(jpp_codegen_tests PRIVATE ${cgtest02_INCLUDE})
++endif()
+ target_link_libraries(jpp_core_codegen jpp_core)
+-target_link_libraries(jpp_codegen_tests jpp_core_codegen)
+\ No newline at end of file
++if(JPP_ENABLE_TESTS)
++    target_link_libraries(jpp_codegen_tests jpp_core_codegen)
++endif()
+\ No newline at end of file

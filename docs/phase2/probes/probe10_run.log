@@ -1,0 +1,91 @@
+12:19:20.648 T src/core/analysis/rnn_scorer_gbeam.cc:440 Loaded RNN model header: nce_bias=5.62844 scale=0.0176
+vocab stats: total=1778692 knownHits=447214 knownMisses=1331478
+index: readings=1151411
+12:19:26.184 T src/core/analysis/rnn_scorer_gbeam.cc:440 Loaded RNN model header: nce_bias=5.62844 scale=0.0176
+12:19:26.184 T src/core/analysis/rnn_scorer_gbeam.cc:302 Making new RnnScorerGbeam, params=5.62844 -3.47481 (!) -2.92995 (!)
+
+########## input = [きょうはいしゃにいく] ##########
+  #1 きょう      dic rec=1123 base=きょう      rnnId=4104   cps=3   ours=-5.1157427 stock=-5.1157427 diff=0 OK
+  #2 は            dic rec=8878 base=は            rnnId=5      cps=1   ours=0.86072397 stock=0.86072397 diff=0 OK
+  #3 いしゃ      dic rec=251201 base=いしゃ    rnnId=59415  cps=3   ours=-15.420717 stock=-15.420717 diff=0 OK
+  #4 に            dic rec=10025 base=に           rnnId=4      cps=1   ours=-0.39882088 stock=-0.39882088 diff=0 OK
+  #5 いく         dic rec=472 base=いく          rnnId=581    cps=2   ours=-5.0748315 stock=-5.0748315 diff=0 OK
+  EOS ours=-3.7481403 stock=-3.7481403 diff=0 OK
+input result: ALL MATCH (nodes=5 dic=5 unk=0)
+
+########## input = [はし] ##########
+  #1 はし         dic rec=50038 base=はし        rnnId=16754  cps=2   ours=-10.423817 stock=-10.423817 diff=0 OK
+  EOS ours=-4.9248672 stock=-4.9248672 diff=0 OK
+input result: ALL MATCH (nodes=1 dic=1 unk=0)
+
+########## input = [ほんをよんだ] ##########
+  #1 ほん         dic rec=107403 base=ほん       rnnId=6946   cps=2   ours=-8.4544716 stock=-8.4544716 diff=0 OK
+  #2 を            dic rec=777453 base=を          rnnId=7      cps=1   ours=1.5025902 stock=1.5025902 diff=0 OK
+  #3 よんだ      dic rec=74982 base=よぶ        rnnId=7793   cps=3   ours=-7.8841777 stock=-7.8841777 diff=0 OK
+  EOS ours=-3.9701481 stock=-3.9701481 diff=0 OK
+input result: ALL MATCH (nodes=3 dic=3 unk=0)
+
+########## input = [にわにはにわにわとりがいる] ##########
+  #1 にわ         dic rec=144408 base=にわ       rnnId=20296  cps=2   ours=-12.046953 stock=-12.046953 diff=0 OK
+  #2 に            dic rec=10025 base=に           rnnId=4      cps=1   ours=-0.72057962 stock=-0.72057962 diff=0 OK
+  #3 は            dic rec=8878 base=は            rnnId=5      cps=1   ours=0.82610846 stock=0.82610846 diff=0 OK
+  #4 にわにわ   UNK resolved=11                  rnnId=11     cps=4   ours=-15.19461 stock=-15.19461 diff=0 OK
+  #5 とり         dic rec=8731 base=とり         rnnId=8290   cps=2   ours=-7.4627857 stock=-7.4627857 diff=0 OK
+  #6 が            dic rec=3635 base=が            rnnId=6      cps=1   ours=0.4381814 stock=0.4381814 diff=0 OK
+  #7 いる         dic rec=97 base=いる           rnnId=98     cps=2   ours=-1.6933949 stock=-1.6933949 diff=0 OK
+  EOS ours=-4.2077651 stock=-4.2077651 diff=0 OK
+input result: ALL MATCH (nodes=7 dic=6 unk=1)
+
+########## input = [とうきょうだいがく] ##########
+  #1 とうきょう dic rec=116713 base=とうきょう rnnId=36027  cps=5   ours=-9.5443182 stock=-9.5443182 diff=0 OK
+  #2 だいがく   dic rec=72202 base=だいがく  rnnId=42941  cps=4   ours=-8.2594748 stock=-8.2594748 diff=0 OK
+  EOS ours=-0.82551575 stock=-0.82551575 diff=0 OK
+input result: ALL MATCH (nodes=2 dic=2 unk=0)
+
+########## input = [コンピューター] ##########
+  #1 コンピューター dic rec=1370238 base=コンピューター rnnId=6075   cps=7   ours=-5.9938269 stock=-5.9938269 diff=0 OK
+  EOS ours=-4.3153429 stock=-4.3153429 diff=0 OK
+input result: ALL MATCH (nodes=1 dic=1 unk=0)
+
+########## input = [てすとようみとうろくご] ##########
+  #1 て            dic rec=70419 base=て           rnnId=724    cps=1   ours=-6.3328509 stock=-6.3328509 diff=0 OK
+  #2 す            dic rec=921 base=する          rnnId=8      cps=1   ours=-2.9389186 stock=-2.9389186 diff=0 OK
+  #3 とよ         dic rec=308038 base=とよ       rnnId=30468  cps=2   ours=-9.2856321 stock=-9.2856321 diff=0 OK
+  #4 うみ         dic rec=22020 base=うみ        rnnId=17421  cps=2   ours=-6.3061247 stock=-6.3061247 diff=0 OK
+  #5 とうろく   dic rec=235057 base=とうろく rnnId=57411  cps=4   ours=-17.347071 stock=-17.347071 diff=0 OK
+  #6 ご            dic rec=9338 base=ご            rnnId=9370   cps=1   ours=-7.8169966 stock=-7.8169966 diff=0 OK
+  EOS ours=-3.4591997 stock=-3.4591997 diff=0 OK
+input result: ALL MATCH (nodes=6 dic=6 unk=0)
+
+########## input = [医者に行った] ##########
+  #1 医者         dic rec=1346012 base=医者      rnnId=2389   cps=2   ours=-7.3196931 stock=-7.3196931 diff=0 OK
+  #2 に            dic rec=10025 base=に           rnnId=4      cps=1   ours=2.6675057 stock=2.6675057 diff=0 OK
+  #3 行った      dic rec=1257873 base=行く      rnnId=78     cps=3   ours=-1.7054861 stock=-1.7054861 diff=0 OK
+  EOS ours=-3.3476481 stock=-3.3476481 diff=0 OK
+input result: ALL MATCH (nodes=3 dic=3 unk=0)
+
+########## input = [本を読んだ] ##########
+  #1 本            dic rec=131522 base=本          rnnId=368    cps=1   ours=-5.1714568 stock=-5.1714568 diff=0 OK
+  #2 を            dic rec=777453 base=を          rnnId=7      cps=1   ours=0.15815496 stock=0.15815496 diff=0 OK
+  #3 読んだ      dic rec=1547584 base=読む      rnnId=204    cps=3   ours=-2.0767379 stock=-2.0767379 diff=0 OK
+  EOS ours=-3.1481557 stock=-3.1481557 diff=0 OK
+input result: ALL MATCH (nodes=3 dic=3 unk=0)
+
+########## input = [今日は医者に行く] ##########
+  #1 今日         dic rec=129521 base=今日       rnnId=109    cps=2   ours=-3.7590666 stock=-3.7590666 diff=0 OK
+  #2 は            dic rec=8878 base=は            rnnId=5      cps=1   ours=1.2343507 stock=1.2343507 diff=0 OK
+  #3 医者         dic rec=1346012 base=医者      rnnId=2389   cps=2   ours=-6.7200975 stock=-6.7200975 diff=0 OK
+  #4 に            dic rec=10025 base=に           rnnId=4      cps=1   ours=2.8581319 stock=2.8581319 diff=0 OK
+  #5 行く         dic rec=45008 base=行く        rnnId=78     cps=2   ours=-1.0768723 stock=-1.0768723 diff=0 OK
+  EOS ours=-3.2326236 stock=-3.2326236 diff=0 OK
+input result: ALL MATCH (nodes=5 dic=5 unk=0)
+
+########## input = [ぴぽぱぺぽをよんだ] ##########
+  #1 ぴぽぱぺぽをよんだ UNK resolved=11                  rnnId=11     cps=9   ours=-29.844357 stock=-29.844357 diff=0 OK
+  EOS ours=-2.6697848 stock=-2.6697848 diff=0 OK
+input result: ALL MATCH (nodes=1 dic=0 unk=1)
+
+########## input = [] ##########
+lattice nbnd==3 (empty/1-cp shape) — SKIP
+
+FINAL: 11 pass / 0 fail / 1 skip -> GATE DRY RUN GREEN

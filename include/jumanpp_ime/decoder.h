@@ -1,0 +1,96 @@
+// Unit 9 (Phase 3): constrained beam decoder over input positions
+// (design §10). IMPLPLAN-9 §3.
+// Design refs: §10.1 Hypothesis/backpointers, §10.2 per-position beam,
+// §10.3 width/nbest/dedup/widen, §13 ConversionOptions/Candidate,
+// §17.3 reference-decoder compatibility (test-side).
+#pragma once
+
+#include <cstdint>
+#include <string>
+#include <string_view>
+#include <vector>
+
+#include "jumanpp_ime/constraint.h"
+#include "jumanpp_ime/rnn_scorer.h"  // RnnState, RnnStepResult
+
+namespace jumanpp {
+namespace ime {
+
+// §13 conversion options. beam_width >= 1, nbest >= 0 are preconditions.
+struct ConversionOptions {
+  size_t beam_width = 64;
+  size_t nbest = 10;
+  float rnn_weight = 1.0f;     // alpha
+  float linear_weight = 0.0f;  // beta  (Phase 5 wires the linear scorer)
+  float local_weight = 1.0f;   // gamma (S_local ~ 0 in the MVP, design §3)
+};
+
+// §13 one conversion result.
+struct Candidate {
+  std::string surface;                // concatenated morpheme surfaces
+  std::vector<MorphemeId> morphemes;  // backpointer-reconstructed ids
+  float score = 0.0f;                 // final ranked total (EOS included)
+  float rnn_score = 0.0f;             // sum of per-morpheme RNN scores
+  float linear_score = 0.0f;          // 0.0 until Phase 5
+  float local_score = 0.0f;           // 0.0 until §11 wiring
+};
+
+// Unit 12 (§9 batching): one per-position scoring request — score and
+// advance from states[request.stateIdx] consuming `request.morpheme`.
+struct BatchRequest {
+  uint32_t stateIdx = 0;
+  MorphemeId morpheme = 0;
+};
+
+// The decoder's view of a morpheme-sequence scorer (§9 RnnScorer shape).
+// Production adapter wraps RnnScorer + MorphemeDictionary (Unit 10);
+// tests provide artificial LMs per §17.3. step() must be non-destructive
+// (§9) — the decoder branches repeatedly from the same state.
+class DecoderScorer {
+ public:
+  virtual ~DecoderScorer() = default;
+  virtual RnnState initialState() const = 0;
+  virtual RnnStepResult step(
+      const RnnState& from, MorphemeId morpheme) const = 0;
+  virtual float finish(const RnnState& from) const = 0;
+
+  // Unit 12 (§9 batching): one per-position scoring batch. requests[i] =
+  // (survivor state index, morpheme). Default implementation loops step()
+  // — artificial components (§17.3) keep working unchanged; the production
+  // adapter overrides with RnnScorer::stepBatch delegation.
+  virtual std::vector<RnnStepResult> stepBatch(
+      const std::vector<const RnnState*>& states,
+      const std::vector<BatchRequest>& requests) const;
+};
+
+// The decoder's view of per-morpheme surface lookup (dedup key +
+// Candidate.surface materialization). Production adapter wraps
+// MorphemeDictionary (Unit 10).
+class SurfaceLookup {
+ public:
+  virtual ~SurfaceLookup() = default;
+  virtual std::string_view surface(MorphemeId id) const = 0;
+};
+
+// §10.2 constrained beam decoder over INPUT POSITIONS. Scoped to the
+// exact-reading constraint family (§8): constraint state values are input
+// consumption positions in [0, inputLength()]. §16 constraints extend
+// this decoder in later units.
+class BeamDecoder {
+ public:
+  // Both references must outlive the decoder and every decode() call.
+  BeamDecoder(const DecoderScorer& scorer, const SurfaceLookup& surfaces);
+
+  // §10.2/§10.3. Approximate n-best — no exactness guarantee.
+  // Empty input -> exactly one (empty) candidate; no-match -> {}.
+  std::vector<Candidate> decode(
+      const Constraint& constraint,
+      const ConversionOptions& options) const;
+
+ private:
+  const DecoderScorer* scorer_;
+  const SurfaceLookup* surfaces_;
+};
+
+}  // namespace ime
+}  // namespace jumanpp

@@ -1,0 +1,93 @@
+=== input[きょうはいしゃにいく] norm[きょうはいしゃにいく] len=10 cands=10
+  #0 score=-10.696178 rnn=-7.463554 local=0.000000 syn=0/5 autocheck=1 surface=[今日は医者に行く] ids=[129521 8878 1346012 10025 45008 ]
+  #1 score=-10.716378 rnn=-7.521422 local=0.000000 syn=0/5 autocheck=1 surface=[今日歯医者に行く] ids=[129521 1281905 1346012 10025 45008 ]
+  #2 score=-10.995941 rnn=-10.282660 local=0.000000 syn=0/5 autocheck=1 surface=[今日は医者に逝く] ids=[129521 8878 1346012 10025 42743 ]
+  #3 score=-11.309235 rnn=-10.608829 local=0.000000 syn=0/5 autocheck=1 surface=[今日歯医者に逝く] ids=[129521 1281905 1346012 10025 42743 ]
+  #4 score=-12.503637 rnn=-9.246632 local=0.000000 syn=0/5 autocheck=1 surface=[きょうは医者に行く] ids=[1123 8878 1346012 10025 45008 ]
+  #5 score=-12.527786 rnn=-9.265835 local=0.000000 syn=0/6 autocheck=1 surface=[今日は言車に行く] ids=[129521 8878 537704 267610 10025 45008 ]
+  #6 score=-13.539243 rnn=-10.269842 local=0.000000 syn=0/6 autocheck=1 surface=[今日は行車に行く] ids=[129521 8878 137173 267610 10025 45008 ]
+  #7 score=-14.359135 rnn=-11.065918 local=0.000000 syn=0/6 autocheck=1 surface=[今日はい車に行く] ids=[129521 8878 58 267610 10025 45008 ]
+  #8 score=-14.411531 rnn=-11.127592 local=0.000000 syn=0/6 autocheck=1 surface=[きょうは言車に行く] ids=[1123 8878 537704 267610 10025 45008 ]
+  #9 score=-15.224248 rnn=-11.439636 local=0.000000 syn=0/5 autocheck=1 surface=[今日は医者にいく] ids=[129521 8878 1346012 10025 472 ]
+  SUMMARY allDicCandidates=10 anySynCandidates=0
+=== input[コンピューター] norm[こんぴゅーたー] len=7 cands=10
+  #0 score=-10.309170 rnn=-5.993827 local=0.000000 syn=0/1 autocheck=1 surface=[コンピューター] ids=[1370238 ]
+  #1 score=-20.084805 rnn=-16.179274 local=0.000000 syn=0/2 autocheck=1 surface=[今ピューター] ids=[73964 602714 ]
+  #2 score=-26.413555 rnn=-22.661877 local=0.000000 syn=0/2 autocheck=1 surface=[紺ピューター] ids=[1284156 602714 ]
+  #3 score=-26.913376 rnn=-23.033970 local=0.000000 syn=0/2 autocheck=1 surface=[こんピューター] ids=[48574 602714 ]
+  #4 score=-27.383053 rnn=-23.376183 local=0.000000 syn=0/2 autocheck=1 surface=[込んピューター] ids=[1410095 602714 ]
+  #5 score=-27.725121 rnn=-23.832708 local=0.000000 syn=0/3 autocheck=1 surface=[請んピューター] ids=[205872 95471 602714 ]
+  #6 score=-29.279821 rnn=-25.467710 local=0.000000 syn=0/2 autocheck=1 surface=[混んピューター] ids=[1774645 602714 ]
+  #7 score=-29.293907 rnn=-25.379427 local=0.000000 syn=0/3 autocheck=1 surface=[濃んピューター] ids=[266515 95471 602714 ]
+  #8 score=-29.824028 rnn=-25.865587 local=0.000000 syn=0/3 autocheck=1 surface=[来んピューター] ids=[37698 95471 602714 ]
+  #9 score=-30.760033 rnn=-26.848444 local=0.000000 syn=0/3 autocheck=1 surface=[凝んピューター] ids=[293146 95471 602714 ]
+  SUMMARY allDicCandidates=10 anySynCandidates=0
+=== input[はし] norm[はし] len=2 cands=10
+  #0 score=-10.852920 rnn=-7.273790 local=0.000000 syn=0/1 autocheck=1 surface=[走] ids=[255838 ]
+  #1 score=-10.998341 rnn=-8.247891 local=0.000000 syn=0/1 autocheck=1 surface=[箸] ids=[1288930 ]
+  #2 score=-11.214377 rnn=-7.480270 local=0.000000 syn=0/1 autocheck=1 surface=[橋] ids=[277588 ]
+  #3 score=-11.652719 rnn=-8.222670 local=0.000000 syn=0/2 autocheck=1 surface=[歯し] ids=[1281905 336 ]
+  #4 score=-11.874409 rnn=-8.114845 local=0.000000 syn=0/2 autocheck=1 surface=[はし] ids=[8878 336 ]
+  #5 score=-12.187393 rnn=-8.183948 local=0.000000 syn=0/1 autocheck=1 surface=[端] ids=[1338524 ]
+  #6 score=-12.626668 rnn=-9.161209 local=0.000000 syn=0/2 autocheck=1 surface=[貼し] ids=[837630 336 ]
+  #7 score=-12.675823 rnn=-9.311874 local=0.000000 syn=0/2 autocheck=1 surface=[葉し] ids=[245546 336 ]
+  #8 score=-13.066502 rnn=-9.353271 local=0.000000 syn=0/2 autocheck=1 surface=[貼紙] ids=[837630 287412 ]
+  #9 score=-13.394094 rnn=-9.757192 local=0.000000 syn=0/2 autocheck=1 surface=[葉氏] ids=[245546 155505 ]
+  SUMMARY allDicCandidates=10 anySynCandidates=0
+=== input[ほんをよんだ] norm[ほんをよんだ] len=6 cands=10
+  #0 score=-10.238195 rnn=-7.090040 local=0.000000 syn=0/3 autocheck=1 surface=[本を読んだ] ids=[131522 777453 1547584 ]
+  #1 score=-11.635516 rnn=-8.704323 local=0.000000 syn=0/3 autocheck=1 surface=[本を呼んだ] ids=[131522 777453 1707718 ]
+  #2 score=-11.868401 rnn=-8.347667 local=0.000000 syn=0/4 autocheck=1 surface=[本を呼ん出] ids=[131522 777453 1537092 83268 ]
+  #3 score=-12.845183 rnn=-9.261576 local=0.000000 syn=0/4 autocheck=1 surface=[本を読ん出] ids=[131522 777453 1641533 83268 ]
+  #4 score=-13.149693 rnn=-11.036307 local=0.000000 syn=0/3 autocheck=1 surface=[本を詠んだ] ids=[131522 777453 1618396 ]
+  #5 score=-13.521581 rnn=-10.403355 local=0.000000 syn=0/3 autocheck=1 surface=[ほんを読んだ] ids=[107403 777453 1547584 ]
+  #6 score=-14.106713 rnn=-11.155918 local=0.000000 syn=0/3 autocheck=1 surface=[ほんを呼んだ] ids=[107403 777453 1707718 ]
+  #7 score=-14.585888 rnn=-11.008340 local=0.000000 syn=0/3 autocheck=1 surface=[本をよんだ] ids=[131522 777453 74983 ]
+  #8 score=-14.888563 rnn=-11.362654 local=0.000000 syn=0/4 autocheck=1 surface=[ほんを呼ん出] ids=[107403 777453 1537092 83268 ]
+  #9 score=-15.428823 rnn=-13.338493 local=0.000000 syn=0/4 autocheck=1 surface=[本を良んだ] ids=[131522 777453 106141 5726 ]
+  SUMMARY allDicCandidates=10 anySynCandidates=0
+=== input[てすとようみとうろくご] norm[てすとようみとうろくご] len=11 cands=10
+  #0 score=-24.579002 rnn=-20.290787 local=0.000000 syn=0/5 autocheck=1 surface=[テスト用未登録後] ids=[215327 253811 256843 1354544 62972 ]
+  #1 score=-25.754257 rnn=-22.288696 local=0.000000 syn=0/5 autocheck=1 surface=[テスト用未登録５] ids=[215327 253811 256843 1354544 1279390 ]
+  #2 score=-26.118689 rnn=-24.174381 local=0.000000 syn=0/5 autocheck=1 surface=[テスト用未登録ご] ids=[215327 253811 256843 1354544 9336 ]
+  #3 score=-26.118689 rnn=-24.174381 local=0.000000 syn=0/5 autocheck=1 surface=[テスト用未登録豆油] ids=[215327 253811 256843 1354544 257808 ]
+  #4 score=-26.118689 rnn=-24.174381 local=0.000000 syn=0/5 autocheck=1 surface=[テスト用未登録5] ids=[215327 253811 256843 1354544 1249246 ]
+  #5 score=-27.513981 rnn=-23.262239 local=0.000000 syn=0/5 autocheck=1 surface=[テスト用診登録後] ids=[215327 253811 85204 1354544 62972 ]
+  #6 score=-27.513981 rnn=-23.262239 local=0.000000 syn=0/5 autocheck=1 surface=[テスト用看登録後] ids=[215327 253811 160440 1354544 62972 ]
+  #7 score=-27.902292 rnn=-24.430901 local=0.000000 syn=0/5 autocheck=1 surface=[テスト用未登録語] ids=[215327 253811 256843 1354544 595867 ]
+  #8 score=-28.380993 rnn=-24.117254 local=0.000000 syn=0/5 autocheck=1 surface=[テスト用み登録後] ids=[215327 253811 807 1354544 62972 ]
+  #9 score=-28.624109 rnn=-25.306786 local=0.000000 syn=0/5 autocheck=1 surface=[テスト用未登録五] ids=[215327 253811 256843 1354544 1377762 ]
+  SUMMARY allDicCandidates=10 anySynCandidates=0
+=== input[とうきょうだいがく] norm[とうきょうだいがく] len=9 cands=10
+  #0 score=-7.456158 rnn=-3.016830 local=0.000000 syn=0/2 autocheck=1 surface=[東京大学] ids=[259843 95180 ]
+  #1 score=-12.731915 rnn=-10.484135 local=0.000000 syn=0/3 autocheck=1 surface=[東京大楽] ids=[259843 59717 773660 ]
+  #2 score=-13.422841 rnn=-10.853259 local=0.000000 syn=0/3 autocheck=1 surface=[東京大岳] ids=[259843 59717 166042 ]
+  #3 score=-14.009991 rnn=-11.234298 local=0.000000 syn=0/2 autocheck=1 surface=[東京大學] ids=[259843 220114 ]
+  #4 score=-14.483118 rnn=-13.010893 local=0.000000 syn=0/4 autocheck=1 surface=[東京大が食] ids=[259843 59717 3635 113891 ]
+  #5 score=-14.633766 rnn=-12.211796 local=0.000000 syn=0/4 autocheck=1 surface=[東京大がく] ids=[259843 59717 3635 3392 ]
+  #6 score=-14.633766 rnn=-12.211796 local=0.000000 syn=0/4 autocheck=1 surface=[東京大が躯] ids=[259843 59717 3635 1278065 ]
+  #7 score=-15.134800 rnn=-13.245807 local=0.000000 syn=0/3 autocheck=1 surface=[東京大額] ids=[259843 59717 1234356 ]
+  #8 score=-15.346740 rnn=-11.923988 local=0.000000 syn=0/4 autocheck=1 surface=[東京大が組] ids=[259843 59717 3635 812120 ]
+  #9 score=-16.427048 rnn=-10.905563 local=0.000000 syn=0/4 autocheck=1 surface=[東京大が区] ids=[259843 59717 3635 281681 ]
+  SUMMARY allDicCandidates=10 anySynCandidates=0
+=== input[にわにはにわにわとりがいる] norm[にわにはにわにわとりがいる] len=13 cands=10
+  #0 score=-23.760494 rnn=-19.635456 local=0.000000 syn=0/8 autocheck=1 surface=[庭には二羽鶏がいる] ids=[1397277 10025 8878 1324652 245735 1343522 3635 96 ]
+  #1 score=-24.372343 rnn=-20.256834 local=0.000000 syn=0/8 autocheck=1 surface=[庭には２羽鶏がいる] ids=[1397277 10025 8878 1338459 245735 1343522 3635 96 ]
+  #2 score=-25.114769 rnn=-20.986506 local=0.000000 syn=0/9 autocheck=1 surface=[２輪には２羽鶏がいる] ids=[1338459 263793 10025 8878 1338459 245735 1343522 3635 96 ]
+  #3 score=-25.149076 rnn=-21.017067 local=0.000000 syn=0/9 autocheck=1 surface=[２輪には二羽鶏がいる] ids=[1338459 263793 10025 8878 1324652 245735 1343522 3635 96 ]
+  #4 score=-25.203758 rnn=-21.050121 local=0.000000 syn=0/7 autocheck=1 surface=[庭には庭鶏がいる] ids=[1397277 10025 8878 1397277 1343522 3635 96 ]
+  #5 score=-25.399708 rnn=-21.279305 local=0.000000 syn=0/9 autocheck=1 surface=[２羽には二羽鶏がいる] ids=[1338459 245735 10025 8878 1324652 245735 1343522 3635 96 ]
+  #6 score=-25.647034 rnn=-21.493393 local=0.000000 syn=0/8 autocheck=1 surface=[庭には２輪鶏がいる] ids=[1397277 10025 8878 1338459 263793 1343522 3635 96 ]
+  #7 score=-25.861252 rnn=-21.766964 local=0.000000 syn=0/9 autocheck=1 surface=[庭には庭に湧鳥がいる] ids=[1397277 10025 8878 1397277 10025 278909 259607 3635 96 ]
+  #8 score=-26.016800 rnn=-21.902510 local=0.000000 syn=0/9 autocheck=1 surface=[２羽には２羽鶏がいる] ids=[1338459 245735 10025 8878 1338459 245735 1343522 3635 96 ]
+  #9 score=-26.342173 rnn=-22.171328 local=0.000000 syn=0/9 autocheck=1 surface=[２輪には２輪鶏がいる] ids=[1338459 263793 10025 8878 1338459 263793 1343522 3635 96 ]
+  SUMMARY allDicCandidates=10 anySynCandidates=0
+=== input[۰۰۰] norm[۰۰۰] len=3 cands=1
+  #0 score=-30.234148 rnn=-19.214283 local=-9.000000 syn=3/3 autocheck=1 surface=[۰۰۰] ids=[1778692 1778693 1778694 ]
+  SUMMARY allDicCandidates=0 anySynCandidates=1
+=== input[] norm[] len=0 cands=1
+  #0 score=-5.479285 rnn=0.000000 local=0.000000 syn=0/0 autocheck=1 surface=[] ids=[]
+  SUMMARY allDicCandidates=1 anySynCandidates=0
+=== input[���] norm[ÿþ] len=3 cands=1
+  #0 score=-30.234148 rnn=-19.214283 local=-9.000000 syn=3/3 autocheck=1 surface=[ÿþ] ids=[1778692 1778693 1778694 ]
+  SUMMARY allDicCandidates=0 anySynCandidates=1

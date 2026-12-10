@@ -1,0 +1,17 @@
+14:53:42.529 T src/core/analysis/rnn_scorer_gbeam.cc:440 Loaded RNN model header: nce_bias=5.62844 scale=0.0176
+[setup] env+dic+rnn+vocab+index: 1517.5 ms (dic 1778692 recs, index 1151411 readings, cache loadOrBuild)
+[micro] ProductionScorer::step :    4159 ns/call (200000 calls)
+[micro] RnnScorer::step direct  :    3802 ns/call
+[micro] normalize(reading)     :     149 ns/call
+[config] beam_width=64 nbest=10 alpha=1.00 budget=800 ms/input
+input                                     cps  nbest   mean_ms    min_ms   steps/dec  fin/dec  top1
+はし                                      2     10     3.587     3.330         953       64  走
+ほんをよんだ                          6     10    17.516    16.745        4688       64  本を読んだ
+きょうはいしゃにいく             10     10    86.995    85.066       23605       64  今日は医者に行く  <-- OVER TARGET
+とうきょうだいがく                 9     10   219.800   213.786       58328      192  東京大学  <-- OVER TARGET
+コンピューター                       7     10     8.608     8.031        2279       64  コンピューター
+てすとようみとうろくご          11     10    82.105    80.672       22478       64  テスト用未登録後  <-- OVER TARGET
+にわにはにわにわとりがいる    13     10   243.807   240.734       65954      192  庭には二羽鶏がいる  <-- OVER TARGET
+きょうはいしゃにいってからほんをよんだ(long)   19     10   390.402   388.980      102826      192  今日は医者にいってから本を読んだ  <-- OVER TARGET
+…がっこうへかえってねる(long)   40      4  4889.494  4889.474     1212400      960  東京大学の大学院生はみんなで本を読んで学校へ帰って寝る  <-- OVER TARGET
+[rss] VmHWM = 822224 kB (803.0 MB)

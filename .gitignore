@@ -1,0 +1,7 @@
+# build outputs
+build/
+
+# Juman++ v2.0.0-rc4 vendored tree (302 MB tarball, 408 MB model included).
+# Restored from the pinned release tarball + our validated build-system patch;
+# see docs/SETUP.md and docs/patches/.
+third_party/jumanpp/

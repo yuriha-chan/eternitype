@@ -1,0 +1,16 @@
+14:53:21.452 T src/core/analysis/rnn_scorer_gbeam.cc:440 Loaded RNN model header: nce_bias=5.62844 scale=0.0176
+[setup] layerSize=96 vocabSize=156741 ctxLen=2 maxentOrder=3
+[N=   2] score exact 2/2 (maxAbsDiff 0.000e+00), hidden exact 2/2 -> BIT-EXACT
+[N=   2] batch    2327 ns/item, single    3392 ns/item -> speedup 1.5x
+[N=   7] score exact 7/7 (maxAbsDiff 0.000e+00), hidden exact 7/7 -> BIT-EXACT
+[N=   7] batch    1567 ns/item, single    3712 ns/item -> speedup 2.4x
+[N=  64] score exact 64/64 (maxAbsDiff 0.000e+00), hidden exact 64/64 -> BIT-EXACT
+[N=  64] batch     996 ns/item, single    3596 ns/item -> speedup 3.6x
+[N= 300] score exact 300/300 (maxAbsDiff 0.000e+00), hidden exact 300/300 -> BIT-EXACT
+[split] transition 1-row   3532 ns vs batch(N=300)    934 ns/item (3.8x)
+[split] score     1-row     67 ns vs batch(N=300)     63 ns/item (1.1x)
+[N= 300] batch    1108 ns/item, single    3539 ns/item -> speedup 3.2x
+[N=1000] score exact 1000/1000 (maxAbsDiff 0.000e+00), hidden exact 1000/1000 -> BIT-EXACT
+[N=1000] batch    1014 ns/item, single    3584 ns/item -> speedup 3.5x
+[shared-state N=64] score exact 64/64, hidden exact 64/64 -> BIT-EXACT
+VERDICT: ALL BATCH SIZES BIT-EXACT

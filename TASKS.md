@@ -1,0 +1,56 @@
+# Task Ledger — jumanpp-ime
+
+Requirements: `/workspace/design.md` (実装指示書 v0.1).
+MVP = Phase 4 per design §21. Phases 0–4 are the committed scope; 5–8 follow if feasible.
+
+Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked (see CONSULTATION.md)
+Per-unit cycle records live in `docs/phase*/WALKTHROUGH.md`, not here.
+
+## Phase 0 — Juman++ internal investigation (§5)
+- [x] Environment setup; pin Juman++ v2.0.0-rc4 (source + model) → third_party/jumanpp
+- [x] Investigations A–E (model format, dictionary access, RNN internals, linear features, stock build/runtime) — docs/phase0/REPORT-{A..E}.md
+- [x] Synthesis report — docs/PHASE0_REPORT.md (deliverable §22; modification scope = 0 upstream feature-code changes)
+
+## Phase 1 — Reading index (§6, §7)
+- [x] jpp add_subdirectory integration + validated patch artifact (docs/patches/)
+- [x] Unit 1: normalizer (§7)
+- [x] Unit 2: MorphemeDictionary enumeration (§6.1)
+- [x] Unit 3: ReadingIndex trie + prefix/exact search (§6.2)
+- [x] Unit 4: index serialization + cache identity (§6.2)
+
+## Phase 2 — RNN adapter (§9)
+- [x] Unit 5: RnnScorer::load + buildVocabMap
+- [x] Unit 6: state/step/finish + resolveUnknownId
+- [x] Unit 7: §17.2 score-compat gate vs stock (MANDATORY) — bit-exact, satisfied
+
+## Phase 3 — Constrained search (§8, §10, §11)
+- [x] Unit 8: ExactReadingConstraint (§8)
+- [x] Unit 9: beam decoder over input positions (§10, §17.3 oracle folded into tests)
+- [x] Unit 10: production adapters (scorer/surfaces over live components)
+- [x] Unit 11: unknown-word fallback + configurable penalty (§11; C-4 resolved as composite constraint)
+
+## Phase 4 — N-best + CLI (§13, §14) → MVP — COMPLETE 2026-12-10
+- [x] §9 memoization/perf measurement — docs/phase4/PERF_MEASUREMENT.md (batching bit-exact, 3.5×; widen multiplier identified)
+- [x] Unit 12: perf — batched step seam (RnnScorer::stepBatch + default DecoderScorer::stepBatch + ProductionScorer override + BeamDecoder per-position batching) + widen stop-rule — plan docs/phase4/IMPLPLAN-12-batched-step.md; F5 post numbers in docs/phase4/PERF_MEASUREMENT.md (§17.4 short inputs ≤36 ms)
+- [x] Unit 13: ConversionEngine public API (§13) + §17.4 conversion tests — IMPLPLAN-13; 17/17 green, ctest 12/12; cycle in docs/phase4/WALKTHROUGH.md
+- [x] Unit 14: CLI jumanpp-ime (§14) + engine-only RSS script — IMPLPLAN-14; 13/13 green, ctest 13/13; peak RSS 545.5 MB (PERF_MEASUREMENT §F6)
+
+## Phase 5 — Linear model integration (§12)
+- [ ] Phase A: re-ranking scorer on fixed sequences
+- [ ] Phase B: incremental search-time features (if feasible)
+- [ ] A/B/C model comparison harness (§18)
+
+## Phase 6 — Context (§15)
+- [ ] ConversionSession: commit-driven state carryover, EOS handling
+
+## Phase 7 — Prediction (§16.1)
+- [ ] PrefixReadingConstraint with generation limits
+
+## Phase 8 — Error correction (§16.2)
+- [ ] FuzzyReadingConstraint with edit-distance state + penalties
+
+## Cross-cutting
+- [ ] Evaluation scripts (§18): accuracy/CER/oracle/latency/RSS, beam sweep
+- [ ] Benchmark scripts (§19)
+- [ ] README with build/run instructions (§22)
+- [ ] License record (§22)

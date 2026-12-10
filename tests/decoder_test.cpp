@@ -1,0 +1,983 @@
+// Unit 9 (Phase 3): beam decoder tests (§10, §13 types, §17.3 fakes).
+// IMPLPLAN-9 §6 is the binding case matrix (C1–C14). ALL-FAKE: no model
+// loading, no JumanppEnv, no ReadingIndex — every expectation is arithmetic
+// from the IMPLPLAN-9 §5 fake universes, evaluated in the §2.3 op order.
+#include <catch.hpp>
+
+#include "jumanpp_ime/constraint.h"
+#include "jumanpp_ime/decoder.h"
+#include "jumanpp_ime/rnn_scorer.h"
+
+#include <cstddef>
+#include <cstdint>
+#include <map>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
+
+#include "exhaustive_decoder.hpp"
+
+namespace {
+
+using jumanpp::ime::BatchRequest;
+using jumanpp::ime::BeamDecoder;
+using jumanpp::ime::Candidate;
+using jumanpp::ime::Constraint;
+using jumanpp::ime::ConstraintState;
+using jumanpp::ime::ConversionOptions;
+using jumanpp::ime::DecoderScorer;
+using jumanpp::ime::MorphemeId;
+using jumanpp::ime::RnnState;
+using jumanpp::ime::RnnStepResult;
+using jumanpp::ime::SurfaceLookup;
+using jumanpp::ime::Transition;
+
+struct FakeScorer final : DecoderScorer {
+  std::map<std::pair<int32_t, MorphemeId>, float> pairScore;
+  std::map<MorphemeId, float> stepScore;
+  std::map<int32_t, float> finishScore;
+  float localScore = 0.0f;
+
+  RnnState initialState() const override { return RnnState{}; }
+
+  RnnStepResult step(const RnnState& from, MorphemeId morpheme) const override {
+    RnnStepResult result;
+    const auto pair = pairScore.find({from.lastId, morpheme});
+    if (pair != pairScore.end()) {
+      result.score = pair->second;
+    } else {
+      const auto single = stepScore.find(morpheme);
+      if (single != stepScore.end()) {
+        result.score = single->second;
+      }
+    }
+    result.state.hidden = from.hidden;
+    result.state.lastId = static_cast<int32_t>(morpheme);
+    result.local_score = localScore;
+    return result;
+  }
+
+  float finish(const RnnState& from) const override {
+    const auto it = finishScore.find(from.lastId);
+    return it == finishScore.end() ? 0.0f : it->second;
+  }
+};
+
+// Unit 12 (§9 batching): the FakeScorer family member with an explicit
+// stepBatch override. It serves the same pair tables through either entry
+// point and records which path the decoder took.
+struct BatchFakeScorer final : DecoderScorer {
+  std::map<std::pair<int32_t, MorphemeId>, float> pairScore;
+  std::map<MorphemeId, float> stepScore;
+  std::map<int32_t, float> finishScore;
+  float localScore = 0.0f;
+  mutable size_t batchCalls = 0;
+  mutable size_t stepCalls = 0;
+
+  RnnState initialState() const override { return RnnState{}; }
+
+  RnnStepResult scored(const RnnState& from, MorphemeId morpheme) const {
+    RnnStepResult result;
+    const auto pair = pairScore.find({from.lastId, morpheme});
+    if (pair != pairScore.end()) {
+      result.score = pair->second;
+    } else {
+      const auto single = stepScore.find(morpheme);
+      if (single != stepScore.end()) {
+        result.score = single->second;
+      }
+    }
+    result.state.hidden = from.hidden;
+    result.state.lastId = static_cast<int32_t>(morpheme);
+    result.local_score = localScore;
+    return result;
+  }
+
+  RnnStepResult step(const RnnState& from, MorphemeId morpheme) const override {
+    ++stepCalls;
+    return scored(from, morpheme);
+  }
+
+  std::vector<RnnStepResult> stepBatch(
+      const std::vector<const RnnState*>& states,
+      const std::vector<BatchRequest>& requests) const override {
+    ++batchCalls;
+    std::vector<RnnStepResult> out;
+    out.reserve(requests.size());
+    for (const BatchRequest& request : requests) {
+      const RnnState* from = states[request.stateIdx];
+      out.push_back(from == nullptr ? RnnStepResult{}
+                                    : scored(*from, request.morpheme));
+    }
+    return out;
+  }
+
+  float finish(const RnnState& from) const override {
+    const auto it = finishScore.find(from.lastId);
+    return it == finishScore.end() ? 0.0f : it->second;
+  }
+};
+
+struct FakeSurfaces final : SurfaceLookup {
+  std::map<MorphemeId, std::string> byId;
+
+  std::string_view surface(MorphemeId id) const override {
+    const auto it = byId.find(id);
+    if (it == byId.end()) {
+      return std::string_view{};
+    }
+    return std::string_view{it->second};
+  }
+};
+
+struct FakeConstraint final : Constraint {
+  size_t length = 0;
+  std::map<uint64_t, std::vector<Transition>> transitions;
+  uint64_t acceptValue = 0;
+  mutable size_t expandCalls = 0;
+
+  ConstraintState initial() const override { return ConstraintState{0}; }
+
+  std::vector<Transition> expand(const ConstraintState& state) const override {
+    ++expandCalls;
+    const auto it = transitions.find(state.value);
+    if (it == transitions.end()) {
+      return {};
+    }
+    return it->second;
+  }
+
+  bool accepting(const ConstraintState& state) const override {
+    return state.value == acceptValue;
+  }
+
+  size_t inputLength() const override { return length; }
+};
+
+Transition edge(MorphemeId morpheme, uint64_t next, float penalty = 0.0f) {
+  return Transition{morpheme, ConstraintState{next}, penalty};
+}
+
+ConversionOptions oracleOptions(size_t nbest) {
+  ConversionOptions options;
+  options.nbest = nbest;
+  return options;
+}
+
+}  // namespace
+
+TEST_CASE("Unit9 case 1: empty input yields exactly one empty candidate",
+          "[decoder]") {
+  const float finish0 = 0.75f;
+
+  FakeScorer scorer;
+  scorer.finishScore[0] = finish0;
+
+  FakeSurfaces surfaces;
+
+  FakeConstraint constraint;
+  constraint.length = 0;
+  constraint.acceptValue = 0;
+
+  const BeamDecoder decoder(scorer, surfaces);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, ConversionOptions{});
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].surface.empty());
+  CHECK(result[0].morphemes.empty());
+  CHECK(result[0].score == 1.0f * finish0);
+  CHECK(result[0].rnn_score == 0.0f);
+  CHECK(result[0].linear_score == 0.0f);
+  CHECK(result[0].local_score == 0.0f);
+}
+
+TEST_CASE("Unit9 case 2: single chain scores and reconstructs backpointers",
+          "[decoder]") {
+  const MorphemeId m1 = 1;
+  const MorphemeId m2 = 2;
+  const MorphemeId m3 = 3;
+
+  FakeScorer scorer;
+  scorer.stepScore[m1] = 1.5f;
+  scorer.stepScore[m2] = -0.25f;
+  scorer.stepScore[m3] = 2.0f;
+  scorer.finishScore[static_cast<int32_t>(m3)] = -0.5f;
+
+  FakeSurfaces surfaces;
+  surfaces.byId[m1] = "き";
+  surfaces.byId[m2] = "ょう";
+  surfaces.byId[m3] = "は";
+
+  FakeConstraint constraint;
+  constraint.length = 3;
+  constraint.acceptValue = 3;
+  constraint.transitions[0] = {edge(m1, 1)};
+  constraint.transitions[1] = {edge(m2, 2)};
+  constraint.transitions[2] = {edge(m3, 3)};
+
+  const BeamDecoder decoder(scorer, surfaces);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, ConversionOptions{});
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].morphemes == std::vector<MorphemeId>{m1, m2, m3});
+  CHECK(result[0].surface == "きょうは");
+  CHECK(result[0].score == (((0.0f + 1.0f * 1.5f) + 1.0f * (-0.25f)) +
+                            1.0f * 2.0f) +
+                               1.0f * (-0.5f));
+  CHECK(result[0].rnn_score == (1.5f + (-0.25f)) + 2.0f);
+  CHECK(result[0].linear_score == 0.0f);
+  CHECK(result[0].local_score == 0.0f);
+}
+
+TEST_CASE("Unit9 case 3: branch competition ranks by total score",
+          "[decoder]") {
+  const MorphemeId mA = 7;
+  const MorphemeId mB = 8;
+
+  FakeScorer scorer;
+  scorer.stepScore[mA] = 0.5f;
+  scorer.stepScore[mB] = 1.5f;
+  scorer.finishScore[static_cast<int32_t>(mA)] = -0.7f;
+  scorer.finishScore[static_cast<int32_t>(mB)] = -0.8f;
+
+  FakeSurfaces surfaces;
+  surfaces.byId[mA] = "あ";
+  surfaces.byId[mB] = "い";
+
+  FakeConstraint constraint;
+  constraint.length = 1;
+  constraint.acceptValue = 1;
+  constraint.transitions[0] = {edge(mA, 1), edge(mB, 1)};
+
+  const BeamDecoder decoder(scorer, surfaces);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, ConversionOptions{});
+
+  REQUIRE(result.size() == 2);
+  CHECK(result[0].morphemes == std::vector<MorphemeId>{mB});
+  CHECK(result[0].surface == "い");
+  CHECK(result[0].score == (0.0f + 1.0f * 1.5f) + 1.0f * (-0.8f));
+  CHECK(result[1].morphemes == std::vector<MorphemeId>{mA});
+  CHECK(result[1].surface == "あ");
+  CHECK(result[1].score == (0.0f + 1.0f * 0.5f) + 1.0f * (-0.7f));
+}
+
+TEST_CASE("Unit9 case 4: width-1 pruning exposes the beam trap", "[decoder]") {
+  const MorphemeId mA = 10;
+  const MorphemeId mB = 11;
+  const MorphemeId mEnd = 12;
+
+  FakeScorer scorer;
+  scorer.stepScore[mA] = 5.0f;
+  scorer.stepScore[mB] = 1.0f;
+  scorer.pairScore[std::make_pair(static_cast<int32_t>(mA), mEnd)] = 0.2f;
+  scorer.pairScore[std::make_pair(static_cast<int32_t>(mB), mEnd)] = 9.0f;
+  scorer.finishScore[static_cast<int32_t>(mEnd)] = -0.6f;
+
+  FakeSurfaces surfaces;
+  surfaces.byId[mA] = "A";
+  surfaces.byId[mB] = "B";
+  surfaces.byId[mEnd] = "E";
+
+  FakeConstraint constraint;
+  constraint.length = 2;
+  constraint.acceptValue = 2;
+  constraint.transitions[0] = {edge(mA, 1), edge(mB, 1)};
+  constraint.transitions[1] = {edge(mEnd, 2)};
+
+  const BeamDecoder decoder(scorer, surfaces);
+
+  ConversionOptions narrow;
+  narrow.beam_width = 1;
+  narrow.nbest = 1;
+  const std::vector<Candidate> narrowResult =
+      decoder.decode(constraint, narrow);
+
+  REQUIRE(narrowResult.size() == 1);
+  CHECK(narrowResult[0].morphemes == std::vector<MorphemeId>{mA, mEnd});
+  CHECK(narrowResult[0].surface == "AE");
+  CHECK(narrowResult[0].score == ((0.0f + 1.0f * 5.0f) + 1.0f * 0.2f) +
+                                      1.0f * (-0.6f));
+
+  ConversionOptions wide;
+  wide.beam_width = 8;
+  const std::vector<Candidate> wideResult = decoder.decode(constraint, wide);
+
+  REQUIRE(wideResult.size() == 2);
+  CHECK(wideResult[0].morphemes == std::vector<MorphemeId>{mB, mEnd});
+  CHECK(wideResult[0].surface == "BE");
+  CHECK(wideResult[0].score == ((0.0f + 1.0f * 1.0f) + 1.0f * 9.0f) +
+                                    1.0f * (-0.6f));
+  CHECK(wideResult[1].morphemes == std::vector<MorphemeId>{mA, mEnd});
+  CHECK(wideResult[1].surface == "AE");
+  CHECK(wideResult[1].score == ((0.0f + 1.0f * 5.0f) + 1.0f * 0.2f) +
+                                    1.0f * (-0.6f));
+}
+
+TEST_CASE("Unit9 case 5: identical surfaces keep the best sequence",
+          "[decoder]") {
+  const MorphemeId mA = 20;
+  const MorphemeId mB = 21;
+  const MorphemeId mEnd = 22;
+
+  FakeScorer scorer;
+  scorer.stepScore[mA] = 2.0f;
+  scorer.stepScore[mB] = 1.0f;
+  scorer.stepScore[mEnd] = 0.1f;
+
+  FakeSurfaces surfaces;
+  surfaces.byId[mA] = "か";
+  surfaces.byId[mB] = "か";
+  surfaces.byId[mEnd] = "く";
+
+  FakeConstraint constraint;
+  constraint.length = 2;
+  constraint.acceptValue = 2;
+  constraint.transitions[0] = {edge(mA, 1), edge(mB, 1)};
+  constraint.transitions[1] = {edge(mEnd, 2)};
+
+  const BeamDecoder decoder(scorer, surfaces);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, ConversionOptions{});
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].surface == "かく");
+  CHECK(result[0].morphemes == std::vector<MorphemeId>{mA, mEnd});
+  CHECK(result[0].score == ((0.0f + 1.0f * 2.0f) + 1.0f * 0.1f) +
+                                1.0f * 0.0f);
+}
+
+TEST_CASE("Unit9 case 6: widening on a starved nbest recovers a unique surface",
+          "[decoder]") {
+  const MorphemeId mX1 = 30;
+  const MorphemeId mX2 = 31;
+  const MorphemeId mY = 32;
+
+  FakeScorer scorer;
+  scorer.stepScore[mX1] = 3.0f;
+  scorer.stepScore[mX2] = 2.9f;
+  scorer.stepScore[mY] = 1.0f;
+
+  FakeSurfaces surfaces;
+  surfaces.byId[mX1] = "S";
+  surfaces.byId[mX2] = "S";
+  surfaces.byId[mY] = "T";
+
+  FakeConstraint constraint;
+  constraint.length = 2;
+  constraint.acceptValue = 2;
+  constraint.transitions[0] = {edge(mX1, 2), edge(mX2, 2), edge(mY, 2)};
+
+  const BeamDecoder decoder(scorer, surfaces);
+
+  ConversionOptions options;
+  options.beam_width = 2;
+  options.nbest = 2;
+  const std::vector<Candidate> result = decoder.decode(constraint, options);
+
+  REQUIRE(result.size() == 2);
+  CHECK(result[0].surface == "S");
+  CHECK(result[0].morphemes == std::vector<MorphemeId>{mX1});
+  CHECK(result[0].score == (0.0f + 1.0f * 3.0f) + 1.0f * 0.0f);
+  CHECK(result[1].surface == "T");
+  CHECK(result[1].morphemes == std::vector<MorphemeId>{mY});
+  CHECK(result[1].score == (0.0f + 1.0f * 1.0f) + 1.0f * 0.0f);
+}
+
+TEST_CASE("Unit9 case 7: EOS score decides an equal-total ranking",
+          "[decoder]") {
+  const MorphemeId mA = 7;
+  const MorphemeId mB = 8;
+
+  FakeScorer scorer;
+  scorer.stepScore[mA] = 1.0f;
+  scorer.stepScore[mB] = 1.0f;
+  scorer.finishScore[static_cast<int32_t>(mA)] = 0.3f;
+  scorer.finishScore[static_cast<int32_t>(mB)] = -0.3f;
+
+  FakeSurfaces surfaces;
+  surfaces.byId[mA] = "A";
+  surfaces.byId[mB] = "B";
+
+  FakeConstraint constraint;
+  constraint.length = 1;
+  constraint.acceptValue = 1;
+  constraint.transitions[0] = {edge(mA, 1), edge(mB, 1)};
+
+  const BeamDecoder decoder(scorer, surfaces);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, ConversionOptions{});
+
+  REQUIRE(result.size() == 2);
+  CHECK(result[0].morphemes == std::vector<MorphemeId>{mA});
+  CHECK(result[0].score == (0.0f + 1.0f * 1.0f) + 1.0f * 0.3f);
+  CHECK(result[1].morphemes == std::vector<MorphemeId>{mB});
+  CHECK(result[1].score == (0.0f + 1.0f * 1.0f) + 1.0f * (-0.3f));
+}
+
+TEST_CASE("Unit9 case 8: rnn_weight scales every RNN contribution",
+          "[decoder]") {
+  const MorphemeId m1 = 1;
+  const MorphemeId m2 = 2;
+  const MorphemeId m3 = 3;
+
+  FakeScorer scorer;
+  scorer.stepScore[m1] = 1.5f;
+  scorer.stepScore[m2] = -0.25f;
+  scorer.stepScore[m3] = 2.0f;
+  scorer.finishScore[static_cast<int32_t>(m3)] = -0.5f;
+
+  FakeSurfaces surfaces;
+  surfaces.byId[m1] = "き";
+  surfaces.byId[m2] = "ょう";
+  surfaces.byId[m3] = "は";
+
+  FakeConstraint constraint;
+  constraint.length = 3;
+  constraint.acceptValue = 3;
+  constraint.transitions[0] = {edge(m1, 1)};
+  constraint.transitions[1] = {edge(m2, 2)};
+  constraint.transitions[2] = {edge(m3, 3)};
+
+  const BeamDecoder decoder(scorer, surfaces);
+
+  ConversionOptions options;
+  options.rnn_weight = 3.0f;
+  const std::vector<Candidate> result = decoder.decode(constraint, options);
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].score ==
+        ((3.0f * 1.5f + 3.0f * (-0.25f)) + 3.0f * 2.0f) + 3.0f * (-0.5f));
+  CHECK(result[0].rnn_score == (1.5f + (-0.25f)) + 2.0f);
+}
+
+TEST_CASE("Unit9 case 9: transition penalty is subtracted in op order",
+          "[decoder]") {
+  const MorphemeId m1 = 1;
+  const MorphemeId m2 = 2;
+  const MorphemeId m3 = 3;
+
+  FakeScorer scorer;
+  scorer.stepScore[m1] = 1.5f;
+  scorer.stepScore[m2] = -0.25f;
+  scorer.stepScore[m3] = 2.0f;
+  scorer.finishScore[static_cast<int32_t>(m3)] = -0.5f;
+
+  FakeSurfaces surfaces;
+  surfaces.byId[m1] = "き";
+  surfaces.byId[m2] = "ょう";
+  surfaces.byId[m3] = "は";
+
+  FakeConstraint constraint;
+  constraint.length = 3;
+  constraint.acceptValue = 3;
+  constraint.transitions[0] = {edge(m1, 1)};
+  constraint.transitions[1] = {edge(m2, 2, 2.5f)};
+  constraint.transitions[2] = {edge(m3, 3)};
+
+  const BeamDecoder decoder(scorer, surfaces);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, ConversionOptions{});
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].score == (((((0.0f + 1.0f * 1.5f) + 1.0f * (-0.25f)) -
+                               2.5f) +
+                              1.0f * 2.0f) +
+                             1.0f * (-0.5f)));
+  CHECK(result[0].rnn_score == (1.5f + (-0.25f)) + 2.0f);
+}
+
+TEST_CASE("Unit9 case 10: long chain reconstructs surface and morphemes",
+          "[decoder]") {
+  const MorphemeId ids[] = {21, 22, 23, 24, 25, 26};
+  const char* const surfacesJa[] = {"あ", "い", "う", "え", "お", "か"};
+
+  FakeScorer scorer;
+  for (const MorphemeId id : ids) {
+    scorer.stepScore[id] = 0.1f;
+  }
+  scorer.finishScore[static_cast<int32_t>(ids[5])] = -0.3f;
+
+  FakeSurfaces surfaces;
+  for (size_t i = 0; i < 6; ++i) {
+    surfaces.byId[ids[i]] = surfacesJa[i];
+  }
+
+  FakeConstraint constraint;
+  constraint.length = 6;
+  constraint.acceptValue = 6;
+  for (size_t i = 0; i < 6; ++i) {
+    constraint.transitions[static_cast<uint64_t>(i)] = {
+        edge(ids[i], static_cast<uint64_t>(i) + 1)};
+  }
+
+  const BeamDecoder decoder(scorer, surfaces);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, ConversionOptions{});
+
+  const float expectedRnn =
+      ((((0.1f + 0.1f) + 0.1f) + 0.1f) + 0.1f) + 0.1f;
+  const float expectedScore = expectedRnn + 1.0f * (-0.3f);
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].surface == "あいうえおか");
+  CHECK(result[0].morphemes ==
+        std::vector<MorphemeId>{ids[0], ids[1], ids[2], ids[3], ids[4],
+                                ids[5]});
+  CHECK(result[0].rnn_score == expectedRnn);
+  CHECK(result[0].score == expectedScore);
+}
+
+TEST_CASE("Unit9 case 11: no reachable completion yields no candidates",
+          "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+
+  FakeConstraint constraint;
+  constraint.length = 3;
+  constraint.acceptValue = 3;
+
+  const BeamDecoder decoder(scorer, surfaces);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, ConversionOptions{});
+
+  CHECK(result.empty());
+}
+
+TEST_CASE("Unit9 case 12: wide beam equals the exhaustive reference",
+          "[decoder]") {
+  const MorphemeId a1 = 101;
+  const MorphemeId a2 = 102;
+  const MorphemeId a3 = 103;
+  const MorphemeId b1 = 111;
+  const MorphemeId b2 = 112;
+  const MorphemeId c1 = 121;
+  const MorphemeId c2 = 122;
+  const MorphemeId d1 = 131;
+  const MorphemeId d2 = 132;
+
+  FakeScorer scorer;
+  scorer.stepScore[a1] = 1.0f;
+  scorer.stepScore[a2] = 0.8f;
+  scorer.stepScore[a3] = 0.5f;
+  scorer.stepScore[b1] = 1.2f;
+  scorer.stepScore[b2] = 0.4f;
+  scorer.stepScore[c1] = 0.9f;
+  scorer.stepScore[c2] = 0.3f;
+  scorer.stepScore[d1] = 0.7f;
+  scorer.stepScore[d2] = 1.1f;
+
+  FakeSurfaces surfaces;
+  surfaces.byId[a1] = "a1";
+  surfaces.byId[a2] = "a2";
+  surfaces.byId[a3] = "a3";
+  surfaces.byId[b1] = "b1";
+  surfaces.byId[b2] = "b2";
+  surfaces.byId[c1] = "c1";
+  surfaces.byId[c2] = "c2";
+  surfaces.byId[d1] = "終";
+  surfaces.byId[d2] = "終";
+
+  FakeConstraint constraint;
+  constraint.length = 4;
+  constraint.acceptValue = 4;
+  constraint.transitions[0] = {edge(a1, 1), edge(a2, 1), edge(a3, 1)};
+  constraint.transitions[1] = {edge(b1, 2), edge(b2, 2)};
+  constraint.transitions[2] = {edge(c1, 3), edge(c2, 3)};
+  constraint.transitions[3] = {edge(d1, 4), edge(d2, 4)};
+
+  const BeamDecoder decoder(scorer, surfaces);
+
+  ConversionOptions options;
+  options.beam_width = 512;
+  options.nbest = 10;
+  const std::vector<Candidate> beamResult = decoder.decode(constraint, options);
+  const std::vector<Candidate> expected =
+      jumanpp::ime::test::exhaustiveDecode(constraint, scorer, surfaces,
+                                           options);
+
+  INFO("beam size: " << beamResult.size() << " oracle size: "
+                     << expected.size());
+  REQUIRE(beamResult.size() == expected.size());
+  for (size_t i = 0; i < expected.size(); ++i) {
+    INFO("rank: " << i);
+    CHECK(beamResult[i].surface == expected[i].surface);
+    CHECK(beamResult[i].morphemes == expected[i].morphemes);
+    CHECK(beamResult[i].score == expected[i].score);
+    CHECK(beamResult[i].rnn_score == expected[i].rnn_score);
+  }
+}
+
+TEST_CASE("Unit9 case 13: pruned results stay valid against the exhaustive map",
+          "[decoder]") {
+  const MorphemeId a1 = 101;
+  const MorphemeId a2 = 102;
+  const MorphemeId a3 = 103;
+  const MorphemeId b1 = 111;
+  const MorphemeId b2 = 112;
+  const MorphemeId c1 = 121;
+  const MorphemeId c2 = 122;
+  const MorphemeId d1 = 131;
+  const MorphemeId d2 = 132;
+
+  FakeScorer scorer;
+  scorer.stepScore[a1] = 1.0f;
+  scorer.stepScore[a2] = 0.8f;
+  scorer.stepScore[a3] = 0.5f;
+  scorer.stepScore[b1] = 1.2f;
+  scorer.stepScore[b2] = 0.4f;
+  scorer.stepScore[c1] = 0.9f;
+  scorer.stepScore[c2] = 0.3f;
+  scorer.stepScore[d1] = 0.7f;
+  scorer.stepScore[d2] = 1.1f;
+
+  FakeSurfaces surfaces;
+  surfaces.byId[a1] = "a1";
+  surfaces.byId[a2] = "a2";
+  surfaces.byId[a3] = "a3";
+  surfaces.byId[b1] = "b1";
+  surfaces.byId[b2] = "b2";
+  surfaces.byId[c1] = "c1";
+  surfaces.byId[c2] = "c2";
+  surfaces.byId[d1] = "終";
+  surfaces.byId[d2] = "終";
+
+  FakeConstraint constraint;
+  constraint.length = 4;
+  constraint.acceptValue = 4;
+  constraint.transitions[0] = {edge(a1, 1), edge(a2, 1), edge(a3, 1)};
+  constraint.transitions[1] = {edge(b1, 2), edge(b2, 2)};
+  constraint.transitions[2] = {edge(c1, 3), edge(c2, 3)};
+  constraint.transitions[3] = {edge(d1, 4), edge(d2, 4)};
+
+  const BeamDecoder decoder(scorer, surfaces);
+
+  ConversionOptions options;
+  options.beam_width = 2;
+  options.nbest = 10;
+  const std::vector<Candidate> result = decoder.decode(constraint, options);
+
+  REQUIRE(result.size() > 0);
+  CHECK(result.size() <= 10);
+  for (size_t i = 0; i < result.size(); ++i) {
+    for (size_t j = i + 1; j < result.size(); ++j) {
+      INFO("surfaces at " << i << " and " << j);
+      CHECK(result[i].surface != result[j].surface);
+    }
+  }
+
+  const std::vector<Candidate> ranked =
+      jumanpp::ime::test::exhaustiveDecode(constraint, scorer, surfaces,
+                                           oracleOptions(1000));
+  for (const Candidate& candidate : result) {
+    const Candidate* found = nullptr;
+    for (const Candidate& reference : ranked) {
+      if (reference.morphemes == candidate.morphemes) {
+        found = &reference;
+        break;
+      }
+    }
+    INFO("candidate surface: " << candidate.surface);
+    REQUIRE(found != nullptr);
+    CHECK(found->score == candidate.score);
+    CHECK(found->surface == candidate.surface);
+    CHECK(found->rnn_score == candidate.rnn_score);
+  }
+}
+
+TEST_CASE("Unit9 case 14: repeated decoding is deterministic and "
+          "non-destructive",
+          "[decoder]") {
+  const MorphemeId m1 = 1;
+  const MorphemeId m2 = 2;
+  const MorphemeId m3 = 3;
+
+  FakeScorer scorer;
+  scorer.stepScore[m1] = 1.5f;
+  scorer.stepScore[m2] = -0.25f;
+  scorer.stepScore[m3] = 2.0f;
+  scorer.finishScore[static_cast<int32_t>(m3)] = -0.5f;
+
+  FakeSurfaces surfaces;
+  surfaces.byId[m1] = "き";
+  surfaces.byId[m2] = "ょう";
+  surfaces.byId[m3] = "は";
+
+  FakeConstraint constraint;
+  constraint.length = 3;
+  constraint.acceptValue = 3;
+  constraint.transitions[0] = {edge(m1, 1)};
+  constraint.transitions[1] = {edge(m2, 2)};
+  constraint.transitions[2] = {edge(m3, 3)};
+
+  const BeamDecoder decoder(scorer, surfaces);
+  const ConversionOptions options;
+
+  const std::vector<Candidate> first = decoder.decode(constraint, options);
+  const std::vector<Candidate> second = decoder.decode(constraint, options);
+
+  REQUIRE(first.size() == 1);
+  REQUIRE(second.size() == 1);
+  CHECK(first[0].surface == second[0].surface);
+  CHECK(first[0].morphemes == second[0].morphemes);
+  CHECK(first[0].score == second[0].score);
+  CHECK(first[0].rnn_score == second[0].rnn_score);
+  CHECK(first[0].linear_score == second[0].linear_score);
+  CHECK(first[0].local_score == second[0].local_score);
+}
+
+TEST_CASE("Unit11 case D-C15: local score accumulates and gamma scales the "
+          "total", "[decoder]") {
+  const MorphemeId m1 = 1;
+  const MorphemeId m2 = 2;
+  const MorphemeId m3 = 3;
+
+  FakeScorer scorer;
+  scorer.localScore = 1.0f;
+  scorer.stepScore[m1] = 1.5f;
+  scorer.stepScore[m2] = -0.25f;
+  scorer.stepScore[m3] = 2.0f;
+  scorer.finishScore[static_cast<int32_t>(m3)] = -0.5f;
+
+  FakeSurfaces surfaces;
+  surfaces.byId[m1] = "き";
+  surfaces.byId[m2] = "ょう";
+  surfaces.byId[m3] = "は";
+
+  FakeConstraint constraint;
+  constraint.length = 3;
+  constraint.acceptValue = 3;
+  constraint.transitions[0] = {edge(m1, 1)};
+  constraint.transitions[1] = {edge(m2, 2)};
+  constraint.transitions[2] = {edge(m3, 3)};
+
+  const BeamDecoder decoder(scorer, surfaces);
+
+  ConversionOptions options;
+  options.local_weight = 2.0f;
+  const std::vector<Candidate> result = decoder.decode(constraint, options);
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].morphemes == std::vector<MorphemeId>{m1, m2, m3});
+  CHECK(result[0].rnn_score == (1.5f + (-0.25f)) + 2.0f);
+  CHECK(result[0].linear_score == 0.0f);
+  CHECK(result[0].local_score ==
+        static_cast<float>(result[0].morphemes.size()) * 1.0f);
+  CHECK(result[0].score ==
+        ((((((0.0f + 1.0f * 1.5f) + 2.0f * 1.0f) + 1.0f * (-0.25f)) +
+            2.0f * 1.0f) +
+           1.0f * 2.0f) +
+          2.0f * 1.0f) +
+         1.0f * (-0.5f));
+}
+
+TEST_CASE("Unit11 case D-C16: gamma zero removes local from the total",
+          "[decoder]") {
+  const MorphemeId m1 = 1;
+  const MorphemeId m2 = 2;
+  const MorphemeId m3 = 3;
+
+  FakeScorer scorer;
+  scorer.localScore = 1.0f;
+  scorer.stepScore[m1] = 1.5f;
+  scorer.stepScore[m2] = -0.25f;
+  scorer.stepScore[m3] = 2.0f;
+  scorer.finishScore[static_cast<int32_t>(m3)] = -0.5f;
+
+  FakeSurfaces surfaces;
+  surfaces.byId[m1] = "き";
+  surfaces.byId[m2] = "ょう";
+  surfaces.byId[m3] = "は";
+
+  FakeConstraint constraint;
+  constraint.length = 3;
+  constraint.acceptValue = 3;
+  constraint.transitions[0] = {edge(m1, 1)};
+  constraint.transitions[1] = {edge(m2, 2)};
+  constraint.transitions[2] = {edge(m3, 3)};
+
+  const BeamDecoder decoder(scorer, surfaces);
+
+  ConversionOptions options;
+  options.local_weight = 0.0f;
+  const std::vector<Candidate> result = decoder.decode(constraint, options);
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].morphemes == std::vector<MorphemeId>{m1, m2, m3});
+  CHECK(result[0].rnn_score == (1.5f + (-0.25f)) + 2.0f);
+  CHECK(result[0].linear_score == 0.0f);
+  CHECK(result[0].local_score ==
+        static_cast<float>(result[0].morphemes.size()) * 1.0f);
+  CHECK(result[0].score ==
+        ((((0.0f + 1.0f * 1.5f) + 1.0f * (-0.25f)) + 1.0f * 2.0f) +
+         1.0f * (-0.5f)));
+}
+
+TEST_CASE("Unit12 case D-C17: the decoder scores through one batch call",
+          "[decoder]") {
+  const MorphemeId m1 = 1;
+  const MorphemeId m2 = 2;
+  const MorphemeId m3 = 3;
+
+  BatchFakeScorer scorer;
+  scorer.stepScore[m1] = 1.5f;
+  scorer.stepScore[m2] = -0.25f;
+  scorer.stepScore[m3] = 2.0f;
+  scorer.finishScore[static_cast<int32_t>(m3)] = -0.5f;
+
+  FakeSurfaces surfaces;
+  surfaces.byId[m1] = "き";
+  surfaces.byId[m2] = "ょう";
+  surfaces.byId[m3] = "は";
+
+  FakeConstraint constraint;
+  constraint.length = 3;
+  constraint.acceptValue = 3;
+  constraint.transitions[0] = {edge(m1, 1)};
+  constraint.transitions[1] = {edge(m2, 2)};
+  constraint.transitions[2] = {edge(m3, 3)};
+
+  ConversionOptions options;
+  options.nbest = 1;
+
+  const BeamDecoder decoder(scorer, surfaces);
+  const std::vector<Candidate> result = decoder.decode(constraint, options);
+
+  REQUIRE(scorer.batchCalls > 0);
+  REQUIRE(scorer.stepCalls == 0);
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].morphemes == std::vector<MorphemeId>{m1, m2, m3});
+  CHECK(result[0].surface == "きょうは");
+  CHECK(result[0].score == (((0.0f + 1.0f * 1.5f) + 1.0f * (-0.25f)) +
+                            1.0f * 2.0f) +
+                               1.0f * (-0.5f));
+  CHECK(result[0].rnn_score == (1.5f + (-0.25f)) + 2.0f);
+  CHECK(result[0].linear_score == 0.0f);
+  CHECK(result[0].local_score == 0.0f);
+}
+
+TEST_CASE("Unit12 case D-C18: a scorer without stepBatch uses the default "
+          "loop",
+          "[decoder]") {
+  const MorphemeId m1 = 1;
+  const MorphemeId m2 = 2;
+  const MorphemeId m3 = 3;
+
+  FakeScorer scorer;
+  scorer.stepScore[m1] = 1.5f;
+  scorer.stepScore[m2] = -0.25f;
+  scorer.stepScore[m3] = 2.0f;
+  scorer.finishScore[static_cast<int32_t>(m3)] = -0.5f;
+
+  FakeSurfaces surfaces;
+  surfaces.byId[m1] = "き";
+  surfaces.byId[m2] = "ょう";
+  surfaces.byId[m3] = "は";
+
+  FakeConstraint constraint;
+  constraint.length = 3;
+  constraint.acceptValue = 3;
+  constraint.transitions[0] = {edge(m1, 1)};
+  constraint.transitions[1] = {edge(m2, 2)};
+  constraint.transitions[2] = {edge(m3, 3)};
+
+  const BeamDecoder decoder(scorer, surfaces);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, ConversionOptions{});
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].morphemes == std::vector<MorphemeId>{m1, m2, m3});
+  CHECK(result[0].surface == "きょうは");
+  CHECK(result[0].score == (((0.0f + 1.0f * 1.5f) + 1.0f * (-0.25f)) +
+                            1.0f * 2.0f) +
+                               1.0f * (-0.5f));
+  CHECK(result[0].rnn_score == (1.5f + (-0.25f)) + 2.0f);
+}
+
+TEST_CASE("Unit12 case D-C19: widening stops when the unique count cannot "
+          "grow",
+          "[decoder]") {
+  const MorphemeId mA = 40;
+  const MorphemeId mB = 41;
+  const MorphemeId mEnd = 42;
+
+  FakeScorer scorer;
+  scorer.stepScore[mA] = 2.0f;
+  scorer.stepScore[mB] = 1.5f;
+  scorer.stepScore[mEnd] = 0.1f;
+
+  FakeSurfaces surfaces;
+  surfaces.byId[mA] = "S";
+  surfaces.byId[mB] = "S";
+  surfaces.byId[mEnd] = "E";
+
+  FakeConstraint constraint;
+  constraint.length = 2;
+  constraint.acceptValue = 2;
+  constraint.transitions[0] = {edge(mA, 1), edge(mB, 1)};
+  constraint.transitions[1] = {edge(mEnd, 2)};
+
+  ConversionOptions options;
+  options.beam_width = 1;
+  options.nbest = 2;
+
+  const BeamDecoder decoder(scorer, surfaces);
+  const std::vector<Candidate> result = decoder.decode(constraint, options);
+
+  // Both morpheme paths materialize the same surface, so no widening can
+  // add a unique candidate: an unconditional widen-to-cap policy would run
+  // widths 1,2,4,8 (four runs), the stop-rule must return after the first
+  // non-growing rerun (two runs).
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].surface == "SE");
+  CHECK(constraint.expandCalls == constraint.inputLength() * 2);
+}
+
+TEST_CASE("Unit12 case D-C20: a satisfying widen keeps growing to nbest",
+          "[decoder]") {
+  const MorphemeId mA = 50;
+  const MorphemeId mB = 51;
+  const MorphemeId mEnd = 52;
+
+  FakeScorer scorer;
+  scorer.stepScore[mA] = 0.5f;
+  scorer.stepScore[mB] = 1.5f;
+  scorer.stepScore[mEnd] = 0.2f;
+  scorer.finishScore[static_cast<int32_t>(mEnd)] = -0.4f;
+
+  FakeSurfaces surfaces;
+  surfaces.byId[mA] = "A";
+  surfaces.byId[mB] = "B";
+  surfaces.byId[mEnd] = "E";
+
+  FakeConstraint constraint;
+  constraint.length = 2;
+  constraint.acceptValue = 2;
+  constraint.transitions[0] = {edge(mA, 1), edge(mB, 1)};
+  constraint.transitions[1] = {edge(mEnd, 2)};
+
+  ConversionOptions options;
+  options.beam_width = 1;
+  options.nbest = 2;
+
+  const BeamDecoder decoder(scorer, surfaces);
+  const std::vector<Candidate> result = decoder.decode(constraint, options);
+
+  // Width 1 yields one unique surface; the first widen reaches nbest, which
+  // must still win over the stop-rule (the same count as an unconditional
+  // widen-to-cap policy).
+  REQUIRE(result.size() == 2);
+  CHECK(result[0].surface == "BE");
+  CHECK(result[0].morphemes == std::vector<MorphemeId>{mB, mEnd});
+  CHECK(result[0].score ==
+        ((0.0f + 1.0f * 1.5f) + 1.0f * 0.2f) + 1.0f * (-0.4f));
+  CHECK(result[1].surface == "AE");
+  CHECK(result[1].morphemes == std::vector<MorphemeId>{mA, mEnd});
+  CHECK(result[1].score ==
+        ((0.0f + 1.0f * 0.5f) + 1.0f * 0.2f) + 1.0f * (-0.4f));
+  CHECK(constraint.expandCalls == constraint.inputLength() * 2);
+}

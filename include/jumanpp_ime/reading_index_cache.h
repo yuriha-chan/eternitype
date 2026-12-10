@@ -1,0 +1,70 @@
+#pragma once
+
+#include <cstdint>
+#include <string>
+#include <vector>
+
+#include "core/env.h"
+#include "util/status.hpp"
+
+namespace jumanpp {
+namespace ime {
+
+class MorphemeDictionary;
+class ReadingIndex;
+
+// §6.2 cache identity: the source model's identifier, the dictionary's
+// hash, and the normalization spec version. SYNTHESIZED because the model
+// file carries no checksums (REPORT-A): file size + mtime + JPP version +
+// all model part comments/sizes. Equality is field-wise and always
+// same-binary, so numeric enum values never matter.
+struct ReadingIndexIdentityPart {
+  uint32_t kind = 0;       // ModelPartKind as a plain number (diagnostic)
+  std::string comment;    // e.g. Dictionary part: "20210915-2a1662a"
+  uint64_t dataSize = 0;  // sum of the part's blob sizes
+  uint32_t blobCount = 0;
+};
+
+struct ReadingIndexIdentity {
+  uint32_t normalizationVersion = 0;  // kNormalizationVersion (normalize.h)
+  uint64_t modelFileSize = 0;         // stat() of the model file
+  int64_t modelMtimeSec = 0;         // stat() of the model file
+  std::string jumanppVersion;        // JPP_VERSION_STRING via fillVersion
+  std::vector<ReadingIndexIdentityPart> parts;  // ALL parts, model order
+};
+
+bool operator==(const ReadingIndexIdentity& lhs,
+                const ReadingIndexIdentity& rhs);
+bool operator!=(const ReadingIndexIdentity& lhs,
+                const ReadingIndexIdentity& rhs);
+
+// `env` must have loadModel()'d successfully; `modelPath` is stat'ed for
+// size+mtime. Null `out` -> InvalidParameter; stat failure -> non-Ok.
+Status computeReadingIndexIdentity(const core::JumanppEnv& env,
+                                   const std::string& modelPath,
+                                   ReadingIndexIdentity* out);
+
+// Writes magic "JPPIME" + formatVersion + identity + payload
+// (IMPLPLAN-4 §4.2). IO errors -> non-Ok.
+Status saveReadingIndex(const std::string& path,
+                        const ReadingIndexIdentity& identity,
+                        const ReadingIndex& index);
+
+// Non-Ok on: missing/unreadable file, bad magic/formatVersion, corrupt or
+// truncated payload, or IDENTITY MISMATCH. Null `out` -> InvalidParameter.
+Status loadReadingIndex(const std::string& path,
+                        const ReadingIndexIdentity& expected,
+                        ReadingIndex* out);
+
+// §6.2 policy: try the cache; on ANY load failure (missing, corrupt,
+// identity mismatch) rebuild from `dic`. `saveOnBuild` (default true)
+// overwrites the cache with the rebuilt index; a save failure does NOT
+// fail this call. An empty `cachePath` never touches disk.
+Status loadOrBuildReadingIndex(const std::string& cachePath,
+                               const ReadingIndexIdentity& identity,
+                               const MorphemeDictionary& dic,
+                               ReadingIndex* out,
+                               bool saveOnBuild = true);
+
+}  // namespace ime
+}  // namespace jumanpp

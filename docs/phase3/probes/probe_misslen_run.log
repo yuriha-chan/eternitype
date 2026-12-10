@@ -1,0 +1,12 @@
+14:04:18.267 T src/core/analysis/rnn_scorer_gbeam.cc:440 Loaded RNN model header: nce_bias=5.62844 scale=0.0176
+stats: total=1778692 hits=447214 misses=1331478 unkId=11
+idx=288 surface=強じんだ (cps=4) reading=きょうじんだ (cps=6)
+idx=292 surface=明かいだ (cps=4) reading=めいかいだ (cps=5)
+idx=293 surface=そう快だ (cps=4) reading=そうかいだ (cps=5)
+idx=295 surface=きょう暴だ (cps=5) reading=きょうぼうだ (cps=6)
+idx=304 surface=ぞう快だ (cps=4) reading=ぞうかいだ (cps=5)
+idx=685 surface=脅かせる (cps=4) reading=おどかせる (cps=5)
+idx=686 surface=脅かせる (cps=4) reading=おびやかせる (cps=6)
+idx=837 surface=辛い (cps=2) reading=づらい (cps=3)
+nonempty-reading known-miss records: 1331478
+with differing surface/reading cp counts: 252860

@@ -1,0 +1,49 @@
+Juman++ model with the following contents:
+Dictionary: [4096-127672320] 20210915-2a1662a
+  Header+Spec: [4096-5963], 1867 bytes (0.000437218%)
+  Double Array Trie: [8192-35103744], 35095552 bytes (8.21875%)
+    size=8773888
+  Entry Pointers: [35106816-43483075], 8376259 bytes (1.96157%)
+  Field Pointers: [43483136-76097919], 32614783 bytes (7.6378%)
+  String Storage: [76099584-116717817], 40618233 bytes (9.51206%)
+    used by fields: surface, baseform, reading, 
+    unique strings: 1719088
+    average item size: 23.6278 bytes
+    alignment: 4 (16)
+  String Storage: [116719616-116719821], 205 bytes (4.80073e-05%)
+    used by fields: pos, 
+    unique strings: 15
+    average item size: 13.6667 bytes
+    alignment: 3 (8)
+  String Storage: [116723712-116724414], 702 bytes (0.000164396%)
+    used by fields: subpos, 
+    unique strings: 37
+    average item size: 18.973 bytes
+    alignment: 3 (8)
+  String Storage: [116727808-116730550], 2742 bytes (0.000642127%)
+    used by fields: conjform, 
+    unique strings: 81
+    average item size: 33.8519 bytes
+    alignment: 5 (32)
+  String Storage: [116731904-116732764], 860 bytes (0.000201397%)
+    used by fields: conjtype, 
+    unique strings: 32
+    average item size: 26.875 bytes
+    alignment: 4 (16)
+  String Storage: [116736000-119846852], 3110852 bytes (0.728506%)
+    used by fields: canonic, 
+    unique strings: 119516
+    average item size: 26.0287 bytes
+    alignment: 3 (8)
+  String Storage: [119848960-125307828], 5458868 bytes (1.27837%)
+    used by fields: features, 
+    unique strings: 231267
+    average item size: 23.6042 bytes
+    alignment: 0 (1)
+  Index Storage: [125308928, 2359364]
+    used by fields: features, 
+Linear model: [127672320-144453632] K:20210809-0011280 L:20210116-10aab9fb F:20171214-9d125cb
+    size=4194304
+    zero=2359144 (56.2464%)
+    min=-0.672998 max=3.8308 avg=-1.77033e-05
+RNN: [144453632-427020288] 
