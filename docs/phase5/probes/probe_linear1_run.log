@@ -1,0 +1,33 @@
+18:08:49.261 T src/core/analysis/rnn_scorer_gbeam.cc:440 Loaded RNN model header: nce_bias=5.62844 scale=0.0176
+18:08:49.261 T src/core/analysis/rnn_scorer_gbeam.cc:302 Making new RnnScorerGbeam, params=5.62844 -3.47481 (!) -2.92995 (!)
+DEBUG latCfg: numFeaturePatterns=14 entrySize=8 | spec.patterns=38 spec.ngrams=73 entries.numFeatures=8
+DEBUG prow.size=14 right=4 bnd=2 numPats=14 row0=14 nrows=0 nodes=7
+DEBUG latCfg: numFeaturePatterns=14 entrySize=8 | spec.patterns=38 spec.ngrams=73 entries.numFeatures=8
+DEBUG prow.size=14 right=2 bnd=2 numPats=14 row0=14 nrows=0 nodes=3
+DEBUG latCfg: numFeaturePatterns=14 entrySize=8 | spec.patterns=38 spec.ngrams=73 entries.numFeatures=8
+DEBUG prow.size=14 right=3 bnd=2 numPats=14 row0=14 nrows=0 nodes=7
+perceptron weights: 4194304
+
+[今日は医者に行く] nbnd=11 nodes=5 numPatterns=14
+  今日   linear stock=  2.032341 mine=  2.032341 diff=2.38419e-07 pats=EQ
+  は      linear stock=  0.443283 mine=  0.443283 diff=0 pats=EQ
+  医者   linear stock=  0.037668 mine=  0.037668 diff=1.19209e-07 pats=EQ
+  に      linear stock= -0.305298 mine= -0.305298 diff=0 pats=EQ
+  行く   linear stock=  0.186155 mine=  0.186155 diff=0 pats=EQ
+  EOS      linear stock=  0.513118 mine=  0.513118 diff=0 pats=EQ
+[今日は医者に行く] GATE-PASS (exact scores: 4/6)
+
+[本を読んだ] nbnd=8 nodes=3 numPatterns=14
+  本      linear stock=  0.159547 mine=  0.159547 diff=1.19209e-07 pats=EQ
+  を      linear stock= -0.139700 mine= -0.139700 diff=1.49012e-08 pats=EQ
+  読んだ linear stock=  0.087600 mine=  0.087600 diff=0 pats=EQ
+  EOS      linear stock=  0.384160 mine=  0.384160 diff=0 pats=EQ
+[本を読んだ] GATE-PASS (exact scores: 2/4)
+
+[東京大学] nbnd=7 nodes=2 numPatterns=14
+  東京   linear stock=  1.390001 mine=  1.390001 diff=1.19209e-07 pats=EQ
+  大学   linear stock=  0.760874 mine=  0.760874 diff=0 pats=EQ
+  EOS      linear stock=  0.372125 mine=  0.372125 diff=0 pats=EQ
+[東京大学] GATE-PASS (exact scores: 2/3)
+
+probe verdict: PASS (0 mismatches)

@@ -380,3 +380,30 @@ target_compile_definitions(eternitype_cli_test PRIVATE
 )
 
 add_test(NAME eternitype_cli_test COMMAND eternitype_cli_test)
+
+# Unit 15 (Phase 5): LinearScorer adapter (§12 Phase A) — manual
+# perceptron re-scoring of FIXED morpheme sequences + §17.2-style live
+# gate vs the stock analyzer's per-connection linear scores. No
+# normalize/index/decoder dependencies (entryPtrRaw node matching).
+add_executable(eternitype_linear_test
+  tests/test_main.cpp
+  tests/linear_scorer_test.cpp
+  src/scorer/linear_scorer.cpp
+  src/dictionary/morphemes.cpp
+)
+
+target_include_directories(eternitype_linear_test PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}/include
+  ${CMAKE_CURRENT_SOURCE_DIR}/third_party/jumanpp/libs
+  ${CMAKE_CURRENT_SOURCE_DIR}/third_party/jumanpp/src
+)
+
+target_link_libraries(eternitype_linear_test PRIVATE
+  jpp_core jpp_jumandic jpp_rnn
+)
+
+target_compile_definitions(eternitype_linear_test PRIVATE
+  ETERNITYPE_TEST_MODEL="${CMAKE_CURRENT_SOURCE_DIR}/third_party/jumanpp/model/jumandic.jppmdl"
+)
+
+add_test(NAME eternitype_linear_test COMMAND eternitype_linear_test)

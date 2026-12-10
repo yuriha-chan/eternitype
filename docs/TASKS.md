@@ -36,9 +36,11 @@ Per-unit cycle records live in `docs/phase*/WALKTHROUGH.md`, not here.
 - [x] Unit 14: CLI eternitype (§14) + engine-only RSS script — IMPLPLAN-14; 13/13 green, ctest 13/13; peak RSS 545.5 MB (PERF_MEASUREMENT §F6)
 
 ## Phase 5 — Linear model integration (§12)
-- [ ] Phase A: re-ranking scorer on fixed sequences
+- [x] Unit 15: LinearScorer adapter + §17.2-style live gate — IMPLPLAN-15; 10/10 (139 assertions), ctest 14/14; fast-math CLI parse regression fixed en route (commit 06abf4e)
+- [~] Unit 16: conversion-quality fixes (user-directed 2026-12-10): stem-reading entries (走:はし class) abolish-or-penalize; drop EOS finish from segment ranking; きしゃのきしゃ garbage prefix — investigation in flight
+- [ ] Unit 17: engine-layer Phase-A re-rank wiring (§12; β≠0 re-sort, β=0 skip) — IMPLPLAN-17 drafted; §9 EOS escalation closed by Unit 16's ruling
+- [ ] Unit 18: A/B/C model comparison harness (§18)
 - [ ] Phase B: incremental search-time features (if feasible)
-- [ ] A/B/C model comparison harness (§18)
 
 ## Phase 6 — Context (§15)
 - [ ] ConversionSession: commit-driven state carryover, EOS handling

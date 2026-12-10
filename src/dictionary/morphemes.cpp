@@ -95,6 +95,10 @@ Status MorphemeDictionary::load(core::JumanppEnv* env,
       }
       auto feats = buf.features();
       Morpheme m{};
+      // IMPLPLAN-15 §1: raw EntryPtr for the Phase-5 linear kernels.
+      // currentPtr() is the record just read by readOnePtr(); special
+      // (BOS/EOS/Invalid) ptrs were skipped above, so raw is positive.
+      m.entryPtrRaw = entries.currentPtr().rawValue();
       m.surfacePtr = feats[surfaceField->idxInEntry];
       m.readingPtr = feats[readingField->idxInEntry];
       m.baseformPtr = feats[baseformField->idxInEntry];

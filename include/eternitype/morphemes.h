@@ -51,6 +51,11 @@ struct Morpheme {
   int32_t subposPtr;     // raw storage position of the subpos string
   int32_t conjTypePtr;   // raw storage position of the conjtype string
   int32_t conjFormPtr;   // raw storage position of the conjform string
+  // Raw EntryPtr value of the dictionary record (positive; special
+  // ptrs are skipped at enumeration). Phase-5 input: the linear
+  // kernels address entries via core::EntryPtr{raw}, and the §17.2-style
+  // linear gate matches stock lattice nodes by this exact value.
+  int32_t entryPtrRaw;
   uint32_t pos;          // jumandic POS id (名詞=6, 動詞=2, ...)
   uint32_t subpos;       // jumandic sub-POS id (普通名詞=1, ...)
   uint32_t conjType;     // jumandic conjugation-type id (0 = none)
