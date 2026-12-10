@@ -161,8 +161,10 @@ model format and internals.
 
 ## License
 
-No license has been chosen for jumanpp-ime yet; a license record is on the
-project deliverables list. Vendored [third_party/utf8proc](third_party/utf8proc)
-ships its own `LICENSE.md`. The Juman++ v2.0.0-rc4 release tarball contains no
-top-level LICENSE file — consult the upstream repository
+eternitpe's own code is licensed under the **Apache License, Version 2.0**
+(see [LICENSE](LICENSE)); every source file carries the standard header, and
+[NOTICE](NOTICE) records third-party attributions. Vendored
+[third_party/utf8proc](third_party/utf8proc) keeps its own MIT `LICENSE.md`,
+and the Juman++ v2.0.0-rc4 release tarball contains no top-level LICENSE
+file — consult the upstream repository
 (<https://github.com/ku-nlp/jumanpp>) for its terms.

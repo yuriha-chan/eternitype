@@ -1,0 +1,17 @@
+eternitpe
+Copyright 2026 Yuriha
+
+This product includes software developed as part of the eternitpe project,
+licensed under the Apache License, Version 2.0 (see the LICENSE file).
+
+Third-party components distributed with this repository:
+
+- utf8proc, vendored under third_party/utf8proc and licensed under the MIT
+  License; see third_party/utf8proc/LICENSE.md.
+
+- Juman++ v2.0.0-rc4 (source and pretrained jumandic model), restored under
+  third_party/jumanpp and excluded from this repository's version control.
+  It is used unmodified, plus a build-system-only patch (see
+  docs/patches/jumanpp-2.0.0-rc4-add-subdirectory.patch). The release
+  tarball contains no top-level LICENSE file; its terms are governed by the
+  upstream repository, https://github.com/ku-nlp/jumanpp.
