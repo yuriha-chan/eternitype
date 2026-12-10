@@ -1,4 +1,4 @@
-# Task Ledger — eternitpe
+# Task Ledger — eternitype
 
 Requirements: `/workspace/design.md` (実装指示書 v0.1).
 MVP = Phase 4 per design §21. Phases 0–4 are the committed scope; 5–8 follow if feasible.
@@ -33,7 +33,7 @@ Per-unit cycle records live in `docs/phase*/WALKTHROUGH.md`, not here.
 - [x] §9 memoization/perf measurement — docs/phase4/PERF_MEASUREMENT.md (batching bit-exact, 3.5×; widen multiplier identified)
 - [x] Unit 12: perf — batched step seam (RnnScorer::stepBatch + default DecoderScorer::stepBatch + ProductionScorer override + BeamDecoder per-position batching) + widen stop-rule — plan docs/phase4/IMPLPLAN-12-batched-step.md; F5 post numbers in docs/phase4/PERF_MEASUREMENT.md (§17.4 short inputs ≤36 ms)
 - [x] Unit 13: ConversionEngine public API (§13) + §17.4 conversion tests — IMPLPLAN-13; 17/17 green, ctest 12/12; cycle in docs/phase4/WALKTHROUGH.md
-- [x] Unit 14: CLI eternitpe (§14) + engine-only RSS script — IMPLPLAN-14; 13/13 green, ctest 13/13; peak RSS 545.5 MB (PERF_MEASUREMENT §F6)
+- [x] Unit 14: CLI eternitype (§14) + engine-only RSS script — IMPLPLAN-14; 13/13 green, ctest 13/13; peak RSS 545.5 MB (PERF_MEASUREMENT §F6)
 
 ## Phase 5 — Linear model integration (§12)
 - [ ] Phase A: re-ranking scorer on fixed sequences

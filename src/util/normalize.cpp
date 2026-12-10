@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "eternitpe/normalize.h"
+#include "eternitype/normalize.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -20,7 +20,7 @@
 
 #include "utf8proc.h"
 
-namespace eternitpe {
+namespace eternitype {
 namespace {
 
 constexpr char32_t kHalfwidthToFullwidth[] = {
@@ -161,4 +161,4 @@ std::string toUtf8(std::u32string_view cps) {
   return out;
 }
 
-}  // namespace eternitpe
+}  // namespace eternitype

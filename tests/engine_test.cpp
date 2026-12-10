@@ -20,8 +20,8 @@
 // Pins are limited to E-C1's dictionary-size/penalty echo and E-C12's §11
 // penalty contract (3 fragments x default 3.0f). Rankings, exact surfaces and
 // score magnitudes are never pinned.
-#include "eternitpe/engine.h"
-#include "eternitpe/normalize.h"
+#include "eternitype/engine.h"
+#include "eternitype/normalize.h"
 
 #include "catch.hpp"
 
@@ -33,7 +33,7 @@
 
 namespace {
 
-namespace jime = eternitpe;
+namespace jime = eternitype;
 
 // Catch2 v2 runs cases sequentially, so this lazy singleton loads the engine
 // exactly once (memory-only index: cache_path == "").
@@ -42,7 +42,7 @@ struct SharedFixture {
   bool loaded = false;
 
   SharedFixture() {
-    const jime::ModelConfig config{ETERNITPE_TEST_MODEL, "", 3.0f};
+    const jime::ModelConfig config{ETERNITYPE_TEST_MODEL, "", 3.0f};
     loaded = jime::ConversionEngine::load(config, &eng).isOk();
   }
 
@@ -141,7 +141,7 @@ TEST_CASE("Unit13 case 4: cache round-trip rebuilds once and then hits",
   std::error_code ignored;
   std::filesystem::remove(cachePath, ignored);
 
-  const jime::ModelConfig config{ETERNITPE_TEST_MODEL, cachePath, 3.0f};
+  const jime::ModelConfig config{ETERNITYPE_TEST_MODEL, cachePath, 3.0f};
 
   jime::ConversionEngine a;
   REQUIRE(jime::ConversionEngine::load(config, &a).isOk());

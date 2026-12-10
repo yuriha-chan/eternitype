@@ -22,10 +22,10 @@
 
 #include "util/status.hpp"
 
-#include "eternitpe/decoder.h"  // ConversionOptions
-#include "eternitpe/engine.h"
+#include "eternitype/decoder.h"  // ConversionOptions
+#include "eternitype/engine.h"
 
-namespace eternitpe {
+namespace eternitype {
 
 struct CliArgs {
   std::string model_path;          // --model (REQUIRED)
@@ -53,4 +53,4 @@ jumanpp::Status parseCliArgs(int argc, const char* const* argv, CliArgs* args);
 int runCli(const CliArgs& args, const ConversionEngine& engine,
            std::istream& in, std::ostream& out, std::ostream& err);
 
-}  // namespace eternitpe
+}  // namespace eternitype

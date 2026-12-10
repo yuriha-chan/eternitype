@@ -19,15 +19,15 @@
 // RnnScorer's unknown path and carry -unknownPenalty in local_score
 // (design §3: 未知語処理 is the S_local term; Transition.penalty stays
 // reserved for §16 constraints).
-#include "eternitpe/adapters.h"
+#include "eternitype/adapters.h"
 
 #include <cstdint>
 
-#include "eternitpe/normalize.h"
+#include "eternitype/normalize.h"
 
 using jumanpp::StringPiece;
 
-namespace eternitpe {
+namespace eternitype {
 
 ProductionScorer::ProductionScorer(const RnnScorer& rnn,
                                     const MorphemeDictionary& dic,
@@ -117,4 +117,4 @@ std::string_view DictionarySurfaces::surface(MorphemeId id) const {
   return std::string_view(sp.data(), sp.size());
 }
 
-}  // namespace eternitpe
+}  // namespace eternitype

@@ -25,7 +25,7 @@
 #include "util/status.hpp"
 #include "util/string_piece.h"
 
-#include "eternitpe/morphemes.h"
+#include "eternitype/morphemes.h"
 
 namespace jumanpp {
 namespace core {
@@ -33,7 +33,7 @@ class JumanppEnv;
 }  // namespace core
 }  // namespace jumanpp
 
-namespace eternitpe {
+namespace eternitype {
 
 // jumandic.conf.in values — the shipped invocation's effective configuration.
 struct RnnLoadConfig {
@@ -140,4 +140,4 @@ class RnnScorer {
   std::unique_ptr<RnnData> data_;
 };
 
-}  // namespace eternitpe
+}  // namespace eternitype

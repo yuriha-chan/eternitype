@@ -19,10 +19,10 @@
 // fixture for model-dependent cases; empty-input cases are local.
 #include <catch.hpp>
 
-#include "eternitpe/constraint.h"
-#include "eternitpe/morphemes.h"
-#include "eternitpe/normalize.h"
-#include "eternitpe/reading_index.h"
+#include "eternitype/constraint.h"
+#include "eternitype/morphemes.h"
+#include "eternitype/normalize.h"
+#include "eternitype/reading_index.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -35,27 +35,27 @@
 
 namespace {
 
-using eternitpe::ConstraintState;
-using eternitpe::ExactReadingConstraint;
-using eternitpe::MorphemeId;
-using eternitpe::ReadingIndex;
-using eternitpe::ReadingMatch;
-using eternitpe::Transition;
+using eternitype::ConstraintState;
+using eternitype::ExactReadingConstraint;
+using eternitype::MorphemeId;
+using eternitype::ReadingIndex;
+using eternitype::ReadingMatch;
+using eternitype::Transition;
 
 struct SharedFixture {
   jumanpp::core::JumanppEnv env;
-  eternitpe::MorphemeDictionary dict;
-  eternitpe::ReadingIndex index;
+  eternitype::MorphemeDictionary dict;
+  eternitype::ReadingIndex index;
   bool ok = false;
 
   SharedFixture() {
-    if (!env.loadModel(ETERNITPE_TEST_MODEL).isOk()) {
+    if (!env.loadModel(ETERNITYPE_TEST_MODEL).isOk()) {
       return;
     }
-    if (!eternitpe::MorphemeDictionary::load(&env, &dict).isOk()) {
+    if (!eternitype::MorphemeDictionary::load(&env, &dict).isOk()) {
       return;
     }
-    ok = eternitpe::ReadingIndex::build(dict, &index).isOk();
+    ok = eternitype::ReadingIndex::build(dict, &index).isOk();
   }
 };
 
@@ -93,7 +93,7 @@ std::vector<Transition> oracleTransitions(const ReadingIndex& index,
 void checkExpandMatchesOracle(const ReadingIndex& index,
                               const std::u32string& input, size_t offset,
                               const std::vector<Transition>& actual) {
-  INFO("input: " << eternitpe::toUtf8(input) << " offset: " << offset);
+  INFO("input: " << eternitype::toUtf8(input) << " offset: " << offset);
   const std::vector<Transition> expected =
       sortedTransitions(oracleTransitions(index, input, offset));
   const std::vector<Transition> got = sortedTransitions(actual);
@@ -204,7 +204,7 @@ TEST_CASE("Unit8 case 5: every transition strictly advances within the input",
   const std::u32string inputs[] = {U"はし", U"きょうはいしゃにいく",
                                    U"とうきょうだいがく"};
   for (const std::u32string& input : inputs) {
-    INFO("input: " << eternitpe::toUtf8(input) << " size: " << input.size());
+    INFO("input: " << eternitype::toUtf8(input) << " size: " << input.size());
     const ExactReadingConstraint constraint(fx.index, input);
     for (size_t i = 0; i <= input.size(); ++i) {
       INFO("position: " << i);
@@ -311,7 +311,7 @@ TEST_CASE("Unit8 case 12: zero-length reading transitions never appear",
                                    U"とうきょうだいがく", U"ぴぽぱぺぽをよんだ",
                                    U"いった"};
   for (const std::u32string& input : inputs) {
-    INFO("input: " << eternitpe::toUtf8(input));
+    INFO("input: " << eternitype::toUtf8(input));
     const ExactReadingConstraint constraint(fx.index, input);
     for (size_t i = 0; i <= input.size(); ++i) {
       INFO("position: " << i);

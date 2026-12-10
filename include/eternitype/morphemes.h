@@ -30,7 +30,7 @@ struct DictionaryField;
 }  // namespace core
 }  // namespace jumanpp
 
-namespace eternitpe {
+namespace eternitype {
 
 // Design §6.1: 形態素情報構造体.
 // String fields (surface/reading/baseform) are stored as 32-bit offsets into
@@ -89,4 +89,4 @@ class MorphemeDictionary {
   const jumanpp::core::dic::DictionaryField* baseformField_ = nullptr;
 };
 
-}  // namespace eternitpe
+}  // namespace eternitype

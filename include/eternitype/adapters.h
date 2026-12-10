@@ -19,12 +19,12 @@
 
 #include <string_view>
 
-#include "eternitpe/decoder.h"
-#include "eternitpe/morphemes.h"
-#include "eternitpe/rnn_scorer.h"
-#include "eternitpe/unknown.h"
+#include "eternitype/decoder.h"
+#include "eternitype/morphemes.h"
+#include "eternitype/rnn_scorer.h"
+#include "eternitype/unknown.h"
 
-namespace eternitpe {
+namespace eternitype {
 
 // Production DecoderScorer: delegates to RnnScorer with per-record
 // RnnStepInput. numCodepoints = normalized reading length == the input
@@ -85,4 +85,4 @@ class DictionarySurfaces final : public SurfaceLookup {
   const UnknownMorphemeGenerator* unknowns_;
 };
 
-}  // namespace eternitpe
+}  // namespace eternitype

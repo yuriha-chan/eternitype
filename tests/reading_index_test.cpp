@@ -19,9 +19,9 @@
 // model-dependent cases; C1/C12 are local.
 #include <catch.hpp>
 
-#include "eternitpe/morphemes.h"
-#include "eternitpe/normalize.h"
-#include "eternitpe/reading_index.h"
+#include "eternitype/morphemes.h"
+#include "eternitype/normalize.h"
+#include "eternitype/reading_index.h"
 
 #include <cstdint>
 #include <string>
@@ -34,18 +34,18 @@ namespace {
 
 struct SharedFixture {
   jumanpp::core::JumanppEnv env;
-  eternitpe::MorphemeDictionary dict;
-  eternitpe::ReadingIndex index;
+  eternitype::MorphemeDictionary dict;
+  eternitype::ReadingIndex index;
   bool ok = false;
 
   SharedFixture() {
-    if (!env.loadModel(ETERNITPE_TEST_MODEL).isOk()) {
+    if (!env.loadModel(ETERNITYPE_TEST_MODEL).isOk()) {
       return;
     }
-    if (!eternitpe::MorphemeDictionary::load(&env, &dict).isOk()) {
+    if (!eternitype::MorphemeDictionary::load(&env, &dict).isOk()) {
       return;
     }
-    ok = eternitpe::ReadingIndex::build(dict, &index).isOk();
+    ok = eternitype::ReadingIndex::build(dict, &index).isOk();
   }
 };
 
@@ -55,7 +55,7 @@ const SharedFixture& shared() {
 }
 
 std::u32string normalizeReading(jumanpp::StringPiece reading) {
-  return eternitpe::normalize(
+  return eternitype::normalize(
       std::string_view{reading.data(), reading.size()});
 }
 
@@ -63,8 +63,8 @@ std::u32string normalizeReading(jumanpp::StringPiece reading) {
 
 TEST_CASE("Unit3 case 1: empty dictionary yields an empty index",
           "[reading_index]") {
-  eternitpe::ReadingIndex idx;
-  REQUIRE(eternitpe::ReadingIndex::build(eternitpe::MorphemeDictionary{},
+  eternitype::ReadingIndex idx;
+  REQUIRE(eternitype::ReadingIndex::build(eternitype::MorphemeDictionary{},
                                             &idx)
               .isOk());
   CHECK(idx.empty());
@@ -94,7 +94,7 @@ TEST_CASE("Unit3 case 3: はし homophones resolve through the dictionary",
           "[reading_index]") {
   const auto& fx = shared();
   REQUIRE(fx.ok);
-  const std::vector<eternitpe::MorphemeId> ids =
+  const std::vector<eternitype::MorphemeId> ids =
       fx.index.exactSearch(U"はし");
   CHECK(ids.size() >= 3);
   for (const auto id : ids) {
@@ -181,7 +181,7 @@ TEST_CASE("Unit3 case 9: conjugated reading resolves to 行った",
           "[reading_index]") {
   const auto& fx = shared();
   REQUIRE(fx.ok);
-  const std::vector<eternitpe::MorphemeId> ids =
+  const std::vector<eternitype::MorphemeId> ids =
       fx.index.exactSearch(U"いった");
   REQUIRE_FALSE(ids.empty());
   bool foundItta = false;
@@ -190,7 +190,7 @@ TEST_CASE("Unit3 case 9: conjugated reading resolves to 行った",
       CHECK(id < fx.dict.size());
       continue;
     }
-    if (fx.dict.surface(id).str() == eternitpe::toUtf8(U"行った")) {
+    if (fx.dict.surface(id).str() == eternitype::toUtf8(U"行った")) {
       foundItta = true;
     }
   }
@@ -218,8 +218,8 @@ TEST_CASE("Unit3 case 11: exactSearch is consistent with dictionary readings",
   REQUIRE(fx.ok);
   const std::u32string probes[] = {U"はし", U"きょう", U"いった"};
   for (const auto& probe : probes) {
-    INFO("probe: " << eternitpe::toUtf8(probe));
-    const std::vector<eternitpe::MorphemeId> ids =
+    INFO("probe: " << eternitype::toUtf8(probe));
+    const std::vector<eternitype::MorphemeId> ids =
         fx.index.exactSearch(probe);
     CHECK_FALSE(ids.empty());
     for (const auto id : ids) {
@@ -233,6 +233,6 @@ TEST_CASE("Unit3 case 11: exactSearch is consistent with dictionary readings",
 }
 
 TEST_CASE("Unit3 case 12: null out-parameter is rejected", "[reading_index]") {
-  eternitpe::MorphemeDictionary dic;
-  CHECK_FALSE(eternitpe::ReadingIndex::build(dic, nullptr).isOk());
+  eternitype::MorphemeDictionary dic;
+  CHECK_FALSE(eternitype::ReadingIndex::build(dic, nullptr).isOk());
 }

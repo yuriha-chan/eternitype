@@ -23,9 +23,9 @@
 
 #include "util/string_piece.h"
 
-#include "eternitpe/constraint.h"
+#include "eternitype/constraint.h"
 
-namespace eternitpe {
+namespace eternitype {
 
 // Per-input fallback morpheme table. Fragments are 1-codepoint slices of
 // the normalized input (§11 minimum): surface = reading = the fragment,
@@ -74,4 +74,4 @@ class ExactReadingWithFallbackConstraint final : public Constraint {
   const UnknownMorphemeGenerator* fallback_;
 };
 
-}  // namespace eternitpe
+}  // namespace eternitype

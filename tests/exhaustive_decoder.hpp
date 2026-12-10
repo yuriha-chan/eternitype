@@ -23,9 +23,9 @@
 #include <string>
 #include <vector>
 
-#include "eternitpe/decoder.h"
+#include "eternitype/decoder.h"
 
-namespace eternitpe {
+namespace eternitype {
 namespace test {
 
 namespace exhaustive_detail {
@@ -113,4 +113,4 @@ inline std::vector<Candidate> exhaustiveDecode(
 }
 
 }  // namespace test
-}  // namespace eternitpe
+}  // namespace eternitype

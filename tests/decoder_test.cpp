@@ -18,9 +18,9 @@
 // from the IMPLPLAN-9 §5 fake universes, evaluated in the §2.3 op order.
 #include <catch.hpp>
 
-#include "eternitpe/constraint.h"
-#include "eternitpe/decoder.h"
-#include "eternitpe/rnn_scorer.h"
+#include "eternitype/constraint.h"
+#include "eternitype/decoder.h"
+#include "eternitype/rnn_scorer.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -34,18 +34,18 @@
 
 namespace {
 
-using eternitpe::BatchRequest;
-using eternitpe::BeamDecoder;
-using eternitpe::Candidate;
-using eternitpe::Constraint;
-using eternitpe::ConstraintState;
-using eternitpe::ConversionOptions;
-using eternitpe::DecoderScorer;
-using eternitpe::MorphemeId;
-using eternitpe::RnnState;
-using eternitpe::RnnStepResult;
-using eternitpe::SurfaceLookup;
-using eternitpe::Transition;
+using eternitype::BatchRequest;
+using eternitype::BeamDecoder;
+using eternitype::Candidate;
+using eternitype::Constraint;
+using eternitype::ConstraintState;
+using eternitype::ConversionOptions;
+using eternitype::DecoderScorer;
+using eternitype::MorphemeId;
+using eternitype::RnnState;
+using eternitype::RnnStepResult;
+using eternitype::SurfaceLookup;
+using eternitype::Transition;
 
 struct FakeScorer final : DecoderScorer {
   std::map<std::pair<int32_t, MorphemeId>, float> pairScore;
@@ -610,7 +610,7 @@ TEST_CASE("Unit9 case 12: wide beam equals the exhaustive reference",
   options.nbest = 10;
   const std::vector<Candidate> beamResult = decoder.decode(constraint, options);
   const std::vector<Candidate> expected =
-      eternitpe::test::exhaustiveDecode(constraint, scorer, surfaces,
+      eternitype::test::exhaustiveDecode(constraint, scorer, surfaces,
                                            options);
 
   INFO("beam size: " << beamResult.size() << " oracle size: "
@@ -684,7 +684,7 @@ TEST_CASE("Unit9 case 13: pruned results stay valid against the exhaustive map",
   }
 
   const std::vector<Candidate> ranked =
-      eternitpe::test::exhaustiveDecode(constraint, scorer, surfaces,
+      eternitype::test::exhaustiveDecode(constraint, scorer, surfaces,
                                            oracleOptions(1000));
   for (const Candidate& candidate : result) {
     const Candidate* found = nullptr;

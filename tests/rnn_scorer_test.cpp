@@ -22,14 +22,14 @@
 #include <string>
 #include <vector>
 
-#include "eternitpe/morphemes.h"
-#include "eternitpe/rnn_scorer.h"
+#include "eternitype/morphemes.h"
+#include "eternitype/rnn_scorer.h"
 
 #include "core/env.h"
 
 namespace {
 
-namespace jime = eternitpe;
+namespace jime = eternitype;
 
 // Catch2 v2 runs cases sequentially, so this lazy singleton performs the
 // expensive model load + enumeration + vocab map exactly once. The map Status
@@ -46,7 +46,7 @@ struct SharedFixture {
   jumanpp::Status mapStatus = jumanpp::Status::Ok();
 
   SharedFixture() {
-    envOk = env.loadModel(ETERNITPE_TEST_MODEL).isOk();
+    envOk = env.loadModel(ETERNITYPE_TEST_MODEL).isOk();
     if (!envOk) {
       return;
     }

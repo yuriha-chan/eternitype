@@ -20,10 +20,10 @@
 // (RnnScorer::initialState/step/finish), matching nodes by raw entryData
 // row equality via our own ReadingIndex lookup path.
 // Test-only unit: no production code changes (see plan §2.1).
-#include "eternitpe/morphemes.h"
-#include "eternitpe/normalize.h"
-#include "eternitpe/reading_index.h"
-#include "eternitpe/rnn_scorer.h"
+#include "eternitype/morphemes.h"
+#include "eternitype/normalize.h"
+#include "eternitype/reading_index.h"
+#include "eternitype/rnn_scorer.h"
 
 #include "catch.hpp"
 
@@ -40,7 +40,7 @@
 
 namespace {
 
-namespace jime = eternitpe;
+namespace jime = eternitype;
 namespace jana = jumanpp::core::analysis;
 
 constexpr float kScoreTol = 1e-4f;
@@ -69,7 +69,7 @@ struct SharedFixture {
   }
 
   SharedFixture() {
-    const std::string modelPath = ETERNITPE_TEST_MODEL;
+    const std::string modelPath = ETERNITYPE_TEST_MODEL;
     envOk = env.loadModel(modelPath).isOk();
     if (!envOk) return;
     dictOk = jime::MorphemeDictionary::load(&env, &dict).isOk();

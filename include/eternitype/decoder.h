@@ -24,10 +24,10 @@
 #include <string_view>
 #include <vector>
 
-#include "eternitpe/constraint.h"
-#include "eternitpe/rnn_scorer.h"  // RnnState, RnnStepResult
+#include "eternitype/constraint.h"
+#include "eternitype/rnn_scorer.h"  // RnnState, RnnStepResult
 
-namespace eternitpe {
+namespace eternitype {
 
 // §13 conversion options. beam_width >= 1, nbest >= 0 are preconditions.
 struct ConversionOptions {
@@ -105,4 +105,4 @@ class BeamDecoder {
   const SurfaceLookup* surfaces_;
 };
 
-}  // namespace eternitpe
+}  // namespace eternitype

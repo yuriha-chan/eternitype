@@ -18,7 +18,7 @@
 #include <string>
 #include <string_view>
 
-#include "eternitpe/normalize.h"
+#include "eternitype/normalize.h"
 
 namespace {
 
@@ -38,8 +38,8 @@ std::string showCodepoints(std::u32string_view cps) {
 
 }  // namespace
 
-using eternitpe::normalize;
-using eternitpe::toUtf8;
+using eternitype::normalize;
+using eternitype::toUtf8;
 
 TEST_CASE("NFC composes combining dakuten onto hiragana", "[normalize][nfc]") {
   const std::u32string ka = normalize(u8"\u304B\u3099");
@@ -201,8 +201,8 @@ TEST_CASE("toUtf8 re-encodes normalised codepoints", "[normalize][utf8]") {
 }
 
 TEST_CASE("Normalisation version constant is 1", "[normalize][version]") {
-  STATIC_REQUIRE(eternitpe::kNormalizationVersion == 1);
-  REQUIRE(eternitpe::kNormalizationVersion == 1);
+  STATIC_REQUIRE(eternitype::kNormalizationVersion == 1);
+  REQUIRE(eternitype::kNormalizationVersion == 1);
 }
 
 TEST_CASE("Lone combining dakuten at start passes through",

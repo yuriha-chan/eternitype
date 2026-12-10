@@ -31,8 +31,8 @@ environment, cmake/ninja are pip `--user` installs:
 
 ```sh
 export PATH="$HOME/.local/bin:$PATH"   # only for pip-installed cmake/ninja
-cmake -S . -B build/eternitpe -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build/eternitpe -j 2
+cmake -S . -B build/eternitype -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build/eternitype -j 2
 ```
 
 The root CMakeLists already sets `JPP_ENABLE_TESTS=OFF`,
@@ -41,7 +41,7 @@ The root CMakeLists already sets `JPP_ENABLE_TESTS=OFF`,
 ## Tests
 
 ```sh
-ctest --test-dir build/eternitpe --output-on-failure
+ctest --test-dir build/eternitype --output-on-failure
 ```
 
 13 targets: normalizer, morphemes, reading index, reading-index cache, RNN
@@ -55,13 +55,13 @@ ConversionEngine, CLI.
 MODEL=third_party/jumanpp/model/jumandic.jppmdl
 
 # plain output: one surface per line
-./build/eternitpe/eternitpe --model $MODEL "きょうはいしゃにいく"
+./build/eternitype/eternitype --model $MODEL "きょうはいしゃにいく"
 
 # JSON with per-candidate scores
-./build/eternitpe/eternitpe --model $MODEL --json きょうはいしゃにいく
+./build/eternitype/eternitype --model $MODEL --json きょうはいしゃにいく
 
 # continuous stdin mode (model loaded once; --json emits compact JSONL)
-printf 'はし\nとうきょうだいがく\n' | ./build/eternitpe/eternitpe --model $MODEL
+printf 'はし\nとうきょうだいがく\n' | ./build/eternitype/eternitype --model $MODEL
 ```
 
 First load builds the reading index in memory (~4 s); pass `--cache PATH` to

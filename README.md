@@ -1,11 +1,11 @@
-# eternitpe
+# eternitype
 
 Kana–kanji conversion as **constrained generation** over the stock Juman++ v2
 pretrained RNN language model — no retraining, no model modification, no
 Juman++ C++ source changes.
 
 ```console
-$ ./build/eternitpe/eternitpe --model third_party/jumanpp/model/jumandic.jppmdl "きょうはいしゃにいく"
+$ ./build/eternitype/eternitype --model third_party/jumanpp/model/jumandic.jppmdl "きょうはいしゃにいく"
 今日は医者に行く
 今日歯医者に行く
 今日は医者に逝く
@@ -44,9 +44,9 @@ tarball, which is **not** part of this repository — see
 [docs/patches/jumanpp-2.0.0-rc4-add-subdirectory.patch](docs/patches/jumanpp-2.0.0-rc4-add-subdirectory.patch)).
 
 ```sh
-cmake -S . -B build/eternitpe -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build/eternitpe -j 2
-./build/eternitpe/eternitpe --model third_party/jumanpp/model/jumandic.jppmdl "きょうはいしゃにいく"
+cmake -S . -B build/eternitype -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build/eternitype -j 2
+./build/eternitype/eternitype --model third_party/jumanpp/model/jumandic.jppmdl "きょうはいしゃにいく"
 ```
 
 The first invocation builds the reading index in memory (~6 s cold start on
@@ -56,7 +56,7 @@ runs.
 ## CLI reference
 
 ```text
-eternitpe --model PATH [--beam N] [--nbest N] [--json]
+eternitype --model PATH [--beam N] [--nbest N] [--json]
                      [--cache PATH] [--unknown-penalty F]
                      [--rnn-weight F] [--linear-weight F] [--local-weight F]
                      [READING]
@@ -82,13 +82,13 @@ flags: last occurrence wins. Empty stdin lines convert to the empty candidate
 ## Library API
 
 ```cpp
-#include "eternitpe/engine.h"
+#include "eternitype/engine.h"
 
-eternitpe::ModelConfig cfg;
+eternitype::ModelConfig cfg;
 cfg.model_path = "third_party/jumanpp/model/jumandic.jppmdl";  // required
 // cfg.cache_path = "index.cache";      // optional: persist reading index
-eternitpe::ConversionEngine engine;
-auto st = eternitpe::ConversionEngine::load(cfg, &engine);
+eternitype::ConversionEngine engine;
+auto st = eternitype::ConversionEngine::load(cfg, &engine);
 if (st.isOk()) {
   // Options default to beam_width=64, nbest=10,
   // rnn/linear/local weights = 1.0/0.0/1.0.
@@ -105,7 +105,7 @@ if (st.isOk()) {
 
 `convert()` normalizes raw UTF-8 internally (NFC, katakana→hiragana,
 half-width→full-width) and always applies the unknown fallback. Full contract:
-[include/eternitpe/engine.h](include/eternitpe/engine.h).
+[include/eternitype/engine.h](include/eternitype/engine.h).
 
 ## How it works
 
@@ -161,7 +161,7 @@ model format and internals.
 
 ## License
 
-eternitpe's own code is licensed under the **Apache License, Version 2.0**
+eternitype's own code is licensed under the **Apache License, Version 2.0**
 (see [LICENSE](LICENSE)); every source file carries the standard header, and
 [NOTICE](NOTICE) records third-party attributions. Vendored
 [third_party/utf8proc](third_party/utf8proc) keeps its own MIT `LICENSE.md`,

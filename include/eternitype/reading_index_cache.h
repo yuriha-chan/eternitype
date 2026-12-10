@@ -21,7 +21,7 @@
 #include "core/env.h"
 #include "util/status.hpp"
 
-namespace eternitpe {
+namespace eternitype {
 
 class MorphemeDictionary;
 class ReadingIndex;
@@ -79,4 +79,4 @@ jumanpp::Status loadOrBuildReadingIndex(const std::string& cachePath,
                                ReadingIndex* out,
                                bool saveOnBuild = true);
 
-}  // namespace eternitpe
+}  // namespace eternitype

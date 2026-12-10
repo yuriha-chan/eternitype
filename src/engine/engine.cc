@@ -1,22 +1,22 @@
 // Unit 13 (Phase 4): ConversionEngine public API (design §13).
 // BINDING plan: docs/phase4/IMPLPLAN-13-conversion-engine.md.
-#include "eternitpe/engine.h"
+#include "eternitype/engine.h"
 
 // JumanppEnv must be complete where ConversionEngine's destructor is
 // instantiated (unique_ptr member) and where load() constructs it.
 #include "core/env.h"
 
-#include "eternitpe/adapters.h"
-#include "eternitpe/constraint.h"
-#include "eternitpe/normalize.h"
-#include "eternitpe/reading_index_cache.h"
-#include "eternitpe/unknown.h"
+#include "eternitype/adapters.h"
+#include "eternitype/constraint.h"
+#include "eternitype/normalize.h"
+#include "eternitype/reading_index_cache.h"
+#include "eternitype/unknown.h"
 
 using jumanpp::Status;
 using jumanpp::StringPiece;
 namespace core = jumanpp::core;
 
-namespace eternitpe {
+namespace eternitype {
 
 ConversionEngine::ConversionEngine() = default;
 ConversionEngine::~ConversionEngine() = default;
@@ -96,4 +96,4 @@ size_t ConversionEngine::dictionarySize() const {
 
 float ConversionEngine::unknownPenalty() const { return unknownPenalty_; }
 
-}  // namespace eternitpe
+}  // namespace eternitype

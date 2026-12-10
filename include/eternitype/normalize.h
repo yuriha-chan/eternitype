@@ -17,7 +17,7 @@
 #include <string>
 #include <string_view>
 
-namespace eternitpe {
+namespace eternitype {
 
 // Normalization spec version. Part of ReadingIndex cache identity (design §6.2).
 // Bump when the pipeline above changes observable behavior.
@@ -32,4 +32,4 @@ std::u32string normalize(std::string_view utf8);
 // UTF-8 re-encoding helper (for trie keys / debug output).
 std::string toUtf8(std::u32string_view cps);
 
-}  // namespace eternitpe
+}  // namespace eternitype

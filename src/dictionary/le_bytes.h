@@ -25,7 +25,7 @@
 #include <string>
 #include <string_view>
 
-namespace eternitpe {
+namespace eternitype {
 namespace detail {
 
 inline void putU8(std::string* out, uint8_t value) {
@@ -115,4 +115,4 @@ struct BlobReader {
 };
 
 }  // namespace detail
-}  // namespace eternitpe
+}  // namespace eternitype

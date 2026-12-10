@@ -18,9 +18,9 @@
 #include <string>
 #include <vector>
 
-#include "eternitpe/reading_index.h"
+#include "eternitype/reading_index.h"
 
-namespace eternitpe {
+namespace eternitype {
 
 // §8 constraint state. Opaque per-constraint encoding; each constraint
 // class documents its own layout. ExactReadingConstraint stores the input
@@ -96,4 +96,4 @@ class ExactReadingConstraint final : public Constraint {
   std::u32string input_;
 };
 
-}  // namespace eternitpe
+}  // namespace eternitype

@@ -17,7 +17,7 @@
 // the constraint STATE value (input consumption position), sized
 // inputLength()+1, with backpointer reconstruction and widen-on-starvation.
 
-#include "eternitpe/decoder.h"
+#include "eternitype/decoder.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -27,7 +27,7 @@
 #include <utility>
 #include <vector>
 
-namespace eternitpe {
+namespace eternitype {
 namespace {
 
 constexpr uint32_t kNone = 0xFFFFFFFFu;
@@ -262,4 +262,4 @@ std::vector<Candidate> BeamDecoder::decode(
   }
 }
 
-}  // namespace eternitpe
+}  // namespace eternitype

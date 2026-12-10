@@ -21,7 +21,7 @@
 
 #include "util/status.hpp"
 
-namespace eternitpe {
+namespace eternitype {
 
 // §6.1 Morpheme::id type; alias shared by the index/constraint layers.
 using MorphemeId = uint32_t;
@@ -104,4 +104,4 @@ class ReadingIndex {
   ReadingQualityMetrics metrics_;
 };
 
-}  // namespace eternitpe
+}  // namespace eternitype

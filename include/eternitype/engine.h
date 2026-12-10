@@ -26,10 +26,10 @@
 
 #include "util/status.hpp"
 
-#include "eternitpe/decoder.h"  // ConversionOptions, Candidate, MorphemeId
-#include "eternitpe/morphemes.h"
-#include "eternitpe/rnn_scorer.h"
-#include "eternitpe/reading_index.h"
+#include "eternitype/decoder.h"  // ConversionOptions, Candidate, MorphemeId
+#include "eternitype/morphemes.h"
+#include "eternitype/rnn_scorer.h"
+#include "eternitype/reading_index.h"
 
 namespace jumanpp {
 namespace core {
@@ -37,7 +37,7 @@ class JumanppEnv;
 }  // namespace core
 }  // namespace jumanpp
 
-namespace eternitpe {
+namespace eternitype {
 
 // §13 load-time configuration (fields per IMPLPLAN-13 §2.2).
 struct ModelConfig {
@@ -91,4 +91,4 @@ class ConversionEngine {
   bool loaded_ = false;
 };
 
-}  // namespace eternitpe
+}  // namespace eternitype

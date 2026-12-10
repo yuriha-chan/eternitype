@@ -18,14 +18,14 @@
 // from the generator table (synthetic ids never touch MorphemeDictionary).
 #include <catch.hpp>
 
-#include "eternitpe/adapters.h"
-#include "eternitpe/constraint.h"
-#include "eternitpe/decoder.h"
-#include "eternitpe/morphemes.h"
-#include "eternitpe/normalize.h"
-#include "eternitpe/reading_index.h"
-#include "eternitpe/rnn_scorer.h"
-#include "eternitpe/unknown.h"
+#include "eternitype/adapters.h"
+#include "eternitype/constraint.h"
+#include "eternitype/decoder.h"
+#include "eternitype/morphemes.h"
+#include "eternitype/normalize.h"
+#include "eternitype/reading_index.h"
+#include "eternitype/rnn_scorer.h"
+#include "eternitype/unknown.h"
 
 #include "core/env.h"
 
@@ -38,7 +38,7 @@
 
 namespace {
 
-namespace jime = eternitpe;
+namespace jime = eternitype;
 
 struct SharedFixture {
   jumanpp::core::JumanppEnv env;
@@ -58,7 +58,7 @@ struct SharedFixture {
   }
 
   SharedFixture() {
-    const std::string modelPath = ETERNITPE_TEST_MODEL;
+    const std::string modelPath = ETERNITYPE_TEST_MODEL;
     envOk = env.loadModel(modelPath).isOk();
     if (!envOk) return;
     dictOk = jime::MorphemeDictionary::load(&env, &dict).isOk();

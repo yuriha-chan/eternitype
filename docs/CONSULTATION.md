@@ -1,4 +1,4 @@
-# Consultation Ledger — eternitpe
+# Consultation Ledger — eternitype
 
 Potential questions for the User, unresolved assumptions, and established answers.
 Affected work is annotated as blocked (B) or proceeding (P).

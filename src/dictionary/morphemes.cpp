@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "eternitpe/morphemes.h"
+#include "eternitype/morphemes.h"
 
 #include <cassert>
 #include <utility>
@@ -29,7 +29,7 @@ using jumanpp::StringPiece;
 namespace core = jumanpp::core;
 namespace jumandic = jumanpp::jumandic;
 
-namespace eternitpe {
+namespace eternitype {
 
 Status MorphemeDictionary::load(core::JumanppEnv* env,
                                 MorphemeDictionary* result) {
@@ -155,4 +155,4 @@ void MorphemeDictionary::setRnnId(size_t idx, uint32_t rnnId) {
   }
 }
 
-}  // namespace eternitpe
+}  // namespace eternitype
