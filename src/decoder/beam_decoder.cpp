@@ -17,7 +17,7 @@
 // the constraint STATE value (input consumption position), sized
 // inputLength()+1, with backpointer reconstruction and widen-on-starvation.
 
-#include "jumanpp_ime/decoder.h"
+#include "eternitpe/decoder.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -27,8 +27,7 @@
 #include <utility>
 #include <vector>
 
-namespace jumanpp {
-namespace ime {
+namespace eternitpe {
 namespace {
 
 constexpr uint32_t kNone = 0xFFFFFFFFu;
@@ -263,5 +262,4 @@ std::vector<Candidate> BeamDecoder::decode(
   }
 }
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

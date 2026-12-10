@@ -18,10 +18,9 @@
 #include <string>
 #include <vector>
 
-#include "jumanpp_ime/reading_index.h"
+#include "eternitpe/reading_index.h"
 
-namespace jumanpp {
-namespace ime {
+namespace eternitpe {
 
 // §8 constraint state. Opaque per-constraint encoding; each constraint
 // class documents its own layout. ExactReadingConstraint stores the input
@@ -97,5 +96,4 @@ class ExactReadingConstraint final : public Constraint {
   std::u32string input_;
 };
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

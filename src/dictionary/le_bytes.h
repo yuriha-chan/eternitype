@@ -25,8 +25,7 @@
 #include <string>
 #include <string_view>
 
-namespace jumanpp {
-namespace ime {
+namespace eternitpe {
 namespace detail {
 
 inline void putU8(std::string* out, uint8_t value) {
@@ -116,5 +115,4 @@ struct BlobReader {
 };
 
 }  // namespace detail
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

@@ -23,10 +23,9 @@
 #include <string>
 #include <vector>
 
-#include "jumanpp_ime/decoder.h"
+#include "eternitpe/decoder.h"
 
-namespace jumanpp {
-namespace ime {
+namespace eternitpe {
 namespace test {
 
 namespace exhaustive_detail {
@@ -114,5 +113,4 @@ inline std::vector<Candidate> exhaustiveDecode(
 }
 
 }  // namespace test
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

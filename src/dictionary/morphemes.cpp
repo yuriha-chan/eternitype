@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "jumanpp_ime/morphemes.h"
+#include "eternitpe/morphemes.h"
 
 #include <cassert>
 #include <utility>
@@ -24,8 +24,12 @@
 #include "core/env.h"
 #include "jumandic/shared/jumandic_id_resolver.h"
 
-namespace jumanpp {
-namespace ime {
+using jumanpp::Status;
+using jumanpp::StringPiece;
+namespace core = jumanpp::core;
+namespace jumandic = jumanpp::jumandic;
+
+namespace eternitpe {
 
 Status MorphemeDictionary::load(core::JumanppEnv* env,
                                 MorphemeDictionary* result) {
@@ -151,5 +155,4 @@ void MorphemeDictionary::setRnnId(size_t idx, uint32_t rnnId) {
   }
 }
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

@@ -14,7 +14,7 @@
 # limitations under the License.
 
 # Unit 14 (Phase 4): engine-only RSS measurement (design §18 metric) +
-# smoke test for the jumanpp-ime binary (§14).
+# smoke test for the eternitpe binary (§14).
 #
 # /usr/bin/time -v does NOT exist in this environment; python3's
 # resource.getrusage(RUSAGE_CHILDREN).ru_maxrss is the kernel-exact
@@ -23,7 +23,7 @@ set -uo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(dirname "$HERE")"
-BIN="$ROOT/build/ime/jumanpp-ime"
+BIN="$ROOT/build/eternitpe/eternitpe"
 MODEL="$ROOT/third_party/jumanpp/model/jumandic.jppmdl"
 
 if [ ! -x "$BIN" ]; then

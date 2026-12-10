@@ -1,4 +1,4 @@
-# Consultation Ledger — jumanpp-ime
+# Consultation Ledger — eternitpe
 
 Potential questions for the User, unresolved assumptions, and established answers.
 Affected work is annotated as blocked (B) or proceeding (P).

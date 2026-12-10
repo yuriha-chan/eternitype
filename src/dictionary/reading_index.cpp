@@ -15,7 +15,7 @@
 // Unit 3: ReadingIndex::build + searches (design §6.2, §6.3).
 // Builds a codepoint-keyed trie over normalized dictionary readings and
 // flattens it into the header's contiguous node/pool storage.
-#include "jumanpp_ime/reading_index.h"
+#include "eternitpe/reading_index.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -27,11 +27,13 @@
 #include <vector>
 
 #include "le_bytes.h"
-#include "jumanpp_ime/morphemes.h"
-#include "jumanpp_ime/normalize.h"
+#include "eternitpe/morphemes.h"
+#include "eternitpe/normalize.h"
 
-namespace jumanpp {
-namespace ime {
+using jumanpp::Status;
+using jumanpp::StringPiece;
+
+namespace eternitpe {
 namespace {
 
 using detail::putU8;
@@ -388,5 +390,4 @@ Status ReadingIndex::deserializeFrom(std::string_view blob) {
   return Status::Ok();
 }
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

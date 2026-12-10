@@ -24,11 +24,10 @@
 #include <string_view>
 #include <vector>
 
-#include "jumanpp_ime/constraint.h"
-#include "jumanpp_ime/rnn_scorer.h"  // RnnState, RnnStepResult
+#include "eternitpe/constraint.h"
+#include "eternitpe/rnn_scorer.h"  // RnnState, RnnStepResult
 
-namespace jumanpp {
-namespace ime {
+namespace eternitpe {
 
 // §13 conversion options. beam_width >= 1, nbest >= 0 are preconditions.
 struct ConversionOptions {
@@ -106,5 +105,4 @@ class BeamDecoder {
   const SurfaceLookup* surfaces_;
 };
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

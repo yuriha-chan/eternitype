@@ -14,7 +14,7 @@
 
 // Unit 4: ReadingIndex cache — identity synthesis, file framing, and the
 // §6.2 load-or-rebuild policy. Byte layouts follow IMPLPLAN-4 §4.2/§4.3.
-#include "jumanpp_ime/reading_index_cache.h"
+#include "eternitpe/reading_index_cache.h"
 
 #include <sys/stat.h>
 
@@ -29,11 +29,14 @@
 
 #include "core/impl/model_format.h"
 #include "le_bytes.h"
-#include "jumanpp_ime/normalize.h"
-#include "jumanpp_ime/reading_index.h"
+#include "eternitpe/normalize.h"
+#include "eternitpe/reading_index.h"
 
-namespace jumanpp {
-namespace ime {
+using jumanpp::Status;
+using jumanpp::StringPiece;
+namespace core = jumanpp::core;
+
+namespace eternitpe {
 namespace {
 
 using detail::putU32;
@@ -288,5 +291,4 @@ Status loadOrBuildReadingIndex(const std::string& cachePath,
   return Status::Ok();
 }
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

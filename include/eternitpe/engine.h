@@ -26,17 +26,18 @@
 
 #include "util/status.hpp"
 
-#include "jumanpp_ime/decoder.h"  // ConversionOptions, Candidate, MorphemeId
-#include "jumanpp_ime/morphemes.h"
-#include "jumanpp_ime/rnn_scorer.h"
-#include "jumanpp_ime/reading_index.h"
+#include "eternitpe/decoder.h"  // ConversionOptions, Candidate, MorphemeId
+#include "eternitpe/morphemes.h"
+#include "eternitpe/rnn_scorer.h"
+#include "eternitpe/reading_index.h"
 
 namespace jumanpp {
 namespace core {
 class JumanppEnv;
 }  // namespace core
+}  // namespace jumanpp
 
-namespace ime {
+namespace eternitpe {
 
 // §13 load-time configuration (fields per IMPLPLAN-13 §2.2).
 struct ModelConfig {
@@ -52,7 +53,7 @@ class ConversionEngine {
  public:
   // Loads the model and builds (or cache-loads) every component. On non-Ok,
   // `*result` must be discarded (convert() defensively returns {}).
-  static Status load(const ModelConfig& config, ConversionEngine* result);
+  static jumanpp::Status load(const ModelConfig& config, ConversionEngine* result);
 
   // §13 conversion. `reading` = RAW UTF-8 (normalized internally per §7;
   // internal components never re-normalize — the engine is the outermost
@@ -82,7 +83,7 @@ class ConversionEngine {
 
  private:
   // In-place construction (RnnScorer is non-movable); see IMPLPLAN-13 §4.1.
-  std::unique_ptr<core::JumanppEnv> env_;
+  std::unique_ptr<jumanpp::core::JumanppEnv> env_;
   std::unique_ptr<MorphemeDictionary> dic_;
   std::unique_ptr<RnnScorer> rnn_;
   std::unique_ptr<ReadingIndex> index_;
@@ -90,5 +91,4 @@ class ConversionEngine {
   bool loaded_ = false;
 };
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

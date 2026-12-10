@@ -20,14 +20,14 @@
 // live model (§5): no ids, scores, codepoint counts, or ranking pins.
 #include <catch.hpp>
 
-#include "jumanpp_ime/adapters.h"
-#include "jumanpp_ime/constraint.h"
-#include "jumanpp_ime/decoder.h"
-#include "jumanpp_ime/morphemes.h"
-#include "jumanpp_ime/normalize.h"
-#include "jumanpp_ime/reading_index.h"
-#include "jumanpp_ime/rnn_scorer.h"
-#include "jumanpp_ime/unknown.h"
+#include "eternitpe/adapters.h"
+#include "eternitpe/constraint.h"
+#include "eternitpe/decoder.h"
+#include "eternitpe/morphemes.h"
+#include "eternitpe/normalize.h"
+#include "eternitpe/reading_index.h"
+#include "eternitpe/rnn_scorer.h"
+#include "eternitpe/unknown.h"
 
 #include "core/env.h"
 
@@ -40,7 +40,7 @@
 
 namespace {
 
-namespace jime = jumanpp::ime;
+namespace jime = eternitpe;
 
 // Catch2 v2 runs cases sequentially, so this lazy singleton loads the model
 // and builds every shared component exactly once. Order mirrors the
@@ -63,7 +63,7 @@ struct SharedFixture {
   }
 
   SharedFixture() {
-    const std::string modelPath = JUMANPP_IME_TEST_MODEL;
+    const std::string modelPath = ETERNITPE_TEST_MODEL;
     envOk = env.loadModel(modelPath).isOk();
     if (!envOk) return;
     dictOk = jime::MorphemeDictionary::load(&env, &dict).isOk();

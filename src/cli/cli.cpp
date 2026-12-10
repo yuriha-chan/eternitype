@@ -15,7 +15,7 @@
 // Unit 14 (Phase 4): CLI core (design §14) — argv parsing and the
 // conversion loop over an already-loaded engine.
 // BINDING plan: docs/phase4/IMPLPLAN-14-cli.md.
-#include "jumanpp_ime/cli.h"
+#include "eternitpe/cli.h"
 
 #include <cerrno>
 #include <cmath>
@@ -27,8 +27,9 @@
 #include <string_view>
 #include <vector>
 
-namespace jumanpp {
-namespace ime {
+using jumanpp::Status;
+
+namespace eternitpe {
 namespace {
 
 Status parsePositiveSize(const std::string& flag, const std::string& text,
@@ -263,5 +264,4 @@ int runCli(const CliArgs& args, const ConversionEngine& engine,
   return 0;
 }
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

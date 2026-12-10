@@ -16,7 +16,7 @@
 // Algorithm mirrors the empirically bit-exact probe (/tmp/opencode/probe5.cpp
 // Part 1+2). Scoring methods (initialState/step/finish/resolveUnknownId) adapt
 // probe Part 4 (IMPLPLAN-6 §4).
-#include "jumanpp_ime/rnn_scorer.h"
+#include "eternitpe/rnn_scorer.h"
 
 #include <cstddef>
 #include <cstring>
@@ -37,8 +37,15 @@
 #include "util/serialization.h"
 #include "util/types.hpp"
 
-namespace jumanpp {
-namespace ime {
+using jumanpp::i32;
+using jumanpp::u32;
+using jumanpp::Status;
+using jumanpp::StringPiece;
+namespace core = jumanpp::core;
+namespace util = jumanpp::util;
+namespace rnn = jumanpp::rnn;
+
+namespace eternitpe {
 
 // Mirror of RnnModelHeader (rnn_scorer_gbeam.cc:348-373). Field order is
 // binding: it must match the serialized layout exactly, with identical member
@@ -603,5 +610,4 @@ const std::vector<std::string>& RnnScorer::rnnFieldNames() const {
   return data_ == nullptr ? kEmpty : data_->rnnFieldNames;
 }
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

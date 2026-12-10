@@ -24,10 +24,10 @@
 
 #include "core/env.h"
 
-#include "jumanpp_ime/morphemes.h"
-#include "jumanpp_ime/normalize.h"
-#include "jumanpp_ime/reading_index.h"
-#include "jumanpp_ime/reading_index_cache.h"
+#include "eternitpe/morphemes.h"
+#include "eternitpe/normalize.h"
+#include "eternitpe/reading_index.h"
+#include "eternitpe/reading_index_cache.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -37,9 +37,9 @@
 
 namespace {
 
-namespace jime = jumanpp::ime;
+namespace jime = eternitpe;
 
-const std::string kModelPath = JUMANPP_IME_TEST_MODEL;
+const std::string kModelPath = ETERNITPE_TEST_MODEL;
 
 std::string tempPath(const std::string& label, int n) {
   const std::string path = std::string("/tmp/opencode/jppime_cache_test_") +

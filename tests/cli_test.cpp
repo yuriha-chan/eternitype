@@ -16,8 +16,8 @@
 // docs/phase4/SPEC-RED-14-cli.md; plan: docs/phase4/IMPLPLAN-14-cli.md (§6
 // case matrix). R-case expectations come from in-test engine.convert()
 // comparisons (faithful relay); rankings/surfaces/scores are never pinned.
-#include "jumanpp_ime/cli.h"
-#include "jumanpp_ime/engine.h"
+#include "eternitpe/cli.h"
+#include "eternitpe/engine.h"
 
 #include "catch.hpp"
 
@@ -29,7 +29,7 @@
 
 namespace {
 
-namespace jime = jumanpp::ime;
+namespace jime = eternitpe;
 
 // Catch2 v2 runs cases sequentially, so this lazy singleton loads the engine
 // exactly once (memory-only index: cache_path == ""), like engine_test.
@@ -38,7 +38,7 @@ struct SharedFixture {
   bool loaded = false;
 
   SharedFixture() {
-    const jime::ModelConfig config{JUMANPP_IME_TEST_MODEL, "", 3.0f};
+    const jime::ModelConfig config{ETERNITPE_TEST_MODEL, "", 3.0f};
     loaded = jime::ConversionEngine::load(config, &eng).isOk();
   }
 
@@ -54,7 +54,7 @@ jumanpp::Status parseArgs(std::initializer_list<const char*> tokens,
                           jime::CliArgs* args) {
   std::vector<const char*> argv;
   argv.reserve(tokens.size() + 1);
-  argv.push_back("jumanpp-ime");
+  argv.push_back("eternitpe");
   for (const char* token : tokens) {
     argv.push_back(token);
   }

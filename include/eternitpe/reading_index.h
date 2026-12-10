@@ -21,8 +21,7 @@
 
 #include "util/status.hpp"
 
-namespace jumanpp {
-namespace ime {
+namespace eternitpe {
 
 // §6.1 Morpheme::id type; alias shared by the index/constraint layers.
 using MorphemeId = uint32_t;
@@ -55,7 +54,7 @@ class ReadingIndex {
  public:
   // `dic` may be empty (default-constructed): yields an empty valid index.
   // Null `result` -> Status::InvalidParameter().
-  static Status build(const MorphemeDictionary& dic, ReadingIndex* result);
+  static jumanpp::Status build(const MorphemeDictionary& dic, ReadingIndex* result);
 
   // Every dictionary reading that is a prefix of input.substr(offset).
   // offset == input.size() -> {}; offset > input.size() -> {} (defensive).
@@ -70,8 +69,8 @@ class ReadingIndex {
   // Null `out` -> InvalidParameter. Re-callable. `deserializeFrom`
   // fully replaces the index contents on Ok; unknown version or a
   // corrupt/truncated blob -> non-Ok Status.
-  Status serializeTo(std::string* out) const;
-  Status deserializeFrom(std::string_view blob);
+  jumanpp::Status serializeTo(std::string* out) const;
+  jumanpp::Status deserializeFrom(std::string_view blob);
 
   const ReadingQualityMetrics& metrics() const noexcept { return metrics_; }
   size_t numReadings() const noexcept { return metrics_.distinctReadings; }
@@ -105,5 +104,4 @@ class ReadingIndex {
   ReadingQualityMetrics metrics_;
 };
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

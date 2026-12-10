@@ -25,14 +25,15 @@
 #include "util/status.hpp"
 #include "util/string_piece.h"
 
-#include "jumanpp_ime/morphemes.h"
+#include "eternitpe/morphemes.h"
 
 namespace jumanpp {
 namespace core {
 class JumanppEnv;
 }  // namespace core
+}  // namespace jumanpp
 
-namespace ime {
+namespace eternitpe {
 
 // jumandic.conf.in values — the shipped invocation's effective configuration.
 struct RnnLoadConfig {
@@ -83,13 +84,13 @@ class RnnScorer {
  public:
   // `env` must have successfully loadModel()'d the jumandic model; the env
   // must outlive this scorer (zero-copy views into its mmap).
-  static Status load(const core::JumanppEnv* env, RnnScorer* result,
+  static jumanpp::Status load(const jumanpp::core::JumanppEnv* env, RnnScorer* result,
                      const RnnLoadConfig& cfg = RnnLoadConfig{});
 
   // Fills Morpheme::rnnId for every record of `dic` (§6.1), via
   // MorphemeDictionary::setRnnId. `dic` must originate from the same env.
   // Re-runnable. Stats (optional out) describe this run.
-  Status buildVocabMap(MorphemeDictionary* dic, RnnVocabStats* stats = nullptr);
+  jumanpp::Status buildVocabMap(MorphemeDictionary* dic, RnnVocabStats* stats = nullptr);
 
   // ---- Unit 6 implements these (§9); stubs are honest-empty ----
   RnnState initialState() const;  // BOS state; empty when not loaded
@@ -114,7 +115,7 @@ class RnnScorer {
 
   // §11 runtime unknowns: resolve a surface (raw bytes, NOT normalized) via
   // the unk-index trie; miss -> unkId(). Precondition: loaded.
-  int32_t resolveUnknownId(StringPiece surface) const;
+  int32_t resolveUnknownId(jumanpp::StringPiece surface) const;
 
   // ---- observability (header + effective config; 0/"" when not loaded) ----
   int32_t layerSize() const;        // 96
@@ -139,5 +140,4 @@ class RnnScorer {
   std::unique_ptr<RnnData> data_;
 };
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

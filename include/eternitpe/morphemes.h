@@ -28,8 +28,9 @@ class DictionaryHolder;
 struct DictionaryField;
 }  // namespace dic
 }  // namespace core
+}  // namespace jumanpp
 
-namespace ime {
+namespace eternitpe {
 
 // Design §6.1: 形態素情報構造体.
 // String fields (surface/reading/baseform) are stored as 32-bit offsets into
@@ -64,16 +65,16 @@ class MorphemeDictionary {
  public:
   // `env` must have successfully loadModel()'d the jumandic model.
   // initFeatures() is NOT required for enumeration.
-  static Status load(core::JumanppEnv* env, MorphemeDictionary* result);
+  static jumanpp::Status load(jumanpp::core::JumanppEnv* env, MorphemeDictionary* result);
 
   size_t size() const noexcept { return morphemes_.size(); }
   const Morpheme& at(size_t idx) const;  // asserts idx < size()
 
   // Zero-copy views into the mmap'd model storage. Valid while the
   // JumanppEnv (its model file) stays alive.
-  StringPiece surface(size_t idx) const;
-  StringPiece reading(size_t idx) const;
-  StringPiece baseform(size_t idx) const;
+  jumanpp::StringPiece surface(size_t idx) const;
+  jumanpp::StringPiece reading(size_t idx) const;
+  jumanpp::StringPiece baseform(size_t idx) const;
 
   // Narrow mutator: the Phase-2 RNN adapter (RnnScorer::buildVocabMap) writes
   // the mapped RNN vocab id (§6.1 rnn_id) per record. No other mutation is
@@ -82,11 +83,10 @@ class MorphemeDictionary {
 
  private:
   std::vector<Morpheme> morphemes_;
-  const core::dic::DictionaryHolder* holder_ = nullptr;
-  const core::dic::DictionaryField* surfaceField_ = nullptr;
-  const core::dic::DictionaryField* readingField_ = nullptr;
-  const core::dic::DictionaryField* baseformField_ = nullptr;
+  const jumanpp::core::dic::DictionaryHolder* holder_ = nullptr;
+  const jumanpp::core::dic::DictionaryField* surfaceField_ = nullptr;
+  const jumanpp::core::dic::DictionaryField* readingField_ = nullptr;
+  const jumanpp::core::dic::DictionaryField* baseformField_ = nullptr;
 };
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

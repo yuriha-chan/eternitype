@@ -21,8 +21,7 @@
 #include "core/env.h"
 #include "util/status.hpp"
 
-namespace jumanpp {
-namespace ime {
+namespace eternitpe {
 
 class MorphemeDictionary;
 class ReadingIndex;
@@ -54,19 +53,19 @@ bool operator!=(const ReadingIndexIdentity& lhs,
 
 // `env` must have loadModel()'d successfully; `modelPath` is stat'ed for
 // size+mtime. Null `out` -> InvalidParameter; stat failure -> non-Ok.
-Status computeReadingIndexIdentity(const core::JumanppEnv& env,
+jumanpp::Status computeReadingIndexIdentity(const jumanpp::core::JumanppEnv& env,
                                    const std::string& modelPath,
                                    ReadingIndexIdentity* out);
 
 // Writes magic "JPPIME" + formatVersion + identity + payload
 // (IMPLPLAN-4 §4.2). IO errors -> non-Ok.
-Status saveReadingIndex(const std::string& path,
+jumanpp::Status saveReadingIndex(const std::string& path,
                         const ReadingIndexIdentity& identity,
                         const ReadingIndex& index);
 
 // Non-Ok on: missing/unreadable file, bad magic/formatVersion, corrupt or
 // truncated payload, or IDENTITY MISMATCH. Null `out` -> InvalidParameter.
-Status loadReadingIndex(const std::string& path,
+jumanpp::Status loadReadingIndex(const std::string& path,
                         const ReadingIndexIdentity& expected,
                         ReadingIndex* out);
 
@@ -74,11 +73,10 @@ Status loadReadingIndex(const std::string& path,
 // identity mismatch) rebuild from `dic`. `saveOnBuild` (default true)
 // overwrites the cache with the rebuilt index; a save failure does NOT
 // fail this call. An empty `cachePath` never touches disk.
-Status loadOrBuildReadingIndex(const std::string& cachePath,
+jumanpp::Status loadOrBuildReadingIndex(const std::string& cachePath,
                                const ReadingIndexIdentity& identity,
                                const MorphemeDictionary& dic,
                                ReadingIndex* out,
                                bool saveOnBuild = true);
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

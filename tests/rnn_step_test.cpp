@@ -25,13 +25,13 @@
 #include <string>
 #include <vector>
 
-#include "jumanpp_ime/rnn_scorer.h"
+#include "eternitpe/rnn_scorer.h"
 
 #include "core/env.h"
 
 namespace {
 
-namespace jime = jumanpp::ime;
+namespace jime = eternitpe;
 using Catch::Detail::Approx;
 
 // Catch2 v2 runs cases sequentially, so this lazy singleton performs the
@@ -46,7 +46,7 @@ struct SharedFixture {
   bool overrideOk = false;
 
   SharedFixture() {
-    envOk = env.loadModel(JUMANPP_IME_TEST_MODEL).isOk();
+    envOk = env.loadModel(ETERNITPE_TEST_MODEL).isOk();
     if (!envOk) {
       return;
     }

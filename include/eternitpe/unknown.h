@@ -23,10 +23,9 @@
 
 #include "util/string_piece.h"
 
-#include "jumanpp_ime/constraint.h"
+#include "eternitpe/constraint.h"
 
-namespace jumanpp {
-namespace ime {
+namespace eternitpe {
 
 // Per-input fallback morpheme table. Fragments are 1-codepoint slices of
 // the normalized input (§11 minimum): surface = reading = the fragment,
@@ -40,7 +39,7 @@ class UnknownMorphemeGenerator {
 
   size_t fragmentCount() const;             // == input length
   uint32_t baseId() const;                  // id of fragment 0
-  StringPiece fragment(size_t idx) const;   // UTF-8 bytes, stable storage
+  jumanpp::StringPiece fragment(size_t idx) const;   // UTF-8 bytes, stable storage
   uint32_t fragmentCodepoints(size_t idx) const;  // 1 (until §2.6 extension)
   size_t inputLength() const;
 
@@ -75,5 +74,4 @@ class ExactReadingWithFallbackConstraint final : public Constraint {
   const UnknownMorphemeGenerator* fallback_;
 };
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

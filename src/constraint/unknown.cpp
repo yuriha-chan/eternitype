@@ -17,12 +17,13 @@
 // is_unknown); ids are synthetic, in [baseId, baseId + inputLength()).
 // ExactReadingWithFallbackConstraint is the §11 composite: dictionary
 // transitions first, fallback transitions last (stable order).
-#include "jumanpp_ime/unknown.h"
+#include "eternitpe/unknown.h"
 
-#include "jumanpp_ime/normalize.h"
+#include "eternitpe/normalize.h"
 
-namespace jumanpp {
-namespace ime {
+using jumanpp::StringPiece;
+
+namespace eternitpe {
 
 UnknownMorphemeGenerator::UnknownMorphemeGenerator(std::u32string input,
                                                    uint32_t baseId)
@@ -92,5 +93,4 @@ size_t ExactReadingWithFallbackConstraint::inputLength() const {
   return exact_.inputLength();
 }
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

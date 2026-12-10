@@ -19,13 +19,12 @@
 
 #include <string_view>
 
-#include "jumanpp_ime/decoder.h"
-#include "jumanpp_ime/morphemes.h"
-#include "jumanpp_ime/rnn_scorer.h"
-#include "jumanpp_ime/unknown.h"
+#include "eternitpe/decoder.h"
+#include "eternitpe/morphemes.h"
+#include "eternitpe/rnn_scorer.h"
+#include "eternitpe/unknown.h"
 
-namespace jumanpp {
-namespace ime {
+namespace eternitpe {
 
 // Production DecoderScorer: delegates to RnnScorer with per-record
 // RnnStepInput. numCodepoints = normalized reading length == the input
@@ -86,5 +85,4 @@ class DictionarySurfaces final : public SurfaceLookup {
   const UnknownMorphemeGenerator* unknowns_;
 };
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

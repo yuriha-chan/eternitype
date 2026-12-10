@@ -22,11 +22,10 @@
 
 #include "util/status.hpp"
 
-#include "jumanpp_ime/decoder.h"  // ConversionOptions
-#include "jumanpp_ime/engine.h"
+#include "eternitpe/decoder.h"  // ConversionOptions
+#include "eternitpe/engine.h"
 
-namespace jumanpp {
-namespace ime {
+namespace eternitpe {
 
 struct CliArgs {
   std::string model_path;          // --model (REQUIRED)
@@ -42,7 +41,7 @@ struct CliArgs {
 // (the scan starts at index 1). Errors: missing --model, unknown flag,
 // missing flag value, invalid/non-positive beam/nbest, non-finite
 // floats, > 1 positional. Last occurrence of a repeated flag wins.
-Status parseCliArgs(int argc, const char* const* argv, CliArgs* args);
+jumanpp::Status parseCliArgs(int argc, const char* const* argv, CliArgs* args);
 
 // §14 conversion loop over an ALREADY-LOADED engine. Single-shot
 // (args.has_input): convert once, write, return 0. Otherwise read lines
@@ -54,5 +53,4 @@ Status parseCliArgs(int argc, const char* const* argv, CliArgs* args);
 int runCli(const CliArgs& args, const ConversionEngine& engine,
            std::istream& in, std::ostream& out, std::ostream& err);
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

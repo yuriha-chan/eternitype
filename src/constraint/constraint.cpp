@@ -12,10 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "jumanpp_ime/constraint.h"
+#include "eternitpe/constraint.h"
 
-namespace jumanpp {
-namespace ime {
+namespace eternitpe {
 
 ExactReadingConstraint::ExactReadingConstraint(const ReadingIndex& index,
                                                 std::u32string input)
@@ -55,5 +54,4 @@ bool ExactReadingConstraint::accepting(const ConstraintState& state) const {
 
 size_t ExactReadingConstraint::inputLength() const { return input_.size(); }
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe

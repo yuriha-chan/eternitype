@@ -18,7 +18,7 @@
 // includes only so the target builds.
 #include <catch.hpp>
 
-#include "jumanpp_ime/morphemes.h"
+#include "eternitpe/morphemes.h"
 
 #include <vector>
 
@@ -26,24 +26,24 @@
 
 TEST_CASE("Unit2 case 1: model and dictionary load succeed", "[morphemes]") {
   jumanpp::core::JumanppEnv env;
-  REQUIRE(env.loadModel(JUMANPP_IME_TEST_MODEL).isOk());
-  jumanpp::ime::MorphemeDictionary dict;
-  REQUIRE(jumanpp::ime::MorphemeDictionary::load(&env, &dict).isOk());
+  REQUIRE(env.loadModel(ETERNITPE_TEST_MODEL).isOk());
+  eternitpe::MorphemeDictionary dict;
+  REQUIRE(eternitpe::MorphemeDictionary::load(&env, &dict).isOk());
 }
 
 TEST_CASE("Unit2 case 2: dictionary scale sanity", "[morphemes]") {
   jumanpp::core::JumanppEnv env;
-  REQUIRE(env.loadModel(JUMANPP_IME_TEST_MODEL).isOk());
-  jumanpp::ime::MorphemeDictionary dict;
-  REQUIRE(jumanpp::ime::MorphemeDictionary::load(&env, &dict).isOk());
+  REQUIRE(env.loadModel(ETERNITPE_TEST_MODEL).isOk());
+  eternitpe::MorphemeDictionary dict;
+  REQUIRE(eternitpe::MorphemeDictionary::load(&env, &dict).isOk());
   CHECK(dict.size() > 50000);
 }
 
 TEST_CASE("Unit2 case 3: 医者 fields and id equals scan index", "[morphemes]") {
   jumanpp::core::JumanppEnv env;
-  REQUIRE(env.loadModel(JUMANPP_IME_TEST_MODEL).isOk());
-  jumanpp::ime::MorphemeDictionary dict;
-  REQUIRE(jumanpp::ime::MorphemeDictionary::load(&env, &dict).isOk());
+  REQUIRE(env.loadModel(ETERNITPE_TEST_MODEL).isOk());
+  eternitpe::MorphemeDictionary dict;
+  REQUIRE(eternitpe::MorphemeDictionary::load(&env, &dict).isOk());
 
   bool found = false;
   for (size_t i = 0; i < dict.size(); ++i) {
@@ -65,9 +65,9 @@ TEST_CASE("Unit2 case 3: 医者 fields and id equals scan index", "[morphemes]")
 
 TEST_CASE("Unit2 case 4: 今日 reading きょう nouns", "[morphemes]") {
   jumanpp::core::JumanppEnv env;
-  REQUIRE(env.loadModel(JUMANPP_IME_TEST_MODEL).isOk());
-  jumanpp::ime::MorphemeDictionary dict;
-  REQUIRE(jumanpp::ime::MorphemeDictionary::load(&env, &dict).isOk());
+  REQUIRE(env.loadModel(ETERNITPE_TEST_MODEL).isOk());
+  eternitpe::MorphemeDictionary dict;
+  REQUIRE(eternitpe::MorphemeDictionary::load(&env, &dict).isOk());
 
   bool found = false;
   for (size_t i = 0; i < dict.size(); ++i) {
@@ -85,9 +85,9 @@ TEST_CASE("Unit2 case 4: 今日 reading きょう nouns", "[morphemes]") {
 
 TEST_CASE("Unit2 case 5: 行った reading いった", "[morphemes]") {
   jumanpp::core::JumanppEnv env;
-  REQUIRE(env.loadModel(JUMANPP_IME_TEST_MODEL).isOk());
-  jumanpp::ime::MorphemeDictionary dict;
-  REQUIRE(jumanpp::ime::MorphemeDictionary::load(&env, &dict).isOk());
+  REQUIRE(env.loadModel(ETERNITPE_TEST_MODEL).isOk());
+  eternitpe::MorphemeDictionary dict;
+  REQUIRE(eternitpe::MorphemeDictionary::load(&env, &dict).isOk());
 
   bool found = false;
   for (size_t i = 0; i < dict.size(); ++i) {
@@ -105,9 +105,9 @@ TEST_CASE("Unit2 case 5: 行った reading いった", "[morphemes]") {
 
 TEST_CASE("Unit2 case 6: 読んだ reading よんだ", "[morphemes]") {
   jumanpp::core::JumanppEnv env;
-  REQUIRE(env.loadModel(JUMANPP_IME_TEST_MODEL).isOk());
-  jumanpp::ime::MorphemeDictionary dict;
-  REQUIRE(jumanpp::ime::MorphemeDictionary::load(&env, &dict).isOk());
+  REQUIRE(env.loadModel(ETERNITPE_TEST_MODEL).isOk());
+  eternitpe::MorphemeDictionary dict;
+  REQUIRE(eternitpe::MorphemeDictionary::load(&env, &dict).isOk());
 
   bool found = false;
   for (size_t i = 0; i < dict.size(); ++i) {
@@ -126,9 +126,9 @@ TEST_CASE("Unit2 case 6: 読んだ reading よんだ", "[morphemes]") {
 
 TEST_CASE("Unit2 case 7: はし homophones and verbs", "[morphemes]") {
   jumanpp::core::JumanppEnv env;
-  REQUIRE(env.loadModel(JUMANPP_IME_TEST_MODEL).isOk());
-  jumanpp::ime::MorphemeDictionary dict;
-  REQUIRE(jumanpp::ime::MorphemeDictionary::load(&env, &dict).isOk());
+  REQUIRE(env.loadModel(ETERNITPE_TEST_MODEL).isOk());
+  eternitpe::MorphemeDictionary dict;
+  REQUIRE(eternitpe::MorphemeDictionary::load(&env, &dict).isOk());
 
   size_t homophones = 0;
   bool hasVerb = false;
@@ -154,9 +154,9 @@ TEST_CASE("Unit2 case 7: はし homophones and verbs", "[morphemes]") {
 
 TEST_CASE("Unit2 case 8: 今日 has multiple readings", "[morphemes]") {
   jumanpp::core::JumanppEnv env;
-  REQUIRE(env.loadModel(JUMANPP_IME_TEST_MODEL).isOk());
-  jumanpp::ime::MorphemeDictionary dict;
-  REQUIRE(jumanpp::ime::MorphemeDictionary::load(&env, &dict).isOk());
+  REQUIRE(env.loadModel(ETERNITPE_TEST_MODEL).isOk());
+  eternitpe::MorphemeDictionary dict;
+  REQUIRE(eternitpe::MorphemeDictionary::load(&env, &dict).isOk());
 
   std::vector<size_t> indexes;
   bool hasKyou = false;
@@ -186,9 +186,9 @@ TEST_CASE("Unit2 case 8: 今日 has multiple readings", "[morphemes]") {
 
 TEST_CASE("Unit2 case 9: all surfaces non-empty", "[morphemes]") {
   jumanpp::core::JumanppEnv env;
-  REQUIRE(env.loadModel(JUMANPP_IME_TEST_MODEL).isOk());
-  jumanpp::ime::MorphemeDictionary dict;
-  REQUIRE(jumanpp::ime::MorphemeDictionary::load(&env, &dict).isOk());
+  REQUIRE(env.loadModel(ETERNITPE_TEST_MODEL).isOk());
+  eternitpe::MorphemeDictionary dict;
+  REQUIRE(eternitpe::MorphemeDictionary::load(&env, &dict).isOk());
 
   REQUIRE(dict.size() > 50000);
   size_t emptySurfaces = 0;
@@ -200,9 +200,9 @@ TEST_CASE("Unit2 case 9: all surfaces non-empty", "[morphemes]") {
 
 TEST_CASE("Unit2 case 10: rnnId and isUnknown sentinels", "[morphemes]") {
   jumanpp::core::JumanppEnv env;
-  REQUIRE(env.loadModel(JUMANPP_IME_TEST_MODEL).isOk());
-  jumanpp::ime::MorphemeDictionary dict;
-  REQUIRE(jumanpp::ime::MorphemeDictionary::load(&env, &dict).isOk());
+  REQUIRE(env.loadModel(ETERNITPE_TEST_MODEL).isOk());
+  eternitpe::MorphemeDictionary dict;
+  REQUIRE(eternitpe::MorphemeDictionary::load(&env, &dict).isOk());
 
   REQUIRE(dict.size() > 50000);
   size_t violations = 0;
@@ -215,9 +215,9 @@ TEST_CASE("Unit2 case 10: rnnId and isUnknown sentinels", "[morphemes]") {
 
 TEST_CASE("Unit2 case 11: ids and at() are consistent", "[morphemes]") {
   jumanpp::core::JumanppEnv env;
-  REQUIRE(env.loadModel(JUMANPP_IME_TEST_MODEL).isOk());
-  jumanpp::ime::MorphemeDictionary dict;
-  REQUIRE(jumanpp::ime::MorphemeDictionary::load(&env, &dict).isOk());
+  REQUIRE(env.loadModel(ETERNITPE_TEST_MODEL).isOk());
+  eternitpe::MorphemeDictionary dict;
+  REQUIRE(eternitpe::MorphemeDictionary::load(&env, &dict).isOk());
 
   REQUIRE(dict.size() > 50000);
   std::vector<bool> seen(dict.size(), false);
@@ -242,7 +242,7 @@ TEST_CASE("Unit2 case 11: ids and at() are consistent", "[morphemes]") {
 
 TEST_CASE("Unit2 case 12: load fails for a bogus model path", "[morphemes]") {
   jumanpp::core::JumanppEnv env;
-  REQUIRE(!env.loadModel("/nonexistent/jumanpp_ime_bogus_model.jppmdl").isOk());
-  jumanpp::ime::MorphemeDictionary dict;
-  CHECK(!jumanpp::ime::MorphemeDictionary::load(&env, &dict).isOk());
+  REQUIRE(!env.loadModel("/nonexistent/eternitpe_bogus_model.jppmdl").isOk());
+  eternitpe::MorphemeDictionary dict;
+  CHECK(!eternitpe::MorphemeDictionary::load(&env, &dict).isOk());
 }

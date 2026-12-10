@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "jumanpp_ime/normalize.h"
+#include "eternitpe/normalize.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -20,8 +20,7 @@
 
 #include "utf8proc.h"
 
-namespace jumanpp {
-namespace ime {
+namespace eternitpe {
 namespace {
 
 constexpr char32_t kHalfwidthToFullwidth[] = {
@@ -162,5 +161,4 @@ std::string toUtf8(std::u32string_view cps) {
   return out;
 }
 
-}  // namespace ime
-}  // namespace jumanpp
+}  // namespace eternitpe
