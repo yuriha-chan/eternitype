@@ -26,6 +26,12 @@
 
 namespace eternitype {
 
+// Unit 18 (IMPLPLAN-18 §2.1): every synthetic id emitted by
+// UnknownMorphemeGenerator is a 1-cp (1-mora) fragment today; that
+// "fill the gap" class (user m1591) gets a doubled S_local. Scoring
+// constant, NOT a config knob.
+inline constexpr float kOneMoraUnknownFactor = 2.0f;
+
 // Unit 16 Stage B (IMPLPLAN-16 §2.2): the 和語動詞 stem signature and its
 // S_local penalty. Matches dictionary records by RESOLVED ids (pos == 動詞's
 // external id, conjForm == 語幹's external id; resolved programmatically at
@@ -57,7 +63,8 @@ jumanpp::Status resolveStemRule(const jumanpp::core::JumanppEnv& env,
 //
 // Unit 11 (§11, IMPLPLAN-11 §3): synthetic ids >= dic.size() score through
 // the stock unknown handling (resolveUnknownId + exception) and carry the
-// unknown penalty as S_local (local_score = -unknownPenalty per §2.2).
+// unknown penalty as S_local (local_score = -unknownPenalty ×
+// kOneMoraUnknownFactor per IMPLPLAN-18 §2.2).
 // `unknowns` = the per-input fragment table; nullptr = dictionary-only.
 class ProductionScorer final : public DecoderScorer {
  public:
@@ -72,7 +79,8 @@ class ProductionScorer final : public DecoderScorer {
 
   // Unit 12 (§9 batching, IMPLPLAN-12 §4.5): delegates to
   // RnnScorer::stepBatch with the same input prep as step(); synthetic
-  // ids carry -unknownPenalty in local_score afterwards.
+  // ids carry -unknownPenalty × kOneMoraUnknownFactor in local_score
+  // afterwards (IMPLPLAN-18 §2.1).
   std::vector<RnnStepResult> stepBatch(
       const std::vector<const RnnState*>& states,
       const std::vector<BatchRequest>& requests) const override;
@@ -96,10 +104,10 @@ class ProductionScorer final : public DecoderScorer {
   // reading length == the consumed input span, IMPLPLAN-10 §2.5).
   RnnStepInput prepInput(MorphemeId morpheme) const;
 
-  // Unit 16 Stage B: S_local for any id — synthetic ids (> dictionary
-  // size) get -unknownPenalty; dictionary ids matching the stem
-  // signature (pos == posId && conjForm == conjFormId) get
-  // -stemPenalty; else 0.0f.
+  // Unit 16 Stage B + Unit 18: S_local for any id — synthetic ids
+  // (> dictionary size) get -unknownPenalty × kOneMoraUnknownFactor;
+  // dictionary ids matching the stem signature
+  // (pos == posId && conjForm == conjFormId) get -stemPenalty; else 0.0f.
   float localScoreFor(MorphemeId morpheme) const;
 };
 

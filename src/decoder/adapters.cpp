@@ -16,7 +16,8 @@
 // IMPLPLAN-10 §4 algorithm: thin delegation, no caching, no logging.
 // GREEN-verified 12/12 (tests/adapters_test.cpp, C1–C12).
 // Unit 11 (§11): synthetic-id branches score unknown fragments through
-// RnnScorer's unknown path and carry -unknownPenalty in local_score
+// RnnScorer's unknown path and carry
+// -unknownPenalty * kOneMoraUnknownFactor in local_score
 // (design §3: 未知語処理 is the S_local term; Transition.penalty stays
 // reserved for §16 constraints).
 #include "eternitype/adapters.h"
@@ -138,7 +139,7 @@ RnnStepInput ProductionScorer::prepInput(MorphemeId morpheme) const {
 
 float ProductionScorer::localScoreFor(MorphemeId morpheme) const {
   if (morpheme >= dic_->size()) {
-    return -unknownPenalty_;
+    return -unknownPenalty_ * kOneMoraUnknownFactor;
   }
   if (stemRule_.penalty != 0.0f && stemRule_.posId != 0 &&
       stemRule_.conjFormId != 0) {

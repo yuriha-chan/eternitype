@@ -40,6 +40,8 @@ namespace {
 
 namespace jime = eternitype;
 
+constexpr float kExpectedOneMoraFactor = 2.0f;  // independent pin of m1591
+
 struct SharedFixture {
   jumanpp::core::JumanppEnv env;
   jime::MorphemeDictionary dict;
@@ -314,7 +316,7 @@ TEST_CASE("Unit11 case U-C4: scorer adapter delegates unknown ids to the LM",
     REQUIRE(actual.state.hidden == expected.state.hidden);
     CHECK(actual.state.lastId == expected.state.lastId);
     CHECK(actual.score == expected.score);
-    CHECK(actual.local_score == -penalty);
+    CHECK(actual.local_score == -penalty * kExpectedOneMoraFactor);
   }
 
   const size_t hit = firstKnownHit(fx);
@@ -386,7 +388,7 @@ TEST_CASE("Unit11 case U-C6: unknown-only input converts via the fallback",
     checkCandidateTrace(candidate, input, fx, gen);
     CHECK(candidate.surface == jime::toUtf8(input));
     CHECK(candidate.local_score ==
-          -penalty * static_cast<float>(input.size()));
+          -penalty * kExpectedOneMoraFactor * static_cast<float>(input.size()));
   }
   checkDistinctSurfaces(result);
 }

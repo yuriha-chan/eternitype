@@ -44,6 +44,8 @@ namespace {
 
 namespace jime = eternitype;
 
+constexpr float kExpectedOneMoraFactor = 2.0f;  // independent pin of m1591
+
 // Catch2 v2 runs cases sequentially, so this lazy singleton loads the model
 // and builds every shared component exactly once. Order mirrors the
 // score_compat fixture (IMPLPLAN-10 §2.7) minus the stock JumanppExec.
@@ -506,7 +508,8 @@ TEST_CASE("Unit12 case A-C13: ProductionScorer::stepBatch matches per-item "
     REQUIRE(batch[i].state.hidden.size() == expected.state.hidden.size());
     CHECK(batch[i].state.hidden == expected.state.hidden);
     const bool isSynthetic = requests[i].morpheme >= fx.dict.size();
-    CHECK(batch[i].local_score == (isSynthetic ? -penalty : 0.0f));
+    CHECK(batch[i].local_score ==
+          (isSynthetic ? -penalty * kExpectedOneMoraFactor : 0.0f));
   }
 }
 
@@ -719,5 +722,5 @@ TEST_CASE("Unit16 case A-C17: batched stem scoring matches per-item step()",
   CHECK(batch[0].local_score == -2.5f);
   CHECK(batch[1].local_score == 0.0f);
   CHECK(batch[2].local_score == 0.0f);
-  CHECK(batch[3].local_score == -3.0f);
+  CHECK(batch[3].local_score == -6.0f);
 }

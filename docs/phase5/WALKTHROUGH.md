@@ -109,3 +109,30 @@ corrections), SPEC-RED-17, SPEC-GREEN-17, Implementation_Notes.Rerank_{RED,GREEN
 - Final gates firsthand: full ctest 14/14 (130.88 s); smokes: --linear-weight
   0.5 JSON top-1 今日は医者に行く score −6.00992 = rnn −7.46355 +
   0.5·2.90727, linear_score relayed 2.90727; plain A-config output unchanged.
+
+## Unit 18 — 1-mora unknown S_local surcharge (user m1591) — COMPLETE 2026-12-10
+
+Cost-formula plan A: synthetic (1-cp fragment) unknowns now carry
+local_score = −unknownPenalty × kOneMoraUnknownFactor (= 2.0f, named constant
+in adapters.h; NOT a config knob; --unknown-penalty still scales the family).
+Effective 1-cp unknown step ≈ −12.40 vs dictionary median −9.15 — pricier than
+any typical dictionary step, still available as the deadlock-breaker.
+Documents: IMPLPLAN-18 (+§9 supersession record for the old pricing text),
+Implementation_Notes.UnknownMora_{RED,GREEN}.
+
+- Lead audit of the delegate-drafted plan: decision-faithful; all four pin
+  sites (adapters A-C13/A-C17, unknown U-C4/U-C6, engine E-C12) verified
+  verbatim in code before skeleton.
+- Skeleton (lead): kOneMoraUnknownFactor + header comment refresh only;
+  BUILD-OK + full ctest 14/14 (behavior-neutral gate).
+- RED (fresh delegate): exact §6 prediction — adapters 17|15|2 exit 3,
+  unknown 12|10|2 exit 4, engine 27|26|1 exit 1; all discrimination checks
+  passed; only the three test files touched.
+- GREEN (fresh delegate): one-line localScoreFor change + stale comment
+  refresh; adapters 1049 / unknown 400 / engine 1326 assertions all green;
+  full ctest 14/14 (129.85 s).
+- Lead REFACTOR: no edit — grep confirms no stale −unknownPenalty formula
+  claims remain in src/include comments (single helper = single edit site,
+  per the Unit-16 consolidation).
+- Smoke firsthand: ۶۶۶ (no-match) → 1 candidate, 3 synthetic fragments,
+  local_score −18.0 = 3×(−3.0×2.0), score −37.2143 = −19.2143 + −18.0.

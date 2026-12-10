@@ -18,8 +18,8 @@
 // ground truth (probe_engine_run.log), §2 settled contracts.
 // Every case REQUIRES its load first (live gating, score_compat pattern).
 // Pins are limited to E-C1's dictionary-size/penalty echo and E-C12's §11
-// penalty contract (3 fragments x default 3.0f). Rankings, exact surfaces and
-// score magnitudes are never pinned.
+// penalty contract (3 fragments x default 3.0f x 2.0f). Rankings, exact
+// surfaces and score magnitudes are never pinned.
 #include "eternitype/engine.h"
 #include "eternitype/linear_scorer.h"
 #include "eternitype/normalize.h"
@@ -39,6 +39,8 @@
 namespace {
 
 namespace jime = eternitype;
+
+constexpr float kExpectedOneMoraFactor = 2.0f;  // independent pin of m1591
 
 // Catch2 v2 runs cases sequentially, so this lazy singleton loads the engine
 // exactly once (memory-only index: cache_path == "").
@@ -328,8 +330,8 @@ TEST_CASE("Unit13 case 12: no-match input falls back to one synthetic candidate"
     CHECK(id >= eng.dictionarySize());
   }
   CHECK(c.surface == jime::toUtf8(jime::normalize(raw)));
-  // §11 penalty contract at the default ModelConfig value: 3 fragments x 3.0f.
-  CHECK(c.local_score == -9.0f);
+  // §11 penalty contract at the default ModelConfig value: 3 fragments x 3.0f x 2.0f.
+  CHECK(c.local_score == -18.0f);
 }
 
 TEST_CASE("Unit13 case 13: empty input yields one empty candidate", "[engine]") {
