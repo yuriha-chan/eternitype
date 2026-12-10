@@ -201,7 +201,7 @@ TEST_CASE("Unit9 case 1: empty input yields exactly one empty candidate",
   REQUIRE(result.size() == 1);
   CHECK(result[0].surface.empty());
   CHECK(result[0].morphemes.empty());
-  CHECK(result[0].score == 1.0f * finish0);
+  CHECK(result[0].score == 0.0f);
   CHECK(result[0].rnn_score == 0.0f);
   CHECK(result[0].linear_score == 0.0f);
   CHECK(result[0].local_score == 0.0f);
@@ -238,9 +238,8 @@ TEST_CASE("Unit9 case 2: single chain scores and reconstructs backpointers",
   REQUIRE(result.size() == 1);
   CHECK(result[0].morphemes == std::vector<MorphemeId>{m1, m2, m3});
   CHECK(result[0].surface == "きょうは");
-  CHECK(result[0].score == (((0.0f + 1.0f * 1.5f) + 1.0f * (-0.25f)) +
-                            1.0f * 2.0f) +
-                               1.0f * (-0.5f));
+  CHECK(result[0].score ==
+        (((0.0f + 1.0f * 1.5f) + 1.0f * (-0.25f)) + 1.0f * 2.0f));
   CHECK(result[0].rnn_score == (1.5f + (-0.25f)) + 2.0f);
   CHECK(result[0].linear_score == 0.0f);
   CHECK(result[0].local_score == 0.0f);
@@ -273,10 +272,10 @@ TEST_CASE("Unit9 case 3: branch competition ranks by total score",
   REQUIRE(result.size() == 2);
   CHECK(result[0].morphemes == std::vector<MorphemeId>{mB});
   CHECK(result[0].surface == "い");
-  CHECK(result[0].score == (0.0f + 1.0f * 1.5f) + 1.0f * (-0.8f));
+  CHECK(result[0].score == (0.0f + 1.0f * 1.5f));
   CHECK(result[1].morphemes == std::vector<MorphemeId>{mA});
   CHECK(result[1].surface == "あ");
-  CHECK(result[1].score == (0.0f + 1.0f * 0.5f) + 1.0f * (-0.7f));
+  CHECK(result[1].score == (0.0f + 1.0f * 0.5f));
 }
 
 TEST_CASE("Unit9 case 4: width-1 pruning exposes the beam trap", "[decoder]") {
@@ -313,8 +312,7 @@ TEST_CASE("Unit9 case 4: width-1 pruning exposes the beam trap", "[decoder]") {
   REQUIRE(narrowResult.size() == 1);
   CHECK(narrowResult[0].morphemes == std::vector<MorphemeId>{mA, mEnd});
   CHECK(narrowResult[0].surface == "AE");
-  CHECK(narrowResult[0].score == ((0.0f + 1.0f * 5.0f) + 1.0f * 0.2f) +
-                                      1.0f * (-0.6f));
+  CHECK(narrowResult[0].score == ((0.0f + 1.0f * 5.0f) + 1.0f * 0.2f));
 
   ConversionOptions wide;
   wide.beam_width = 8;
@@ -323,12 +321,10 @@ TEST_CASE("Unit9 case 4: width-1 pruning exposes the beam trap", "[decoder]") {
   REQUIRE(wideResult.size() == 2);
   CHECK(wideResult[0].morphemes == std::vector<MorphemeId>{mB, mEnd});
   CHECK(wideResult[0].surface == "BE");
-  CHECK(wideResult[0].score == ((0.0f + 1.0f * 1.0f) + 1.0f * 9.0f) +
-                                    1.0f * (-0.6f));
+  CHECK(wideResult[0].score == ((0.0f + 1.0f * 1.0f) + 1.0f * 9.0f));
   CHECK(wideResult[1].morphemes == std::vector<MorphemeId>{mA, mEnd});
   CHECK(wideResult[1].surface == "AE");
-  CHECK(wideResult[1].score == ((0.0f + 1.0f * 5.0f) + 1.0f * 0.2f) +
-                                    1.0f * (-0.6f));
+  CHECK(wideResult[1].score == ((0.0f + 1.0f * 5.0f) + 1.0f * 0.2f));
 }
 
 TEST_CASE("Unit9 case 5: identical surfaces keep the best sequence",
@@ -401,7 +397,7 @@ TEST_CASE("Unit9 case 6: widening on a starved nbest recovers a unique surface",
   CHECK(result[1].score == (0.0f + 1.0f * 1.0f) + 1.0f * 0.0f);
 }
 
-TEST_CASE("Unit9 case 7: EOS score decides an equal-total ranking",
+TEST_CASE("Unit9 case 7: equal totals fall back to the morpheme-chain tie-break",
           "[decoder]") {
   const MorphemeId mA = 7;
   const MorphemeId mB = 8;
@@ -427,9 +423,9 @@ TEST_CASE("Unit9 case 7: EOS score decides an equal-total ranking",
 
   REQUIRE(result.size() == 2);
   CHECK(result[0].morphemes == std::vector<MorphemeId>{mA});
-  CHECK(result[0].score == (0.0f + 1.0f * 1.0f) + 1.0f * 0.3f);
+  CHECK(result[0].score == (0.0f + 1.0f * 1.0f));
   CHECK(result[1].morphemes == std::vector<MorphemeId>{mB});
-  CHECK(result[1].score == (0.0f + 1.0f * 1.0f) + 1.0f * (-0.3f));
+  CHECK(result[1].score == (0.0f + 1.0f * 1.0f));
 }
 
 TEST_CASE("Unit9 case 8: rnn_weight scales every RNN contribution",
@@ -463,8 +459,7 @@ TEST_CASE("Unit9 case 8: rnn_weight scales every RNN contribution",
   const std::vector<Candidate> result = decoder.decode(constraint, options);
 
   REQUIRE(result.size() == 1);
-  CHECK(result[0].score ==
-        ((3.0f * 1.5f + 3.0f * (-0.25f)) + 3.0f * 2.0f) + 3.0f * (-0.5f));
+  CHECK(result[0].score == ((3.0f * 1.5f + 3.0f * (-0.25f)) + 3.0f * 2.0f));
   CHECK(result[0].rnn_score == (1.5f + (-0.25f)) + 2.0f);
 }
 
@@ -497,10 +492,9 @@ TEST_CASE("Unit9 case 9: transition penalty is subtracted in op order",
       decoder.decode(constraint, ConversionOptions{});
 
   REQUIRE(result.size() == 1);
-  CHECK(result[0].score == (((((0.0f + 1.0f * 1.5f) + 1.0f * (-0.25f)) -
-                               2.5f) +
-                              1.0f * 2.0f) +
-                             1.0f * (-0.5f)));
+  CHECK(result[0].score == ((((0.0f + 1.0f * 1.5f) + 1.0f * (-0.25f)) -
+                              2.5f) +
+                             1.0f * 2.0f));
   CHECK(result[0].rnn_score == (1.5f + (-0.25f)) + 2.0f);
 }
 
@@ -534,7 +528,7 @@ TEST_CASE("Unit9 case 10: long chain reconstructs surface and morphemes",
 
   const float expectedRnn =
       ((((0.1f + 0.1f) + 0.1f) + 0.1f) + 0.1f) + 0.1f;
-  const float expectedScore = expectedRnn + 1.0f * (-0.3f);
+  const float expectedScore = expectedRnn;
 
   REQUIRE(result.size() == 1);
   CHECK(result[0].surface == "あいうえおか");
@@ -784,8 +778,7 @@ TEST_CASE("Unit11 case D-C15: local score accumulates and gamma scales the "
         ((((((0.0f + 1.0f * 1.5f) + 2.0f * 1.0f) + 1.0f * (-0.25f)) +
             2.0f * 1.0f) +
            1.0f * 2.0f) +
-          2.0f * 1.0f) +
-         1.0f * (-0.5f));
+          2.0f * 1.0f));
 }
 
 TEST_CASE("Unit11 case D-C16: gamma zero removes local from the total",
@@ -826,8 +819,7 @@ TEST_CASE("Unit11 case D-C16: gamma zero removes local from the total",
   CHECK(result[0].local_score ==
         static_cast<float>(result[0].morphemes.size()) * 1.0f);
   CHECK(result[0].score ==
-        ((((0.0f + 1.0f * 1.5f) + 1.0f * (-0.25f)) + 1.0f * 2.0f) +
-         1.0f * (-0.5f)));
+        (((0.0f + 1.0f * 1.5f) + 1.0f * (-0.25f)) + 1.0f * 2.0f));
 }
 
 TEST_CASE("Unit12 case D-C17: the decoder scores through one batch call",
@@ -866,9 +858,8 @@ TEST_CASE("Unit12 case D-C17: the decoder scores through one batch call",
   REQUIRE(result.size() == 1);
   CHECK(result[0].morphemes == std::vector<MorphemeId>{m1, m2, m3});
   CHECK(result[0].surface == "きょうは");
-  CHECK(result[0].score == (((0.0f + 1.0f * 1.5f) + 1.0f * (-0.25f)) +
-                            1.0f * 2.0f) +
-                               1.0f * (-0.5f));
+  CHECK(result[0].score ==
+        (((0.0f + 1.0f * 1.5f) + 1.0f * (-0.25f)) + 1.0f * 2.0f));
   CHECK(result[0].rnn_score == (1.5f + (-0.25f)) + 2.0f);
   CHECK(result[0].linear_score == 0.0f);
   CHECK(result[0].local_score == 0.0f);
@@ -906,9 +897,8 @@ TEST_CASE("Unit12 case D-C18: a scorer without stepBatch uses the default "
   REQUIRE(result.size() == 1);
   CHECK(result[0].morphemes == std::vector<MorphemeId>{m1, m2, m3});
   CHECK(result[0].surface == "きょうは");
-  CHECK(result[0].score == (((0.0f + 1.0f * 1.5f) + 1.0f * (-0.25f)) +
-                            1.0f * 2.0f) +
-                               1.0f * (-0.5f));
+  CHECK(result[0].score ==
+        (((0.0f + 1.0f * 1.5f) + 1.0f * (-0.25f)) + 1.0f * 2.0f));
   CHECK(result[0].rnn_score == (1.5f + (-0.25f)) + 2.0f);
 }
 
@@ -987,11 +977,9 @@ TEST_CASE("Unit12 case D-C20: a satisfying widen keeps growing to nbest",
   REQUIRE(result.size() == 2);
   CHECK(result[0].surface == "BE");
   CHECK(result[0].morphemes == std::vector<MorphemeId>{mB, mEnd});
-  CHECK(result[0].score ==
-        ((0.0f + 1.0f * 1.5f) + 1.0f * 0.2f) + 1.0f * (-0.4f));
+  CHECK(result[0].score == ((0.0f + 1.0f * 1.5f) + 1.0f * 0.2f));
   CHECK(result[1].surface == "AE");
   CHECK(result[1].morphemes == std::vector<MorphemeId>{mA, mEnd});
-  CHECK(result[1].score ==
-        ((0.0f + 1.0f * 0.5f) + 1.0f * 0.2f) + 1.0f * (-0.4f));
+  CHECK(result[1].score == ((0.0f + 1.0f * 0.5f) + 1.0f * 0.2f));
   CHECK(constraint.expandCalls == constraint.inputLength() * 2);
 }

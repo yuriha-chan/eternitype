@@ -52,8 +52,8 @@ inline void dfs(const Constraint& constraint, const DecoderScorer& scorer,
                 float rnnScore, std::vector<MorphemeId>& chain,
                 std::vector<RankedSequence>& all) {
   if (constraint.accepting(state)) {
-    all.push_back(RankedSequence{chain, concatSurface(surfaces, chain),
-                                 total + alpha * scorer.finish(rnn), rnnScore});
+    all.push_back(RankedSequence{chain, concatSurface(surfaces, chain), total,
+                                 rnnScore});
   }
   for (const Transition& tr : constraint.expand(state)) {
     const RnnStepResult res = scorer.step(rnn, tr.morpheme);

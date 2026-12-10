@@ -42,7 +42,7 @@ struct ConversionOptions {
 struct Candidate {
   std::string surface;                // concatenated morpheme surfaces
   std::vector<MorphemeId> morphemes;  // backpointer-reconstructed ids
-  float score = 0.0f;                 // final ranked total (EOS included)
+  float score = 0.0f;                 // final ranked total (excludes EOS; conversion segments are not sentence-split)
   float rnn_score = 0.0f;             // sum of per-morpheme RNN scores
   float linear_score = 0.0f;          // 0.0 until Phase 5
   float local_score = 0.0f;           // 0.0 until §11 wiring

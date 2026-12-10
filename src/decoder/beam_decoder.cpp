@@ -179,7 +179,9 @@ SearchResult runSearch(const Constraint& constraint,
     for (const MorphemeId morpheme : candidate.morphemes) {
       candidate.surface += surfaces.surface(morpheme);
     }
-    candidate.score = hyp.total + alpha * scorer.finish(states[hyp.rnnHandle]);
+    // Conversion segments are not sentence-split (design §10 ranking overridden
+    // for conversion): end-position ranking uses the accumulated search total.
+    candidate.score = hyp.total;
     candidate.rnn_score = hyp.rnn;
     candidate.linear_score = 0.0f;
     candidate.local_score = hyp.local;
