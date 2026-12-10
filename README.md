@@ -164,7 +164,8 @@ model format and internals.
 eternitype's own code is licensed under the **Apache License, Version 2.0**
 (see [LICENSE](LICENSE)); every source file carries the standard header, and
 [NOTICE](NOTICE) records third-party attributions. Vendored
-[third_party/utf8proc](third_party/utf8proc) keeps its own MIT `LICENSE.md`,
-and the Juman++ v2.0.0-rc4 release tarball contains no top-level LICENSE
-file — consult the upstream repository
-(<https://github.com/ku-nlp/jumanpp>) for its terms.
+[third_party/utf8proc](third_party/utf8proc) keeps its own MIT `LICENSE.md`.
+Juman++ v2.0.0-rc4 **code** is Apache-2.0 per the upstream repository's
+LICENSE (<https://github.com/ku-nlp/jumanpp>; the release tarball omits the
+file); its pretrained model weights are a separate distribution not covered
+by that code license.

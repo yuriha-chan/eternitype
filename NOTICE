@@ -12,6 +12,8 @@ Third-party components distributed with this repository:
 - Juman++ v2.0.0-rc4 (source and pretrained jumandic model), restored under
   third_party/jumanpp and excluded from this repository's version control.
   It is used unmodified, plus a build-system-only patch (see
-  docs/patches/jumanpp-2.0.0-rc4-add-subdirectory.patch). The release
-  tarball contains no top-level LICENSE file; its terms are governed by the
-  upstream repository, https://github.com/ku-nlp/jumanpp.
+  docs/patches/jumanpp-2.0.0-rc4-add-subdirectory.patch). The Juman++ code
+  is provided under the Apache License, Version 2.0 by the upstream
+  repository, https://github.com/ku-nlp/jumanpp (the release tarball omits
+  the LICENSE file); the pretrained model weights are a separate
+  distribution not covered by that code license.
