@@ -44,6 +44,7 @@ struct ModelConfig {
   std::string model_path;        // jumandic .jppmdl (REQUIRED)
   std::string cache_path;        // ReadingIndex cache; "" = memory-only
   float unknown_penalty = 3.0f;  // §11 S_local magnitude
+  float stem_penalty = 3.0f;     // Unit 16 Stage B: 和語動詞 stem S_local
 };
 
 // §13 public API. `load` adaptation (Status + out-param): design line 527
@@ -75,6 +76,7 @@ class ConversionEngine {
 
   size_t dictionarySize() const;  // 0 when not loaded
   float unknownPenalty() const;   // ModelConfig.unknown_penalty echo
+  float stemPenalty() const;      // ModelConfig.stem_penalty echo (Stage B)
 
   ConversionEngine();
   ~ConversionEngine();
@@ -88,6 +90,12 @@ class ConversionEngine {
   std::unique_ptr<RnnScorer> rnn_;
   std::unique_ptr<ReadingIndex> index_;
   float unknownPenalty_ = 3.0f;
+  // Unit 16 Stage B: scalars from resolveStemRule (StemRule lives in
+  // adapters.h; storing scalars keeps engine.h free of that dependency).
+  // Used by convert() to build the scorer's StemRule.
+  float stemPenalty_ = 3.0f;
+  uint32_t stemPosId_ = 0;
+  uint32_t stemConjFormId_ = 0;
   bool loaded_ = false;
 };
 

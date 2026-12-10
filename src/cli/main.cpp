@@ -27,7 +27,8 @@ namespace {
 
 void printUsage(std::ostream& err) {
   err << "usage: eternitype --model PATH [--beam N] [--nbest N] [--json]\n"
-      << "                    [--cache PATH] [--unknown-penalty F]\n"
+      << "                    [--cache PATH] [--unknown-penalty F] "
+         "[--stem-penalty F]\n"
       << "                    [--rnn-weight F] [--linear-weight F] "
          "[--local-weight F]\n"
       << "                    [READING]\n"
@@ -48,7 +49,7 @@ int main(int argc, char** argv) {
   jime::ConversionEngine engine;
   const auto loadStatus = jime::ConversionEngine::load(
       jime::ModelConfig{args.model_path, args.cache_path,
-                        args.unknown_penalty},
+                        args.unknown_penalty, args.stem_penalty},
       &engine);
   if (!loadStatus.isOk()) {
     std::cerr << "eternitype: " << loadStatus.message() << "\n";

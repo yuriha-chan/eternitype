@@ -29,6 +29,8 @@
 #include "eternitype/rnn_scorer.h"
 #include "eternitype/unknown.h"
 
+#include "core/dic/dictionary.h"
+#include "core/dic/field_reader.h"
 #include "core/env.h"
 
 #include <cmath>
@@ -545,4 +547,177 @@ TEST_CASE("Unit12 case A-C14: batched decode equals the per-step default path",
       CHECK(batchResult[i].local_score == defaultResult[i].local_score);
     }
   }
+}
+
+namespace {
+
+// Unit 16 Stage B (§6.2): live-only record selection. The non-verb stem id is
+// resolved the same way resolveStemRule resolves the verb signature, never as
+// a literal.
+uint32_t resolvePosIdByName(const SharedFixture& fx, const char* name) {
+  const jumanpp::core::dic::DictionaryHolder& holder =
+      fx.env.coreHolder()->dic();
+  const jumanpp::core::dic::DictionaryField* field =
+      holder.fieldByName(jumanpp::StringPiece("pos"));
+  if (field == nullptr) {
+    return 0;
+  }
+  jumanpp::core::dic::impl::StringStorageTraversal trav{field->strings};
+  jumanpp::StringPiece sp;
+  while (trav.next(&sp)) {
+    if (std::string(sp.begin(), sp.end()) != name) {
+      continue;
+    }
+    const int32_t raw = trav.position();
+    for (size_t i = 0; i < fx.dict.size(); ++i) {
+      if (fx.dict.at(i).posPtr == raw) {
+        return fx.dict.at(i).pos;
+      }
+    }
+    return 0;
+  }
+  return 0;
+}
+
+size_t firstVerbRecord(const SharedFixture& fx, const jime::StemRule& rule,
+                       bool stem) {
+  for (size_t i = 0; i < fx.dict.size(); ++i) {
+    const jime::Morpheme& m = fx.dict.at(i);
+    if (m.pos != rule.posId) {
+      continue;
+    }
+    if ((m.conjForm == rule.conjFormId) == stem) {
+      return i;
+    }
+  }
+  return kNoIndex;
+}
+
+size_t firstAdjectiveStem(const SharedFixture& fx, uint32_t adjectivePosId,
+                          const jime::StemRule& rule) {
+  for (size_t i = 0; i < fx.dict.size(); ++i) {
+    const jime::Morpheme& m = fx.dict.at(i);
+    if (m.pos == adjectivePosId && m.conjForm == rule.conjFormId) {
+      return i;
+    }
+  }
+  return kNoIndex;
+}
+
+}  // namespace
+
+TEST_CASE("Unit16 case A-C15: a verb stem carries the resolved stem penalty",
+          "[adapters]") {
+  const SharedFixture& fx = shared();
+  REQUIRE(fx.ok());
+
+  jime::StemRule rule;
+  REQUIRE(jime::resolveStemRule(fx.env, fx.dict, 2.5f, &rule).isOk());
+  const size_t stem = firstVerbRecord(fx, rule, true);
+  const size_t nonStem = firstVerbRecord(fx, rule, false);
+  REQUIRE(stem != kNoIndex);
+  REQUIRE(nonStem != kNoIndex);
+
+  const jime::RnnState bos = fx.scorer.initialState();
+  const jime::ProductionScorer adapter(fx.scorer, fx.dict, nullptr, 3.0f,
+                                       rule);
+
+  const jime::RnnStepResult stemResult =
+      adapter.step(bos, static_cast<jime::MorphemeId>(stem));
+  const jime::Morpheme& stemM = fx.dict.at(stem);
+  const jime::RnnStepResult stemDirect =
+      fx.scorer.step(bos, jime::RnnStepInput{
+                              stemM.rnnId, codepointLength(fx.dict, stem)});
+  CHECK(stemResult.score == stemDirect.score);
+  CHECK(stemResult.state.lastId == stemDirect.state.lastId);
+  CHECK(stemResult.state.hidden == stemDirect.state.hidden);
+  CHECK(stemResult.local_score == -2.5f);
+
+  const jime::RnnStepResult nonStemResult =
+      adapter.step(bos, static_cast<jime::MorphemeId>(nonStem));
+  CHECK(nonStemResult.local_score == 0.0f);
+
+  const jime::ProductionScorer defaultAdapter(fx.scorer, fx.dict);
+  CHECK(defaultAdapter.stemPenalty() == 0.0f);
+  CHECK(defaultAdapter.step(bos, static_cast<jime::MorphemeId>(stem))
+            .local_score == 0.0f);
+}
+
+TEST_CASE("Unit16 case A-C16: adjective stems are outside the verb stem rule",
+          "[adapters]") {
+  const SharedFixture& fx = shared();
+  REQUIRE(fx.ok());
+
+  jime::StemRule rule;
+  REQUIRE(jime::resolveStemRule(fx.env, fx.dict, 2.5f, &rule).isOk());
+  const uint32_t adjectivePosId = resolvePosIdByName(fx, "形容詞");
+  REQUIRE(adjectivePosId != 0);
+  const size_t adjectiveStem =
+      firstAdjectiveStem(fx, adjectivePosId, rule);
+  const size_t verbNonStem = firstVerbRecord(fx, rule, false);
+  REQUIRE(adjectiveStem != kNoIndex);
+  REQUIRE(verbNonStem != kNoIndex);
+
+  const jime::RnnState bos = fx.scorer.initialState();
+  const jime::ProductionScorer adapter(fx.scorer, fx.dict, nullptr, 3.0f,
+                                       rule);
+  CHECK(adapter.step(bos, static_cast<jime::MorphemeId>(adjectiveStem))
+            .local_score == 0.0f);
+  CHECK(adapter.step(bos, static_cast<jime::MorphemeId>(verbNonStem))
+            .local_score == 0.0f);
+}
+
+TEST_CASE("Unit16 case A-C17: batched stem scoring matches per-item step()",
+          "[adapters]") {
+  const SharedFixture& fx = shared();
+  REQUIRE(fx.ok());
+
+  jime::StemRule rule;
+  REQUIRE(jime::resolveStemRule(fx.env, fx.dict, 2.5f, &rule).isOk());
+  const uint32_t adjectivePosId = resolvePosIdByName(fx, "形容詞");
+  REQUIRE(adjectivePosId != 0);
+  const size_t stem = firstVerbRecord(fx, rule, true);
+  const size_t nonStem = firstVerbRecord(fx, rule, false);
+  const size_t adjectiveStem = firstAdjectiveStem(fx, adjectivePosId, rule);
+  REQUIRE(stem != kNoIndex);
+  REQUIRE(nonStem != kNoIndex);
+  REQUIRE(adjectiveStem != kNoIndex);
+
+  const std::u32string input = jime::normalize("あ");
+  REQUIRE(!input.empty());
+  const jime::UnknownMorphemeGenerator gen(
+      input, static_cast<uint32_t>(fx.dict.size()));
+  const jime::ProductionScorer production(fx.scorer, fx.dict, &gen, 3.0f,
+                                          rule);
+  const jime::RnnState bos = production.initialState();
+
+  const jime::MorphemeId synthetic = gen.baseId();
+  REQUIRE(synthetic == fx.dict.size());
+  const std::vector<jime::MorphemeId> ids{
+      static_cast<jime::MorphemeId>(stem),
+      static_cast<jime::MorphemeId>(nonStem),
+      static_cast<jime::MorphemeId>(adjectiveStem), synthetic};
+  const std::vector<const jime::RnnState*> states{&bos};
+  std::vector<jime::BatchRequest> requests;
+  for (const jime::MorphemeId id : ids) {
+    requests.push_back({0u, id});
+  }
+
+  const std::vector<jime::RnnStepResult> batch =
+      production.stepBatch(states, requests);
+  REQUIRE(batch.size() == requests.size());
+  for (size_t i = 0; i < requests.size(); ++i) {
+    INFO("request " << i << " morpheme " << requests[i].morpheme);
+    const jime::RnnStepResult expected =
+        production.step(bos, requests[i].morpheme);
+    CHECK(batch[i].score == expected.score);
+    CHECK(batch[i].local_score == expected.local_score);
+    CHECK(batch[i].state.lastId == expected.state.lastId);
+    REQUIRE(batch[i].state.hidden.size() == expected.state.hidden.size());
+    CHECK(batch[i].state.hidden == expected.state.hidden);
+  }
+  CHECK(batch[0].local_score == -2.5f);
+  CHECK(batch[1].local_score == 0.0f);
+  CHECK(batch[2].local_score == 0.0f);
+  CHECK(batch[3].local_score == -3.0f);
 }

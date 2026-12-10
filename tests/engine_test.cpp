@@ -382,3 +382,41 @@ TEST_CASE("Unit13 case 17: id-resolution defensive contract", "[engine]") {
   // Dictionary ids ignore rawReading entirely.
   CHECK_FALSE(eng.surfaceOf("", 0).empty());
 }
+
+TEST_CASE("Unit16 case E-Q1: the engine echoes the default stem penalty",
+          "[engine]") {
+  const SharedFixture& fx = shared();
+  REQUIRE(fx.loaded);
+
+  const jime::ConversionEngine& eng = fx.engine();
+  CHECK(eng.stemPenalty() == 3.0f);
+  CHECK(eng.unknownPenalty() == 3.0f);
+}
+
+TEST_CASE("Unit16 case E-Q2: a dictionary stem candidate carries the stem "
+          "penalty",
+          "[engine]") {
+  const SharedFixture& fx = shared();
+  REQUIRE(fx.loaded);
+
+  const jime::ConversionEngine& eng = fx.engine();
+  jime::ConversionOptions options;
+  options.nbest = 1000;
+  const std::vector<jime::Candidate> cands = eng.convert("はし", options);
+  REQUIRE(!cands.empty());
+
+  bool foundStemPenalty = false;
+  for (const jime::Candidate& c : cands) {
+    if (!allDictionaryIds(eng, c)) {
+      continue;
+    }
+    if (c.local_score == -eng.stemPenalty()) {
+      foundStemPenalty = true;
+    }
+  }
+  CHECK(foundStemPenalty);
+
+  for (const jime::Candidate& c : cands) {
+    CHECK(c.local_score <= 0.0f);
+  }
+}

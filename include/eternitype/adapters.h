@@ -26,6 +26,28 @@
 
 namespace eternitype {
 
+// Unit 16 Stage B (IMPLPLAN-16 §2.2): the 和語動詞 stem signature and its
+// S_local penalty. Matches dictionary records by RESOLVED ids (pos == 動詞's
+// external id, conjForm == 語幹's external id; resolved programmatically at
+// load, never hardcoded). `penalty == 0` disables the feature; the default
+// ctor therefore keeps existing 4-arg constructions byte-identical.
+struct StemRule {
+  float penalty = 0.0f;
+  uint32_t posId = 0;      // resolved external pos id of 動詞
+  uint32_t conjFormId = 0; // resolved external conjForm id of 語幹
+};
+
+// Resolves the stem signature from the live model (D-f: loud failure).
+// One dictionary pass: the first record whose pos-field string is 動詞
+// yields the resolved pos id; the first whose conjform-field string is
+// 語幹 yields the resolved conjForm id. Errors (null out, unloaded env,
+// absent field, absent signature string) are InvalidParameter/InvalidState.
+// `env` must have successfully loadModel()'d; `dic` must be loaded from
+// the SAME env.
+jumanpp::Status resolveStemRule(const jumanpp::core::JumanppEnv& env,
+                                const MorphemeDictionary& dic, float penalty,
+                                StemRule* out);
+
 // Production DecoderScorer: delegates to RnnScorer with per-record
 // RnnStepInput. numCodepoints = normalized reading length == the input
 // span the morpheme consumes in exact-reading mode (stock uses the
@@ -41,7 +63,8 @@ class ProductionScorer final : public DecoderScorer {
  public:
   ProductionScorer(const RnnScorer& rnn, const MorphemeDictionary& dic,
                     const UnknownMorphemeGenerator* unknowns = nullptr,
-                    float unknownPenalty = 3.0f);
+                    float unknownPenalty = 3.0f,
+                    StemRule stemRule = {});
 
   RnnState initialState() const override;
   RnnStepResult step(const RnnState& from, MorphemeId morpheme) const override;
@@ -57,16 +80,27 @@ class ProductionScorer final : public DecoderScorer {
   // Constructor echo (IMPLPLAN-11 §6 U-C10 default-value contract).
   float unknownPenalty() const;
 
+  // Constructor echo (Unit 16 Stage B): the configured stem penalty
+  // (0.0f = feature disabled).
+  float stemPenalty() const;
+
  private:
   const RnnScorer* rnn_;
   const MorphemeDictionary* dic_;
   const UnknownMorphemeGenerator* unknowns_;
   float unknownPenalty_;
+  StemRule stemRule_;
 
   // Unit 12 refactor: the shared synthetic/dictionary input prep for
   // step() and stepBatch() (load-bearing: numCodepoints = normalized
   // reading length == the consumed input span, IMPLPLAN-10 §2.5).
   RnnStepInput prepInput(MorphemeId morpheme) const;
+
+  // Unit 16 Stage B: S_local for any id — synthetic ids (> dictionary
+  // size) get -unknownPenalty; dictionary ids matching the stem
+  // signature (pos == posId && conjForm == conjFormId) get
+  // -stemPenalty; else 0.0f.
+  float localScoreFor(MorphemeId morpheme) const;
 };
 
 // Production SurfaceLookup: zero-copy views into the model's mmap'd

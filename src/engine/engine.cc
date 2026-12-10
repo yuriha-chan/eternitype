@@ -40,6 +40,12 @@ Status ConversionEngine::load(const ModelConfig& config,
   JPP_RETURN_IF_ERROR(
       RnnScorer::load(result->env_.get(), result->rnn_.get()));
   JPP_RETURN_IF_ERROR(result->rnn_->buildVocabMap(result->dic_.get(), nullptr));
+  StemRule stemRule;
+  JPP_RETURN_IF_ERROR(resolveStemRule(*result->env_, *result->dic_,
+                                      config.stem_penalty, &stemRule));
+  result->stemPenalty_ = stemRule.penalty;
+  result->stemPosId_ = stemRule.posId;
+  result->stemConjFormId_ = stemRule.conjFormId;
   ReadingIndexIdentity identity;
   JPP_RETURN_IF_ERROR(computeReadingIndexIdentity(
       *result->env_, config.model_path, &identity));
@@ -58,7 +64,8 @@ std::vector<Candidate> ConversionEngine::convert(
   std::u32string norm = normalize(reading);
   UnknownMorphemeGenerator gen{norm, static_cast<MorphemeId>(dic_->size())};
   ExactReadingWithFallbackConstraint constraint{*index_, norm, gen};
-  ProductionScorer scorer{*rnn_, *dic_, &gen, unknownPenalty_};
+  ProductionScorer scorer{*rnn_, *dic_, &gen, unknownPenalty_,
+                          StemRule{stemPenalty_, stemPosId_, stemConjFormId_}};
   DictionarySurfaces surfaces{*dic_, &gen};
   BeamDecoder decoder{scorer, surfaces};
   return decoder.decode(constraint, options);
@@ -95,5 +102,8 @@ size_t ConversionEngine::dictionarySize() const {
 }
 
 float ConversionEngine::unknownPenalty() const { return unknownPenalty_; }
+
+// Echo of the configured stem penalty (resolved by load(); disabled = 0).
+float ConversionEngine::stemPenalty() const { return stemPenalty_; }
 
 }  // namespace eternitype

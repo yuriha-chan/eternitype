@@ -31,6 +31,7 @@ struct CliArgs {
   std::string model_path;          // --model (REQUIRED)
   std::string cache_path;          // --cache ("" = memory-only)
   float unknown_penalty = 3.0f;    // --unknown-penalty
+  float stem_penalty = 3.0f;       // --stem-penalty (Unit 16 Stage B)
   ConversionOptions options;       // --beam/--nbest/--{rnn,linear,local}-weight
   bool json = false;               // --json
   bool has_input = false;          // positional single-shot input?

@@ -419,3 +419,41 @@ TEST_CASE("Unit14 case 13: nbest option bounds single-shot output", "[cli]") {
   REQUIRE(lines.size() == cands.size());
   CHECK(cands.size() <= 2u);
 }
+
+TEST_CASE("Unit16 case CLI-Q1: --stem-penalty parses a finite float", "[cli]") {
+  jime::CliArgs args;
+  const jumanpp::Status status = parseArgs(
+      {"--model", "M", "--stem-penalty", "2.5", "READING"}, &args);
+
+  REQUIRE(status.isOk());
+  CHECK(args.stem_penalty == 2.5f);
+  CHECK(args.input == "READING");
+}
+
+TEST_CASE("Unit16 case CLI-Q2: stem penalty defaults to 3.0 and last flag wins",
+          "[cli]") {
+  {
+    jime::CliArgs args;
+    const jumanpp::Status status = parseArgs({"--model", "M", "READING"}, &args);
+    REQUIRE(status.isOk());
+    CHECK(args.stem_penalty == 3.0f);
+  }
+  {
+    jime::CliArgs args;
+    const jumanpp::Status status =
+        parseArgs({"--model", "M", "--stem-penalty", "1.0",
+                   "--stem-penalty", "2.0", "READING"},
+                  &args);
+    REQUIRE(status.isOk());
+    CHECK(args.stem_penalty == 2.0f);
+  }
+}
+
+TEST_CASE("Unit16 case CLI-Q3: --stem-penalty rejects non-finite values",
+          "[cli]") {
+  jime::CliArgs args;
+  const jumanpp::Status status =
+      parseArgs({"--model", "M", "--stem-penalty", "nan", "READING"}, &args);
+
+  CHECK_FALSE(status.isOk());
+}

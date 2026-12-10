@@ -22,21 +22,92 @@
 #include "eternitype/adapters.h"
 
 #include <cstdint>
+#include <string>
 
+#include "core/dic/dictionary.h"
+#include "core/env.h"
 #include "eternitype/normalize.h"
 
+using jumanpp::Status;
 using jumanpp::StringPiece;
+namespace core = jumanpp::core;
 
 namespace eternitype {
 
 ProductionScorer::ProductionScorer(const RnnScorer& rnn,
                                     const MorphemeDictionary& dic,
                                     const UnknownMorphemeGenerator* unknowns,
-                                    float unknownPenalty)
+                                    float unknownPenalty, StemRule stemRule)
     : rnn_(&rnn),
       dic_(&dic),
       unknowns_(unknowns),
-      unknownPenalty_(unknownPenalty) {}
+      unknownPenalty_(unknownPenalty),
+      stemRule_(stemRule) {}
+
+float ProductionScorer::stemPenalty() const { return stemRule_.penalty; }
+
+Status resolveStemRule(const core::JumanppEnv& env,
+                       const MorphemeDictionary& dic, float penalty,
+                       StemRule* out) {
+  if (out == nullptr) {
+    return Status::InvalidParameter() << "resolveStemRule: null out";
+  }
+  const core::CoreHolder* coreHolder = env.coreHolder();
+  if (coreHolder == nullptr) {
+    return Status::InvalidState()
+           << "resolveStemRule: model was not loaded";
+  }
+  const core::dic::DictionaryHolder& holder = coreHolder->dic();
+  const core::dic::DictionaryField* posField =
+      holder.fieldByName(StringPiece("pos"));
+  const core::dic::DictionaryField* conjFormField =
+      holder.fieldByName(StringPiece("conjform"));
+  if (posField == nullptr || conjFormField == nullptr) {
+    return Status::InvalidState()
+           << "resolveStemRule: required dictionary field was absent";
+  }
+
+  // One dictionary pass (IMPLPLAN-16 §2.3, lead-simplified from the
+  // StringStorageTraversal draft: identical contract, the raw pointer of
+  // a matching record is not needed because the resolved ids come from
+  // the record itself). First record whose pos string is 動詞 fixes the
+  // resolved pos id; first whose conjform string is 語幹 fixes the
+  // resolved conjForm id. Missing signature -> loud failure (D-f).
+  const std::string verb = "動詞";
+  const std::string stem = "語幹";
+  bool posFound = false;
+  bool conjFormFound = false;
+  uint32_t posId = 0;
+  uint32_t conjFormId = 0;
+  for (size_t i = 0; i < dic.size(); ++i) {
+    const Morpheme& m = dic.at(i);
+    if (!posFound) {
+      StringPiece s;
+      if (m.posPtr >= 0 && posField->strings.readAt(m.posPtr, &s) &&
+          verb == std::string(s.begin(), s.end())) {
+        posId = m.pos;
+        posFound = true;
+      }
+    }
+    if (!conjFormFound) {
+      StringPiece s;
+      if (m.conjFormPtr >= 0 &&
+          conjFormField->strings.readAt(m.conjFormPtr, &s) &&
+          stem == std::string(s.begin(), s.end())) {
+        conjFormId = m.conjForm;
+        conjFormFound = true;
+      }
+    }
+    if (posFound && conjFormFound) break;
+  }
+  if (!posFound || !conjFormFound) {
+    return Status::InvalidState()
+           << "resolveStemRule: 動詞/語幹 signature was absent from the "
+              "dictionary";
+  }
+  *out = StemRule{penalty, posId, conjFormId};
+  return Status::Ok();
+}
 
 RnnState ProductionScorer::initialState() const {
   return rnn_->initialState();
@@ -65,15 +136,26 @@ RnnStepInput ProductionScorer::prepInput(MorphemeId morpheme) const {
   return in;
 }
 
+float ProductionScorer::localScoreFor(MorphemeId morpheme) const {
+  if (morpheme >= dic_->size()) {
+    return -unknownPenalty_;
+  }
+  if (stemRule_.penalty != 0.0f && stemRule_.posId != 0 &&
+      stemRule_.conjFormId != 0) {
+    const Morpheme& m = dic_->at(morpheme);
+    if (m.pos == stemRule_.posId && m.conjForm == stemRule_.conjFormId) {
+      return -stemRule_.penalty;
+    }
+  }
+  return 0.0f;
+}
+
 RnnStepResult ProductionScorer::step(const RnnState& from,
                                      MorphemeId morpheme) const {
   RnnStepResult result = rnn_->step(from, prepInput(morpheme));
-  // §11: synthetic fragments carry the unknown penalty as S_local
-  // (design §3: 未知語処理 is the S_local term; dictionary path keeps
-  // the RnnScorer default 0.0f).
-  if (morpheme >= dic_->size()) {
-    result.local_score = -unknownPenalty_;
-  }
+  // S_local per §3 (unknown = 未知語処理; Unit 16 Stage B adds the verb
+  // stem penalty on the dictionary path).
+  result.local_score = localScoreFor(morpheme);
   return result;
 }
 
@@ -83,8 +165,7 @@ float ProductionScorer::finish(const RnnState& from) const {
 
 // Unit 12 (IMPLPLAN-12 §4.5): batched step. Maps requests to RnnBatchItems
 // via the shared prepInput(), delegates to rnn_->stepBatch in one call,
-// then post-passes local_score (-unknownPenalty_ per synthetic id, 0.0f for
-// dictionary ids).
+// then applies the shared S_local rule (localScoreFor) per request.
 std::vector<RnnStepResult> ProductionScorer::stepBatch(
     const std::vector<const RnnState*>& states,
     const std::vector<BatchRequest>& requests) const {
@@ -95,8 +176,7 @@ std::vector<RnnStepResult> ProductionScorer::stepBatch(
   }
   std::vector<RnnStepResult> results = rnn_->stepBatch(states, items);
   for (size_t i = 0; i < results.size(); ++i) {
-    results[i].local_score =
-        requests[i].morpheme >= dic_->size() ? -unknownPenalty_ : 0.0f;
+    results[i].local_score = localScoreFor(requests[i].morpheme);
   }
   return results;
 }

@@ -203,8 +203,8 @@ Status parseCliArgs(int argc, const char* const* argv, CliArgs* args) {
     const std::string token = argv[i];
     if (token == "--model" || token == "--cache" || token == "--beam" ||
         token == "--nbest" || token == "--unknown-penalty" ||
-        token == "--rnn-weight" || token == "--linear-weight" ||
-        token == "--local-weight") {
+        token == "--stem-penalty" || token == "--rnn-weight" ||
+        token == "--linear-weight" || token == "--local-weight") {
       if (i + 1 >= argc) {
         return Status::InvalidParameter() << "missing value for " << token;
       }
@@ -229,6 +229,12 @@ Status parseCliArgs(int argc, const char* const* argv, CliArgs* args) {
       } else if (token == "--unknown-penalty") {
         Status status =
             parseFiniteFloat(token, value, &args->unknown_penalty);
+        if (!status.isOk()) {
+          return status;
+        }
+      } else if (token == "--stem-penalty") {
+        Status status =
+            parseFiniteFloat(token, value, &args->stem_penalty);
         if (!status.isOk()) {
           return status;
         }
