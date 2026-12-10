@@ -309,6 +309,7 @@ add_executable(eternitype_engine_test
   src/constraint/constraint.cpp
   src/constraint/unknown.cpp
   src/scorer/rnn_scorer.cpp
+  src/scorer/linear_scorer.cpp
   src/dictionary/reading_index.cpp
   src/dictionary/bad_reading.cpp
   src/dictionary/reading_index_cache.cpp
@@ -319,6 +320,7 @@ add_executable(eternitype_engine_test
 target_include_directories(eternitype_engine_test PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/include
   ${CMAKE_CURRENT_SOURCE_DIR}/third_party/jumanpp/libs
+  ${CMAKE_CURRENT_SOURCE_DIR}/third_party/jumanpp/src
 )
 
 target_link_libraries(eternitype_engine_test PRIVATE
@@ -343,6 +345,7 @@ add_executable(eternitype
   src/constraint/constraint.cpp
   src/constraint/unknown.cpp
   src/scorer/rnn_scorer.cpp
+  src/scorer/linear_scorer.cpp
   src/dictionary/reading_index.cpp
   src/dictionary/bad_reading.cpp
   src/dictionary/reading_index_cache.cpp
@@ -352,6 +355,8 @@ add_executable(eternitype
 
 target_include_directories(eternitype PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/include
+  ${CMAKE_CURRENT_SOURCE_DIR}/third_party/jumanpp/libs
+  ${CMAKE_CURRENT_SOURCE_DIR}/third_party/jumanpp/src
 )
 
 target_link_libraries(eternitype PRIVATE
@@ -368,6 +373,7 @@ add_executable(eternitype_cli_test
   src/constraint/constraint.cpp
   src/constraint/unknown.cpp
   src/scorer/rnn_scorer.cpp
+  src/scorer/linear_scorer.cpp
   src/dictionary/reading_index.cpp
   src/dictionary/bad_reading.cpp
   src/dictionary/reading_index_cache.cpp
@@ -378,6 +384,7 @@ add_executable(eternitype_cli_test
 target_include_directories(eternitype_cli_test PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/include
   ${CMAKE_CURRENT_SOURCE_DIR}/third_party/jumanpp/libs
+  ${CMAKE_CURRENT_SOURCE_DIR}/third_party/jumanpp/src
 )
 
 target_link_libraries(eternitype_cli_test PRIVATE

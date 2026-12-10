@@ -80,3 +80,32 @@ binding plan `IMPLPLAN-16-quality-fixes.md` (§C.9 correction records).
   autogen Latin beyond cited verdicts) documented in refine report §7 —
   user may revisit; bracket-decoration class (Ｔｈｅ．．．-shaped entries
   outside all rules) noted for a future filterVersion bump if ever wanted.
+
+## Unit 17 — engine Phase-A re-rank (§12) — COMPLETE 2026-12-10
+
+Design-verbatim post-generation re-rank: decode's fixed n-best is rescored
+through LinearScorer (morpheme sequences held FIXED; surfaces are never re-fed
+to stock jumanpp). Documents: IMPLPLAN-17 (§9a pre-RED + §9b post-GREEN
+corrections), SPEC-RED-17, SPEC-GREEN-17, Implementation_Notes.Rerank_{RED,GREEN}.
+
+- Skeleton (lead): engine.h `linear_` member; `LinearScorer::load` in engine
+  load directly after buildVocabMap; linear_scorer.cpp added to the engine,
+  binary, and cli-test targets. BUILD-OK + full ctest 14/14 at skeleton.
+- RED (fresh Senior-Programmer): E-C18..E-C25 added to tests/engine_test.cpp;
+  observed 27 | 25 | 2, exit 2 — exactly the §6.2 prediction (E-C19
+  linear_score != 0; E-C21 relay inequality). Lead audit: zero repairs
+  (REQUIRE-in-loop exit-count discipline, expectedScore helper, lazy
+  DirectLinearFixture, live relays with no pins — all accepted).
+- GREEN (fresh Senior-Programmer, writer ≠ implementer): §4.2 transcription in
+  src/engine/engine.cc — β=0 early return; per-candidate scoreSequence for
+  all-dictionary candidates (un-scorable ⇒ 0, candidate stays); left-to-right
+  score recompute; std::stable_sort score-descending, ties keep decode order.
+- Lead arbitration (§9b): the empty-input candidate. IMPLPLAN-17 §2.3/D-a pins
+  "each candidate" scored (L-C8: BOS→EOS scorable); SPEC-GREEN §4.2 said
+  "non-empty" — lead authoring defect. GREEN implemented the SPEC's skip; the
+  lead fixed engine.cc directly (allDictionary init true; empty candidate flows
+  through scoreSequence("", {})), re-verified 27/27 (1320 assertions), recorded
+  in §9b + GREEN notes addendum. No other refactor needed (transcription-level).
+- Final gates firsthand: full ctest 14/14 (130.88 s); smokes: --linear-weight
+  0.5 JSON top-1 今日は医者に行く score −6.00992 = rnn −7.46355 +
+  0.5·2.90727, linear_score relayed 2.90727; plain A-config output unchanged.

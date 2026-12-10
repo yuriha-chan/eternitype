@@ -27,6 +27,7 @@
 #include "util/status.hpp"
 
 #include "eternitype/decoder.h"  // ConversionOptions, Candidate, MorphemeId
+#include "eternitype/linear_scorer.h"
 #include "eternitype/morphemes.h"
 #include "eternitype/rnn_scorer.h"
 #include "eternitype/reading_index.h"
@@ -88,6 +89,8 @@ class ConversionEngine {
   std::unique_ptr<jumanpp::core::JumanppEnv> env_;
   std::unique_ptr<MorphemeDictionary> dic_;
   std::unique_ptr<RnnScorer> rnn_;
+  // §12 Phase A re-ranker; loaded after RnnScorer/vocabMap.
+  std::unique_ptr<LinearScorer> linear_;
   std::unique_ptr<ReadingIndex> index_;
   float unknownPenalty_ = 3.0f;
   // Unit 16 Stage B: scalars from resolveStemRule (StemRule lives in

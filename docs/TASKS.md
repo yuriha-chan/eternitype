@@ -38,8 +38,9 @@ Per-unit cycle records live in `docs/phase*/WALKTHROUGH.md`, not here.
 ## Phase 5 — Linear model integration (§12)
 - [x] Unit 15: LinearScorer adapter + §17.2-style live gate — IMPLPLAN-15; 10/10 (139 assertions), ctest 14/14; fast-math CLI parse regression fixed en route (commit 06abf4e)
 - [x] Unit 16: conversion-quality fixes (user-directed 2026-12-10): EOS-free segment ranking (35e87ef); verb-stem S_local penalty, default 3.0 (dd5ab16); bad-reading record exclusion R1k|R2|R3|F4a|F4b (84,735 records)
-- [ ] Unit 17: engine-layer Phase-A re-rank wiring (§12; β≠0 re-sort, β=0 skip) — IMPLPLAN-17 drafted; §9 EOS escalation closed by Unit 16's ruling
-- [ ] Unit 18: A/B/C model comparison harness (§18)
+- [x] Unit 17: engine-layer Phase-A re-rank wiring (§12; β≠0 re-rank via LinearScorer, β=0 skip) — IMPLPLAN-17 + §9a/§9b; RED 27|25|2 exact, GREEN 27/27, ctest 14/14
+- [ ] Unit 18: 1-mora unknown S_local surcharge ×kOneMoraUnknownFactor (user m1591; cost-formula plan A, no new config field) — small unit after Unit 17
+- [ ] Unit 19: A/B/C model comparison harness (§18)
 - [ ] Phase B: incremental search-time features (if feasible)
 
 ## Phase 6 — Context (§15)

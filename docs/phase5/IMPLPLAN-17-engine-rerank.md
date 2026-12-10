@@ -188,7 +188,11 @@ rewrite it. No accessor, no signature change, no `ModelConfig` change.
 
 ## §4 Implementation (`src/engine/engine.cc`)
 
-### §4.1 `load` — insert at the anchor `buildVocabMap` (currently line 42)
+### §4.1 `load` — insert immediately after the `buildVocabMap` call
+
+(Unit 16B added a stem-rule block after `buildVocabMap`; the LinearScorer load
+goes directly after `buildVocabMap`, BEFORE that block, matching §2.1's
+documented order. Anchor by the call, not by line number.)
 
 ```cpp
   JPP_RETURN_IF_ERROR(result->rnn_->buildVocabMap(result->dic_.get(), nullptr));
@@ -197,6 +201,8 @@ rewrite it. No accessor, no signature change, no `ModelConfig` change.
   result->linear_ = std::make_unique<LinearScorer>();
   JPP_RETURN_IF_ERROR(LinearScorer::load(
       result->env_.get(), result->dic_.get(), result->linear_.get()));
+  StemRule stemRule;          // Unit 16 Stage B (unchanged)
+  ...
   ReadingIndexIdentity identity;
   ...
 ```
@@ -204,10 +210,14 @@ rewrite it. No accessor, no signature change, no `ModelConfig` change.
 Failure here returns the Status unchanged; `loaded_` is set only at the end,
 so `*result` is inert.
 
-### §4.2 `convert` — replace the tail (currently lines 61-64)
+### §4.2 `convert` — replace the tail (the `return decoder.decode(...);` line)
+
+(Unit 16B changed the `ProductionScorer` ctor to 5 args with a `StemRule`;
+keep the current construction verbatim — anchor by the decode call.)
 
 ```cpp
-  ProductionScorer scorer{*rnn_, *dic_, &gen, unknownPenalty_};
+  ProductionScorer scorer{*rnn_, *dic_, &gen, unknownPenalty_,
+                          StemRule{stemPenalty_, stemPosId_, stemConjFormId_}};
   DictionarySurfaces surfaces{*dic_, &gen};
   BeamDecoder decoder{scorer, surfaces};
   std::vector<Candidate> candidates = decoder.decode(constraint, options);
@@ -368,19 +378,27 @@ ignored, so every candidate keeps `linear_score = 0` and the decode score.
 (If the skeleton also omits the load line, the prediction is identical,
 because `convert` still ignores β; GREEN then adds the load line too.)
 
-With that stub:
+With that stub, under the Unit-16A EOS-free decode (`Candidate.score ==
+hyp.total` exactly; commit 35e87ef — supersedes this plan's §9 open note):
+
 - PASS: E-C1..E-C18 (E-C18 is exactly the stub behavior), E-C20 (decode
   output is already score-sorted — non-discriminating, kept as a guard),
-  E-C23, E-C24, E-C25 (unchanged path is deterministic).
-- FAIL at the first discriminating `REQUIRE` (one per case):
-  - **E-C19** — stub `score` still contains the decode EOS term while the
-    identity has no linear term;
+  E-C22 (vacuous: its score identity α·rnn+γ·local now holds at the stub
+  because the EOS term is gone AND `linear_score == 0` holds — it becomes a
+  post-GREEN regression guard only), E-C23, E-C24, E-C25 (unchanged path is
+  deterministic).
+- FAIL at the first discriminating assertion:
+  - **E-C19** — the score identity PASSES at the stub (β·linear == 0), but
+    the `linear_score != 0.0f` assertion over all-dictionary candidates
+    fails (stub keeps 0);
   - **E-C21** — engine `linear_score == 0` vs the direct scorer's non-zero
-    total on the same ids;
-  - **E-C22** — score identity fails (decode EOS term), even though
-    `linear_score == 0` vacuously holds.
-- **Total: 25 cases | 22 passed | 3 failed; binary exit 3;**
-  `ctest`: 13/14 green, only `eternitype_engine_test` red.
+    total on the same ids.
+- **Total: 27 cases | 25 passed | 2 failed (E-C19, E-C21); binary exit
+  ≈ 2** (Catch2 v2 exit = failed-assertion count); existing suite is 19
+  cases (E-C1..E-C17 + Unit-16B's E-Q1/E-Q2), extended to 27.
+- If Unit 15 is not GREEN, the engine fixture fails to load and all gated
+  cases fail at `REQUIRE(fx.loaded)` — that is the *precondition* shape, not
+  the expected RED; STOP and escalate.
 - If Unit 15 is not GREEN, the engine fixture fails to load and all gated
   cases fail at `REQUIRE(fx.loaded)` — that is the *precondition* shape, not
   the expected RED; STOP and escalate.
@@ -388,8 +406,8 @@ With that stub:
 ## §7 Process
 
 1. Lead: confirm Unit 15 GREEN; write the skeleton (header §3, `load` §4.1,
-   `convert` unchanged, CMake §4.5). Gate: BUILD-OK + ctest 13/14 (linear
-   target green; engine target still the old green 17).
+   `convert` unchanged, CMake §4.5). Gate: BUILD-OK + full ctest 14/14
+   (engine test still its old green: 19 cases, E-C1..E-C17 + E-Q1/E-Q2).
 2. RED delegate (fresh Senior-Programmer): write E-C18..E-C25 in
    `tests/engine_test.cpp` only (+ `Implementation_Notes.Rerank_RED.md`).
    Observe behind the BUILD-OK gate; STOP on any deviation from §6.2
@@ -399,8 +417,30 @@ With that stub:
    (`convert`). Expect 25/25, ctest 14/14; report
    `Implementation_Notes.Rerank_GREEN.md`. Deviations from §4 → report,
    do not adopt silently.
-5. Lead REFACTOR + full regression + `WALKTHROUGH.md` Phase-5 Unit-16 entry
+5. Lead REFACTOR + full regression + `WALKTHROUGH.md` Phase-5 Unit-17 entry
    + TASKS.md line.
+
+## §9a Pre-RED corrections (lead, 2026-12-10)
+
+- §4.1/§4.2 anchors updated for the Unit-16B state (stem-rule block after
+  `buildVocabMap`; 5-arg `ProductionScorer` ctor with `StemRule`). Insertion
+  points are structural, not line-numbered.
+- §6.2 predictions recomputed under Unit 16A's EOS-free decode (commit
+  35e87ef): E-C19 fails via `linear_score != 0`, E-C22 vacuous-passes, total
+  27 | 25 | 2, exit ≈ 2. §9's EOS open note CLOSED (see above).
+- §7 step-5 typo: the WALKTHROUGH entry is Unit 17 (was "Unit-16").
+
+## §9b Post-GREEN corrections (lead, 2026-12-10)
+
+- SPEC-GREEN-17 §4.2 said "all-dictionary **non-empty** only" — a lead
+  authoring defect contradicting §2.3/D-a (the empty-input candidate IS
+  scored per IMPLPLAN-15 L-C8; the plan's D-a even recorded the explicit
+  skip as the alternative). The GREEN delegate followed the SPEC and
+  implemented the skip; the lead then fixed `engine.cc` directly
+  (`allDictionary` initialized true, empty candidate flows through
+  scoreSequence("", {})), re-verified the engine suite green (27/27, 1320
+  assertions), and this §9b documents the arbitration. D-a is now
+  implemented as pinned; the "non-empty" wording was rejected.
 
 ## §8 Out of scope
 
@@ -447,17 +487,15 @@ Recorded so Lead can audit (none changes the pinned behavior):
   stored candidate list (that would pin rankings, §14); it is asserted by
   the early-return guarantee plus E-C4/E-C14/E-C18.
 
-**Open semantic note (Lead confirmation requested; implemented as pinned).**
-`Candidate.rnn_score` is `hyp.rnn`, i.e. the per-morpheme RNN sum WITHOUT the
-EOS `finish` term, while the decode-time `Candidate.score` is
-`hyp.total + α·finish` (`beam_decoder.cpp:182-183`). The pinned formula
-`α·rnn_score + β·linear + γ·local` therefore DROPS the EOS contribution
-(and the per-transition penalty, currently 0) when β ≠ 0. It is a
-field-based mixture, not a rescale of the decode score. This plan implements
-the pinned formula verbatim and the tests assert exactly it. If the objective
-must keep the EOS term, the formula needs an explicit amendment (e.g. fold
-`finish` into `rnn_score`, or re-rank from the decode `score` and add
-`β·linear`), which would change E-C19/E-C22's identity.
+**Open semantic note — CLOSED by Unit 16A (was: Lead confirmation requested).**
+`Candidate.rnn_score` is `hyp.rnn` (no EOS finish term). Before Unit 16A the
+decode-time `Candidate.score` was `hyp.total + α·finish`, so the pinned
+formula would have dropped the EOS contribution. Unit 16A (commit 35e87ef)
+removed the finish term from the decode ranking entirely: `Candidate.score ==
+hyp.total` exactly, i.e. α·rnn + γ·local (β·linear == 0 in the decoder). The
+pinned formula is therefore EXACTLY the decode score's field-based mixture —
+no EOS folding question remains, and E-C19/E-C22's identities hold under it
+verbatim. No amendment needed.
 
 **Corrections record:** append RED/GREEN observations here after each stage
 (target counts, exit codes, any audit fix). Placeholder.

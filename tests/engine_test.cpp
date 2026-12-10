@@ -21,10 +21,15 @@
 // penalty contract (3 fragments x default 3.0f). Rankings, exact surfaces and
 // score magnitudes are never pinned.
 #include "eternitype/engine.h"
+#include "eternitype/linear_scorer.h"
 #include "eternitype/normalize.h"
 
 #include "catch.hpp"
 
+#include "core/env.h"
+
+#include <algorithm>
+#include <cmath>
 #include <cstddef>
 #include <filesystem>
 #include <string>
@@ -101,6 +106,36 @@ bool allDictionaryIds(const jime::ConversionEngine& eng,
     }
   }
   return true;
+}
+
+// Unit 17: the re-rank mixture, left-to-right as IMPLPLAN-17 §2.4. Used to
+// compare Candidate.score against the candidate's persisted field values.
+float expectedScore(const jime::Candidate& c,
+                    const jime::ConversionOptions& options) {
+  return options.rnn_weight * c.rnn_score +
+         options.linear_weight * c.linear_score +
+         options.local_weight * c.local_score;
+}
+
+// Unit 17 E-C21: a second, case-local env+dict+LinearScorer so the engine's
+// linear relay can be checked against the live scorer on the same ids. Lazy:
+// the extra model load is paid only when E-C21 executes.
+struct DirectLinearFixture {
+  jumanpp::core::JumanppEnv env;
+  jime::MorphemeDictionary dict;
+  jime::LinearScorer scorer;
+  bool ok = false;
+
+  DirectLinearFixture() {
+    ok = env.loadModel(ETERNITYPE_TEST_MODEL).isOk() &&
+         jime::MorphemeDictionary::load(&env, &dict).isOk() &&
+         jime::LinearScorer::load(&env, &dict, &scorer).isOk();
+  }
+};
+
+DirectLinearFixture& directLinear() {
+  static DirectLinearFixture fixture;
+  return fixture;
 }
 
 }  // namespace
@@ -418,5 +453,232 @@ TEST_CASE("Unit16 case E-Q2: a dictionary stem candidate carries the stem "
 
   for (const jime::Candidate& c : cands) {
     CHECK(c.local_score <= 0.0f);
+  }
+}
+
+TEST_CASE("Unit17 case E-C18: beta 0 is the untouched A configuration",
+          "[engine]") {
+  const SharedFixture& fx = shared();
+  REQUIRE(fx.loaded);
+
+  const jime::ConversionEngine& eng = fx.engine();
+  const jime::ConversionOptions defaultOptions;
+  const jime::ConversionOptions explicitBetaZero{64, 10, 1.0f, 0.0f, 1.0f};
+
+  const char* inputs[] = {"きょうはいしゃにいく", "はし"};
+  for (const char* input : inputs) {
+    INFO("input " << input);
+    const std::vector<jime::Candidate> defaults =
+        eng.convert(input, defaultOptions);
+    const std::vector<jime::Candidate> explicitZero =
+        eng.convert(input, explicitBetaZero);
+
+    REQUIRE(!defaults.empty());
+    for (const jime::Candidate& c : defaults) {
+      CHECK(c.linear_score == 0.0f);
+    }
+    for (const jime::Candidate& c : explicitZero) {
+      CHECK(c.linear_score == 0.0f);
+    }
+    checkSameCandidates(explicitZero, defaults);
+  }
+}
+
+TEST_CASE("Unit17 case E-C19: beta re-rank folds the linear score into score",
+          "[engine]") {
+  const SharedFixture& fx = shared();
+  REQUIRE(fx.loaded);
+
+  const jime::ConversionEngine& eng = fx.engine();
+  jime::ConversionOptions options;
+  options.linear_weight = 0.5f;
+  const std::vector<jime::Candidate> cands =
+      eng.convert("きょうはいしゃにいく", options);
+  REQUIRE(!cands.empty());
+
+  for (size_t i = 0; i < cands.size(); ++i) {
+    INFO("candidate " << i);
+    const jime::Candidate& c = cands[i];
+    CHECK(std::isfinite(c.score));
+    CHECK(std::isfinite(c.rnn_score));
+    CHECK(std::isfinite(c.linear_score));
+    CHECK(std::isfinite(c.local_score));
+    CHECK(c.score ==
+          Catch::Detail::Approx(expectedScore(c, options)).epsilon(1e-4f));
+  }
+
+  bool anyAllDictionary = false;
+  for (const jime::Candidate& c : cands) {
+    if (!allDictionaryIds(eng, c)) {
+      continue;
+    }
+    anyAllDictionary = true;
+    INFO("surface " << c.surface);
+    REQUIRE(c.linear_score != 0.0f);
+  }
+  CHECK(anyAllDictionary);
+}
+
+TEST_CASE("Unit17 case E-C20: beta re-rank output is score-descending",
+          "[engine]") {
+  const SharedFixture& fx = shared();
+  REQUIRE(fx.loaded);
+
+  const jime::ConversionEngine& eng = fx.engine();
+  jime::ConversionOptions options;
+  options.linear_weight = 0.5f;
+
+  const char* inputs[] = {"きょうはいしゃにいく", "はし"};
+  for (const char* input : inputs) {
+    INFO("input " << input);
+    const std::vector<jime::Candidate> cands = eng.convert(input, options);
+    REQUIRE(!cands.empty());
+    for (size_t i = 0; i + 1 < cands.size(); ++i) {
+      INFO("adjacent pair " << i);
+      CHECK(cands[i].score >= cands[i + 1].score);
+    }
+  }
+}
+
+TEST_CASE("Unit17 case E-C21: engine linear scores relay the live scorer",
+          "[engine]") {
+  const SharedFixture& fx = shared();
+  REQUIRE(fx.loaded);
+
+  const jime::ConversionEngine& eng = fx.engine();
+  jime::ConversionOptions options;
+  options.linear_weight = 0.5f;
+  const std::vector<jime::Candidate> cands =
+      eng.convert("きょうはいしゃにいく", options);
+  REQUIRE(!cands.empty());
+
+  DirectLinearFixture& direct = directLinear();
+  REQUIRE(direct.ok);
+
+  size_t scorable = 0;
+  for (const jime::Candidate& c : cands) {
+    INFO("candidate surface " << c.surface);
+    jime::LinearScores linear;
+    const jumanpp::StringPiece surface{c.surface.data(), c.surface.size()};
+    if (direct.scorer.scoreSequence(surface, c.morphemes, &linear)) {
+      ++scorable;
+      REQUIRE(c.linear_score ==
+              Catch::Detail::Approx(linear.total).epsilon(1e-5f));
+    } else {
+      REQUIRE(c.linear_score == 0.0f);
+    }
+  }
+  CHECK(scorable >= 1);
+}
+
+TEST_CASE("Unit17 case E-C22: a synthetic candidate stays un-scorable",
+          "[engine]") {
+  const SharedFixture& fx = shared();
+  REQUIRE(fx.loaded);
+
+  const jime::ConversionEngine& eng = fx.engine();
+  jime::ConversionOptions options;
+  options.linear_weight = 0.5f;
+  const std::string raw = "\xdb\xb0\xdb\xb0\xdb\xb0";
+  const std::vector<jime::Candidate> cands = eng.convert(raw, options);
+
+  REQUIRE(cands.size() == 1);
+  const jime::Candidate& c = cands[0];
+  CHECK(c.linear_score == 0.0f);
+  CHECK(std::isfinite(c.score));
+  CHECK(c.score ==
+        Catch::Detail::Approx(options.rnn_weight * c.rnn_score +
+                              options.local_weight * c.local_score)
+            .epsilon(1e-4f));
+}
+
+TEST_CASE("Unit17 case E-C23: re-rank preserves the auto-check invariants",
+          "[engine]") {
+  const SharedFixture& fx = shared();
+  REQUIRE(fx.loaded);
+
+  const jime::ConversionEngine& eng = fx.engine();
+  jime::ConversionOptions options;
+  options.linear_weight = 0.5f;
+
+  const char* inputs[] = {"きょうはいしゃにいく", "コンピューター"};
+  for (const char* input : inputs) {
+    INFO("input " << input);
+    const std::vector<jime::Candidate> cands = eng.convert(input, options);
+    REQUIRE(!cands.empty());
+    checkCandidates(eng, input, cands);
+  }
+}
+
+TEST_CASE("Unit17 case E-C24: empty input and degenerate guards survive",
+          "[engine]") {
+  const SharedFixture& fx = shared();
+  REQUIRE(fx.loaded);
+
+  const jime::ConversionEngine& eng = fx.engine();
+  jime::ConversionOptions options;
+  options.linear_weight = 0.5f;
+
+  const std::vector<jime::Candidate> empty = eng.convert("", options);
+  REQUIRE(empty.size() == 1);
+  CHECK(empty[0].surface.empty());
+  CHECK(empty[0].morphemes.empty());
+  CHECK(std::isfinite(empty[0].score));
+  CHECK(std::isfinite(empty[0].linear_score));
+
+  jime::ConversionOptions noBeam = options;
+  noBeam.beam_width = 0;
+  CHECK(eng.convert("はし", noBeam).empty());
+
+  jime::ConversionOptions noNbest = options;
+  noNbest.nbest = 0;
+  CHECK(eng.convert("はし", noNbest).empty());
+}
+
+TEST_CASE("Unit17 case E-C25: re-rank is deterministic; ties keep decode order",
+          "[engine]") {
+  const SharedFixture& fx = shared();
+  REQUIRE(fx.loaded);
+
+  const jime::ConversionEngine& eng = fx.engine();
+  jime::ConversionOptions beta;
+  beta.linear_weight = 0.5f;
+  const jime::ConversionOptions betaZero;
+
+  const std::vector<jime::Candidate> first = eng.convert("はし", beta);
+  const std::vector<jime::Candidate> second = eng.convert("はし", beta);
+  const std::vector<jime::Candidate> plain = eng.convert("はし", betaZero);
+
+  REQUIRE(!first.empty());
+  REQUIRE(!plain.empty());
+  checkSameCandidates(first, second);
+
+  std::vector<std::string> betaSurfaces;
+  for (const jime::Candidate& c : first) {
+    betaSurfaces.push_back(c.surface);
+  }
+  std::vector<std::string> plainSurfaces;
+  for (const jime::Candidate& c : plain) {
+    plainSurfaces.push_back(c.surface);
+  }
+  std::sort(betaSurfaces.begin(), betaSurfaces.end());
+  std::sort(plainSurfaces.begin(), plainSurfaces.end());
+  CHECK(betaSurfaces == plainSurfaces);
+
+  auto decodeRank = [&plain](const std::string& surface) -> size_t {
+    for (size_t i = 0; i < plain.size(); ++i) {
+      if (plain[i].surface == surface) {
+        return i;
+      }
+    }
+    return plain.size();
+  };
+
+  for (size_t i = 0; i + 1 < first.size(); ++i) {
+    if (first[i].score != first[i + 1].score) {
+      continue;
+    }
+    INFO("tied adjacent pair " << i);
+    CHECK(decodeRank(first[i].surface) < decodeRank(first[i + 1].surface));
   }
 }
