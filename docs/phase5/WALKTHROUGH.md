@@ -39,15 +39,44 @@
 - En route, own commit 06abf4e: parseFiniteFloat fast-math-proof
   (P-C4 nan regression, caught by the first full post-fast-math ctest).
 
-## Unit 16 — conversion-quality fixes (user-directed) — IN FLIGHT
+## Unit 16 — conversion-quality fixes (user-directed) — COMPLETE 2026-12-10
 
-User directives (2026-12-10): (1) abolish or penalize 和語動詞語幹
-stem readings (走:はし, 貼:は); (2) do not assume EOS at end —
-conversion segments are usually not sentence-splitted (overrides design
-§10's rank-with-EOS); (3) reported garbage candidate "２−３木者の記者"
-for きしゃのきしゃ. Investigation in flight
-(docs/phase5/INVESTIGATE-eos-stem.md when it lands); remedies decided
-from its facts. Sequencing note: IMPLPLAN-17 (engine re-rank) executes
-AFTER this unit — removing the finish term from decode ranking makes
-its re-sort formula α·rnn_score + β·linear + γ·local exact (its §9
-escalation is closed by that change, not by folding EOS into fields).
+Three staged TDD cycles, all committed: Stage A EOS-free decode (`35e87ef`),
+Stage B verb-stem S_local penalty (`dd5ab16`), Stage C bad-reading exclusion
+(this commit). Cycle records: `Implementation_Notes.Quality{A,B,C}_{RED,GREEN}.md`;
+binding plan `IMPLPLAN-16-quality-fixes.md` (§C.9 correction records).
+
+- **Stage A** — decode() drops the finish term from end-position ranking
+  (finish seam intact for direct callers); α·rnn + β·linear + γ·local ==
+  Candidate.score exactly. 13 rescoped cases, RED per-case arithmetic matched.
+- **Stage B** — `StemRule{pos=動詞, conjForm=語幹}` resolved programmatically
+  at load; `ProductionScorer::localScoreFor` applies −stem_penalty (step +
+  stepBatch); default 3.0. Grounding: probe_stemdist showed the plan's
+  literal universal-flip formula (`max(stem) − min(all noun-class)`) is
+  tail-dominated (`派施` −22.56 class) — lead arbitration: the meaningful
+  criterion is the complaint class (はし: required 0.974, covered 3×); a
+  flip-all default would demote desired mid-verb fragments (おも→思) below
+  junk nouns. User confirmed 3.0 (m1433).
+- **Stage C** — BadReadingFilter (union R1k|R2|R3|F4a|F4b) skips flagged
+  records at ReadingIndex::build (stay in the dictionary; counted in
+  metrics.badReadingFiltered); cache payload v2 + framing v2 +
+  identity.filterVersion. Latin predicate per user refinement (m1424
+  directive → m1459 verdicts → m1465 confirmation): F4a single-letter
+  shorthands + F4b autogen-Latin surfaces excluded; hand-curated Latin
+  (ASEAN/NAFTA/ｋＨｚ) KEPT — separator is provenance (自動獲得 marker),
+  not lexical shape (NAFTA kept with no ナフタ; ELLE excluded despite エル).
+  Morpheme gains `autogenMarker` captured at load (features kv-list,
+  kAutogenMarkerKey constant).
+- STOP records (both delegates kept pins honest): (1) R-B2/Ｐｉ:ぴ —
+  autogen Latin → flagged, moved to R-B1 by the lead; Ｔｈｅ．．．:ザ
+  correctly kept (U+FF0E ⇒ not Latin-only). (2) Count pins were the probe's
+  F4-only numbers — full union = 84,735 flags / 1,068,847 distinct readings
+  (base ∪ F4 disjoint; ももミンツ sole-record removal); lead corrected
+  test pins + §C. Both fixes observed behind BUILD-OK gates.
+- Final gates firsthand: reading_index 16/187, cache 15/162,
+  score_compat 13/321, ctest 14/14 (127.84 s). Smokes: きしゃのきしゃ top-3
+  記者の記者/き者の記者/来者の記者 with 0 ２−３木 candidates; はし top-1 橋.
+- Deferred/accepted: RF4a/RF4b collateral (unit-suffix single letters,
+  autogen Latin beyond cited verdicts) documented in refine report §7 —
+  user may revisit; bracket-decoration class (Ｔｈｅ．．．-shaped entries
+  outside all rules) noted for a future filterVersion bump if ever wanted.

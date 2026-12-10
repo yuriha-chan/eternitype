@@ -1,0 +1,84 @@
+19:51:31.282 T src/core/analysis/rnn_scorer_gbeam.cc:440 Loaded RNN model header: nce_bias=5.62844 scale=0.0176
+19:51:31.283 T src/core/analysis/rnn_scorer_gbeam.cc:302 Making new RnnScorerGbeam, params=5.62844 -3.47481 (!) -2.92995 (!)
+total morphemes = 1778692
+baseline distinctReadings = 1151411
+base union R1k|R2|R3 = 8
+F4 = 84981
+extended union = 84989
+removed distinct readings (base) = 1 -> 1151410
+removed distinct readings (extended) = 82721 -> 1068690
+readings whose SOLE record is base-flagged = 82670
+readings whose SOLE record is F4-flagged = 82669
+F4 breakdown: kana-only reading=3139 non-kana reading=81842 empty=0
+alpha-only surfaces (ALPH class incl Greek/Cyrillic) = 86495
+
+== F4 non-kana-reading samples (up to 10) ==
+  ＴｏＴ | ＴｏＴ | |S|=3 script=full
+  ＴｏＴ | ＴｏＴ | |S|=3 script=full
+  Ｋ | Ｋ | |S|=1 script=full
+  Ｒ | Ｒ | |S|=1 script=full
+  ToT | ToT | |S|=3 script=half
+  uxu | uxu | |S|=3 script=half
+  UxU | UxU | |S|=3 script=half
+  orz | orz | |S|=3 script=half
+  Ｇ | Ｇ | |S|=1 script=full
+  Ｇ | Ｇ | |S|=1 script=full
+
+== F4 samples across script/length buckets (up to 20) ==
+  Ｋ | Ｋ | |S|=1 | script=full
+  ＴｏＴ | ＴｏＴ | |S|=3 | script=full
+  ＩＭＡＧＩＣＡ | ＩＭＡＧＩＣＡ | |S|=7 | script=full
+  S | しょうわ | |S|=1 | script=half
+  ToT | ToT | |S|=3 | script=half
+  ASEAN | あせあん | |S|=5 | script=half
+  Ｋ | けるびん | |S|=1 | script=full
+  ＴｏＴ | ＴｏＴ | |S|=3 | script=full
+  ＰＲＯＦＥＥＬ | ＰＲＯＦＥＥＬ | |S|=7 | script=full
+  S | S | |S|=1 | script=half
+  uxu | uxu | |S|=3 | script=half
+  NAFTA | なふた | |S|=5 | script=half
+  Ｋ | ケイ | |S|=1 | script=full
+  ｋＨｚ | きろへるつ | |S|=3 | script=full
+  ＯＮＷＡＲＤ | ＯＮＷＡＲＤ | |S|=6 | script=full
+  H | へいせい | |S|=1 | script=half
+  UxU | UxU | |S|=3 | script=half
+  WOWOW | わうわう | |S|=5 | script=half
+  Ｒ | れいわ | |S|=1 | script=full
+  ｋＨｚ | ｋＨｚ | |S|=3 | script=full
+
+== previous 8 union flags still in extended set ==
+  id=257808 surf='豆油' read='ご' flagged=1
+  id=1253998 surf='凛！' read='りん' flagged=1
+  id=1286181 surf='目翳' read='ひ' flagged=1
+  id=1296876 surf='２−３木' read='き' flagged=1
+  id=1307278 surf='桜（もも）ｍｉｎｔ’ｓ' read='ももミンツ' flagged=1
+  id=1367890 surf='操−ｍｉｓａｏ' read='みさお' flagged=1
+  id=1388246 surf='Ｚ薬' read='やく' flagged=1
+  id=1395292 surf='輝−Ａｋｉｒａ−' read='アキラ' flagged=1
+
+== named jukujikun preservation ==
+  山毛欅:ぶな present=1 flagged=0 -> preserved
+  飯匙倩:はぶ present=1 flagged=0 -> preserved
+  蝦虎魚:はぜ present=1 flagged=0 -> preserved
+  胡頽子:ぐみ present=1 flagged=0 -> preserved
+
+== must-survive class hits (extended union) ==
+single-kanji noun total=4038 hits=0
+katakana-only     total=828943 hits=0
+verb stems        total=20268 hits=0
+adjective stems   total=8730 hits=0
+any tracked class hit total=0
+
+== gate input top-1 node check (F4) ==
+  input 'きょうはいしゃにいく': nodes=5 f4_nodes=0
+  input 'はし': nodes=1 f4_nodes=0
+  input 'ほんをよんだ': nodes=3 f4_nodes=0
+  input 'にわにはにわにわとりがいる': nodes=7 f4_nodes=0
+  input 'とうきょうだいがく': nodes=2 f4_nodes=0
+  input 'コンピューター': nodes=1 f4_nodes=0
+  input 'てすとようみとうろくご': nodes=6 f4_nodes=0
+  input '医者に行った': nodes=3 f4_nodes=0
+  input '本を読んだ': nodes=3 f4_nodes=0
+  input '今日は医者に行く': nodes=5 f4_nodes=0
+  input 'ぴぽぱぺぽをよんだ': nodes=1 f4_nodes=0
+gate totals: nodes=37 f4_nodes=0 -> GREEN

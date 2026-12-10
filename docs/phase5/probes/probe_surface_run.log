@@ -1,0 +1,233 @@
+morphemes=1778692 distinctReadings=1151411
+
+== exactSearch(きしゃ) -> 10 records ==
+    id=41004 ptr=11009421 surf='きしゃ' hex=e3818de38197e38283 read='きしゃ' base='きしゃ' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=41005 ptr=11009475 surf='きしゃ' hex=e3818de38197e38283 read='きしゃ' base='きす' pos=2[動詞] sub=0[] ct=5[子音動詞サ行] cf=17[音便条件形]
+    id=1234976 ptr=29828626 surf='鬼車' hex=e9acbce8bb8a read='きしゃ' base='鬼車' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1285717 ptr=11009164 surf='帰しゃ' hex=e5b8b0e38197e38283 read='きしゃ' base='帰す' pos=2[動詞] sub=0[] ct=5[子音動詞サ行] cf=17[音便条件形]
+    id=1319264 ptr=29026768 surf='喜捨' hex=e5969ce68da8 read='きしゃ' base='喜捨' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1328988 ptr=29350212 surf='気車' hex=e6b097e8bb8a read='きしゃ' base='気車' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1346768 ptr=11001164 surf='記者' hex=e8a898e88085 read='きしゃ' base='記者' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1350141 ptr=11001124 surf='汽車' hex=e6b1bde8bb8a read='きしゃ' base='汽車' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1394559 ptr=29823174 surf='騎射' hex=e9a88ee5b084 read='きしゃ' base='騎射' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1752954 ptr=11009326 surf='期しゃ' hex=e69c9fe38197e38283 read='きしゃ' base='期す' pos=2[動詞] sub=0[] ct=5[子音動詞サ行] cf=17[音便条件形]
+
+== exactSearch(き) -> 53 records ==
+    id=101 ptr=28841282 surf='き' hex=e3818d read='き' base='い' pos=14[接尾辞] sub=6[形容詞性名詞接尾辞] ct=18[イ形容詞アウオ段] cf=21[文語連体形]
+    id=102 ptr=28841306 surf='き' hex=e3818d read='き' base='くる' pos=14[接尾辞] sub=7[動詞性接尾辞] ct=14[カ変動詞] cf=8[基本連用形]
+    id=103 ptr=28841332 surf='き' hex=e3818d read='き' base='くる' pos=14[接尾辞] sub=7[動詞性接尾辞] ct=14[カ変動詞] cf=9[タ接連用形]
+    id=104 ptr=28841358 surf='き' hex=e3818d read='き' base='き' pos=6[名詞] sub=10[時相名詞] ct=0[] cf=0[]
+    id=105 ptr=28841387 surf='き' hex=e3818d read='き' base='き' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=106 ptr=28841549 surf='き' hex=e3818d read='き' base='きく' pos=2[動詞] sub=0[] ct=2[子音動詞カ行] cf=1[語幹]
+    id=107 ptr=28841607 surf='き' hex=e3818d read='き' base='きす' pos=2[動詞] sub=0[] ct=5[子音動詞サ行] cf=1[語幹]
+    id=108 ptr=28841651 surf='き' hex=e3818d read='き' base='きする' pos=2[動詞] sub=0[] ct=16[サ変動詞] cf=1[語幹]
+    id=109 ptr=28841687 surf='き' hex=e3818d read='き' base='きる' pos=2[動詞] sub=0[] ct=10[子音動詞ラ行] cf=1[語幹]
+    id=110 ptr=28841726 surf='き' hex=e3818d read='き' base='きる' pos=2[動詞] sub=0[] ct=1[母音動詞] cf=1[語幹]
+    id=111 ptr=28841756 surf='き' hex=e3818d read='き' base='きる' pos=2[動詞] sub=0[] ct=1[母音動詞] cf=3[未然形]
+    id=112 ptr=28841786 surf='き' hex=e3818d read='き' base='きる' pos=2[動詞] sub=0[] ct=1[母音動詞] cf=8[基本連用形]
+    id=113 ptr=28841816 surf='き' hex=e3818d read='き' base='きる' pos=2[動詞] sub=0[] ct=1[母音動詞] cf=9[タ接連用形]
+    id=114 ptr=28841846 surf='き' hex=e3818d read='き' base='くる' pos=2[動詞] sub=0[] ct=14[カ変動詞] cf=8[基本連用形]
+    id=115 ptr=28841876 surf='き' hex=e3818d read='き' base='くる' pos=2[動詞] sub=0[] ct=14[カ変動詞] cf=9[タ接連用形]
+    id=116 ptr=28841906 surf='き' hex=e3818d read='き' base='く' pos=14[接尾辞] sub=7[動詞性接尾辞] ct=2[子音動詞カ行] cf=8[基本連用形]
+    id=117 ptr=28841937 surf='き' hex=e3818d read='き' base='き' pos=14[接尾辞] sub=2[名詞性名詞接尾辞] ct=0[] cf=0[]
+    id=37699 ptr=29289768 surf='来' hex=e69da5 read='き' base='来る' pos=14[接尾辞] sub=7[動詞性接尾辞] ct=15[カ変動詞来] cf=8[基本連用形]
+    id=37700 ptr=29289798 surf='来' hex=e69da5 read='き' base='来' pos=14[接尾辞] sub=2[名詞性名詞接尾辞] ct=0[] cf=0[]
+    id=37701 ptr=29289834 surf='来' hex=e69da5 read='き' base='来る' pos=14[接尾辞] sub=7[動詞性接尾辞] ct=15[カ変動詞来] cf=9[タ接連用形]
+    id=80436 ptr=18325462 surf='着' hex=e79d80 read='き' base='着る' pos=2[動詞] sub=0[] ct=1[母音動詞] cf=1[語幹]
+    id=80437 ptr=18325498 surf='着' hex=e79d80 read='き' base='着る' pos=2[動詞] sub=0[] ct=1[母音動詞] cf=3[未然形]
+    id=80438 ptr=18325534 surf='着' hex=e79d80 read='き' base='着る' pos=2[動詞] sub=0[] ct=1[母音動詞] cf=8[基本連用形]
+    id=80439 ptr=18325570 surf='着' hex=e79d80 read='き' base='着る' pos=2[動詞] sub=0[] ct=1[母音動詞] cf=9[タ接連用形]
+    id=84351 ptr=64981902 surf='帰' hex=e5b8b0 read='き' base='帰す' pos=2[動詞] sub=0[] ct=5[子音動詞サ行] cf=1[語幹]
+    id=84352 ptr=64981936 surf='帰' hex=e5b8b0 read='き' base='帰する' pos=2[動詞] sub=0[] ct=16[サ変動詞] cf=1[語幹]
+    id=84724 ptr=15250330 surf='樹' hex=e6a8b9 read='き' base='樹' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=93035 ptr=29748856 surf='期' hex=e69c9f read='き' base='期' pos=6[名詞] sub=10[時相名詞] ct=0[] cf=0[]
+    id=93036 ptr=29748892 surf='期' hex=e69c9f read='き' base='期す' pos=2[動詞] sub=0[] ct=5[子音動詞サ行] cf=1[語幹]
+    id=93037 ptr=29748928 surf='期' hex=e69c9f read='き' base='期する' pos=2[動詞] sub=0[] ct=16[サ変動詞] cf=1[語幹]
+    id=128254 ptr=65005660 surf='切' hex=e58887 read='き' base='切る' pos=2[動詞] sub=0[] ct=10[子音動詞ラ行] cf=1[語幹]
+    id=162403 ptr=27227450 surf='基' hex=e59fba read='き' base='基' pos=14[接尾辞] sub=3[名詞性名詞助数辞] ct=0[] cf=0[]
+    id=221520 ptr=28365286 surf='利' hex=e588a9 read='き' base='利く' pos=2[動詞] sub=0[] ct=2[子音動詞カ行] cf=1[語幹]
+    id=254784 ptr=28837084 surf='機' hex=e6a99f read='き' base='機' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=254785 ptr=28837120 surf='機' hex=e6a99f read='き' base='機' pos=14[接尾辞] sub=3[名詞性名詞助数辞] ct=0[] cf=0[]
+    id=259220 ptr=31318968 surf='聞' hex=e8819e read='き' base='聞く' pos=2[動詞] sub=0[] ct=2[子音動詞カ行] cf=1[語幹]
+    id=266937 ptr=10855046 surf='器' hex=e599a8 read='き' base='器' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=271744 ptr=31598374 surf='効' hex=e58ab9 read='き' base='効く' pos=2[動詞] sub=0[] ct=2[子音動詞カ行] cf=1[語幹]
+    id=282230 ptr=10855338 surf='紀' hex=e7b480 read='き' base='紀' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=288681 ptr=21503600 surf='旗' hex=e69797 read='き' base='旗' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=354649 ptr=65005588 surf='斬' hex=e696ac read='き' base='斬る' pos=2[動詞] sub=0[] ct=10[子音動詞ラ行] cf=1[語幹]
+    id=703437 ptr=65001030 surf='聴' hex=e881b4 read='き' base='聴く' pos=2[動詞] sub=0[] ct=2[子音動詞カ行] cf=1[語幹]
+    id=1148802 ptr=10855262 surf='気' hex=e6b097 read='き' base='気' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1167206 ptr=14937326 surf='記' hex=e8a898 read='き' base='記' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1227438 ptr=10855082 surf='奇' hex=e5a587 read='き' base='奇' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1231366 ptr=10855154 surf='木' hex=e69ca8 read='き' base='木' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1252526 ptr=28836040 surf='騎' hex=e9a88e read='き' base='騎' pos=14[接尾辞] sub=3[名詞性名詞助数辞] ct=0[] cf=0[]
+    id=1271561 ptr=10855190 surf='棋' hex=e6a38b read='き' base='棋' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1296876 ptr=34905536 surf='２−３木' hex=efbc92e28892efbc93e69ca8 read='き' base='２−３木' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1298263 ptr=10855118 surf='季' hex=e5ada3 read='き' base='季' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1300343 ptr=10855410 surf='黄' hex=e9bb84 read='き' base='黄' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1343209 ptr=31304444 surf='綺' hex=e7b6ba read='き' base='綺' pos=6[名詞] sub=5[人名] ct=0[] cf=0[]
+    id=1358213 ptr=10855374 surf='軌' hex=e8bb8c read='き' base='軌' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+
+== exactSearch(しゃ) -> 12 records ==
+    id=23722 ptr=14616938 surf='しゃ' hex=e38197e38283 read='しゃ' base='す' pos=14[接尾辞] sub=7[動詞性接尾辞] ct=5[子音動詞サ行] cf=17[音便条件形]
+    id=23723 ptr=14616969 surf='しゃ' hex=e38197e38283 read='しゃ' base='しゃ' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=162308 ptr=27461582 surf='社' hex=e7a4be read='しゃ' base='社' pos=14[接尾辞] sub=3[名詞性名詞助数辞] ct=0[] cf=0[]
+    id=162309 ptr=27461620 surf='社' hex=e7a4be read='しゃ' base='社' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=267610 ptr=14616900 surf='車' hex=e8bb8a read='しゃ' base='車' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=286355 ptr=27244476 surf='者' hex=e88085 read='しゃ' base='者' pos=14[接尾辞] sub=2[名詞性名詞接尾辞] ct=0[] cf=0[]
+    id=322845 ptr=32336628 surf='シャ' hex=e382b7e383a3 read='シャ' base='シャ' pos=6[名詞] sub=4[地名] ct=0[] cf=0[]
+    id=463377 ptr=29672858 surf='謝' hex=e8ac9d read='しゃ' base='謝' pos=6[名詞] sub=5[人名] ct=0[] cf=0[]
+    id=1256027 ptr=29363448 surf='沙' hex=e6b299 read='しゃ' base='沙' pos=6[名詞] sub=5[人名] ct=0[] cf=0[]
+    id=1358048 ptr=14616822 surf='舎' hex=e8888e read='しゃ' base='舎' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1360200 ptr=14616784 surf='斜' hex=e6969c read='しゃ' base='斜' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1392764 ptr=30684544 surf='紗' hex=e7b497 read='しゃ' base='紗' pos=6[名詞] sub=5[人名] ct=0[] cf=0[]
+
+== exactSearch(の) -> 17 records ==
+    id=12395 ptr=21233118 surf='の' hex=e381ae read='の' base='だ' pos=4[判定詞] sub=0[] ct=25[判定詞] cf=4[ダ列特殊連体形]
+    id=12396 ptr=21233148 surf='の' hex=e381ae read='の' base='のだ' pos=5[助動詞] sub=0[] ct=21[ナ形容詞] cf=1[語幹]
+    id=12397 ptr=21233178 surf='の' hex=e381ae read='の' base='の' pos=6[名詞] sub=8[形式名詞] ct=0[] cf=0[]
+    id=12398 ptr=21233208 surf='の' hex=e381ae read='の' base='の' pos=9[助詞] sub=1[格助詞] ct=0[] cf=0[]
+    id=12399 ptr=21233238 surf='の' hex=e381ae read='の' base='の' pos=9[助詞] sub=3[接続助詞] ct=0[] cf=0[]
+    id=12400 ptr=21233268 surf='の' hex=e381ae read='の' base='の' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=12401 ptr=21233302 surf='の' hex=e381ae read='の' base='のく' pos=2[動詞] sub=0[] ct=2[子音動詞カ行] cf=1[語幹]
+    id=12402 ptr=21233339 surf='の' hex=e381ae read='の' base='のす' pos=2[動詞] sub=0[] ct=5[子音動詞サ行] cf=1[語幹]
+    id=12403 ptr=21233378 surf='の' hex=e381ae read='の' base='のむ' pos=2[動詞] sub=0[] ct=9[子音動詞マ行] cf=1[語幹]
+    id=12404 ptr=21233415 surf='の' hex=e381ae read='の' base='のる' pos=2[動詞] sub=0[] ct=10[子音動詞ラ行] cf=1[語幹]
+    id=114326 ptr=29299094 surf='乗' hex=e4b997 read='の' base='乗る' pos=2[動詞] sub=0[] ct=10[子音動詞ラ行] cf=1[語幹]
+    id=220793 ptr=21091768 surf='伸' hex=e4bcb8 read='の' base='伸す' pos=2[動詞] sub=0[] ct=5[子音動詞サ行] cf=1[語幹]
+    id=412525 ptr=65121320 surf='呑' hex=e59191 read='の' base='呑む' pos=2[動詞] sub=0[] ct=9[子音動詞マ行] cf=1[語幹]
+    id=769404 ptr=21173532 surf='飲' hex=e9a3b2 read='の' base='飲む' pos=2[動詞] sub=0[] ct=9[子音動詞マ行] cf=1[語幹]
+    id=784409 ptr=65120060 surf='熨' hex=e786a8 read='の' base='熨す' pos=2[動詞] sub=0[] ct=5[子音動詞サ行] cf=1[語幹]
+    id=953545 ptr=28930094 surf='載' hex=e8bc89 read='の' base='載る' pos=2[動詞] sub=0[] ct=10[子音動詞ラ行] cf=1[語幹]
+    id=1284683 ptr=21032086 surf='野' hex=e9878e read='の' base='野' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+
+== records whose surface contains fullwidth ２−３ ==
+    id=643343 ptr=38188266 surf='２−３−４木' hex=efbc92e28892efbc93e28892efbc94e69ca8 read='２−３−４木' base='２−３−４木' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1028501 ptr=39807716 surf='ホテル１−２−３' hex=e3839be38386e383abefbc91e28892efbc92e28892efbc93 read='ホテル１−２−３' base='ホテル１−２−３' pos=6[名詞] sub=6[組織名] ct=0[] cf=0[]
+    id=1088211 ptr=36861436 surf='１−２−３' hex=efbc91e28892efbc92e28892efbc93 read='１−２−３' base='１−２−３' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=1296876 ptr=34905536 surf='２−３木' hex=efbc92e28892efbc93e69ca8 read='き' base='２−３木' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+scan hits=4
+
+== records whose surface contains U+2212 or fullwidth ２ ==
+    id=28644 ptr=59738198 surf='つ−る' hex=e381a4e28892e3828b read='つ−る' base='つ−る' pos=2[動詞] sub=0[] ct=1[母音動詞] cf=2[基本形]
+    id=63422 ptr=64892810 surf='つ−' hex=e381a4e28892 read='つ−' base='つ−る' pos=2[動詞] sub=0[] ct=1[母音動詞] cf=1[語幹]
+    id=63423 ptr=64892852 surf='つ−' hex=e381a4e28892 read='つ−' base='つ−る' pos=2[動詞] sub=0[] ct=1[母音動詞] cf=3[未然形]
+    id=63424 ptr=64892894 surf='つ−' hex=e381a4e28892 read='つ−' base='つ−る' pos=2[動詞] sub=0[] ct=1[母音動詞] cf=8[基本連用形]
+    id=63425 ptr=64892936 surf='つ−' hex=e381a4e28892 read='つ−' base='つ−る' pos=2[動詞] sub=0[] ct=1[母音動詞] cf=9[タ接連用形]
+    id=63426 ptr=64892978 surf='つ−' hex=e381a4e28892 read='つ−' base='つ−' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[]
+    id=109617 ptr=103255 surf='(po−)' hex=28706fe2889229 read='(po−)' base='(po−)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=109736 ptr=87507 surf='(^−^*)' hex=285ee288925e2a29 read='(^−^*)' base='(^−^*)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=109867 ptr=416143 surf='（／＊⌒−⌒）' hex=efbc88efbc8fefbc8ae28c92e28892e28c92efbc89 read='（／＊⌒−⌒）' base='（／＊⌒−⌒）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=109886 ptr=140391 surf='(−ω−;;)' hex=28e28892cf89e288923b3b29 read='(−ω−;;)' base='(−ω−;;)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=109927 ptr=397681 surf='（＊−．−＊）' hex=efbc88efbc8ae28892efbc8ee28892efbc8aefbc89 read='（＊−．−＊）' base='（＊−．−＊）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=110477 ptr=141025 surf='(−∀−;)' hex=28e28892e28880e288923b29 read='(−∀−;)' base='(−∀−;)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=110747 ptr=100991 surf='(o−∀−o)' hex=286fe28892e28880e288926f29 read='(o−∀−o)' base='(o−∀−o)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=110831 ptr=55167 surf='(/*⌒−⌒)' hex=282f2ae28c92e28892e28c9229 read='(/*⌒−⌒)' base='(/*⌒−⌒)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=111029 ptr=417047 surf='（／＿−）' hex=efbc88efbc8fefbcbfe28892efbc89 read='（／＿−）' base='（／＿−）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=111063 ptr=139253 surf='(−_−:)' hex=28e288925fe288923a29 read='(−_−:)' base='(−_−:)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=111119 ptr=72247 surf='(>−<)' hex=283ee288923c29 read='(>−<)' base='(>−<)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=111221 ptr=138019 surf='(−.−)' hex=28e288922ee2889229 read='(−.−)' base='(−.−)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=111228 ptr=379171 surf='（・−・＊）' hex=efbc88e383bbe28892e383bbefbc8aefbc89 read='（・−・＊）' base='（・−・＊）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=111411 ptr=329895 surf='（−−　）' hex=efbc88e28892e28892e38080efbc89 read='（−−　）' base='（−−　）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=111447 ptr=140803 surf='(−””−;)' hex=28e28892e2809de2809de288923b29 read='(−””−;)' base='(−””−;)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=111816 ptr=439525 surf='（＾−＾）' hex=efbc88efbcbee28892efbcbeefbc89 read='（＾−＾）' base='（＾−＾）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=112195 ptr=332019 surf='（−＾▽＾−；）' hex=efbc88e28892efbcbee296bdefbcbee28892efbc9befbc89 read='（−＾▽＾−；）' base='（−＾▽＾−；）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=112451 ptr=97981 surf='(o^−^)' hex=286f5ee288925e29 read='(o^−^)' base='(o^−^)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=112558 ptr=329261 surf='（−ω−；；）' hex=efbc88e28892cf89e28892efbc9befbc9befbc89 read='（−ω−；；）' base='（−ω−；；）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=112980 ptr=313737 surf='（ρ．−）' hex=efbc88cf81efbc8ee28892efbc89 read='（ρ．−）' base='（ρ．−）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=113021 ptr=361117 surf='（。−｀ω´−）' hex=efbc88e38082e28892efbd80cf89c2b4e28892efbc89 read='（。−｀ω´−）' base='（。−｀ω´−）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=113036 ptr=391641 surf='（＊´−｀＊）' hex=efbc88efbc8ac2b4e28892efbd80efbc8aefbc89 read='（＊´−｀＊）' base='（＊´−｀＊）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=113038 ptr=140581 surf='(−ω☆)' hex=28e28892cf89e2988629 read='(−ω☆)' base='(−ω☆)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=113078 ptr=360851 surf='（。−´ω｀−）' hex=efbc88e38082e28892c2b4cf89efbd80e28892efbc89 read='（。−´ω｀−）' base='（。−´ω｀−）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=113186 ptr=320261 surf='（’−’）' hex=efbc88e28099e28892e28099efbc89 read='（’−’）' base='（’−’）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=113681 ptr=140695 surf='(−ωー;)' hex=28e28892cf89e383bc3b29 read='(−ωー;)' base='(−ωー;)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=113955 ptr=14435 surf='( •−• )ﾉｵﾊｵﾊｵﾊ♪' hex=2820e280a2e28892e280a22029efbe89efbdb5efbe8aefbdb5efbe8aefbdb5efbe8ae299aa read='( •−• )ﾉｵﾊｵﾊｵﾊ♪' base='( •−• )ﾉｵﾊｵﾊｵﾊ♪' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=114240 ptr=63789 surf='(;−`ω−)' hex=283be2889260cf89e2889229 read='(;−`ω−)' base='(;−`ω−)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=114351 ptr=146511 surf='(⌒−⌒)' hex=28e28c92e28892e28c9229 read='(⌒−⌒)' base='(⌒−⌒)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=115251 ptr=46871 surf='(*・∀−)' hex=282ae383bbe28880e2889229 read='(*・∀−)' base='(*・∀−)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=115336 ptr=247841 surf='⊂(•−•⊂ )))Σ≡=─ﾋﾞｭｰｰｰｰﾝ' hex=e28a8228e280a2e28892e280a2e28a8220292929cea3e289a13de29480efbe8befbe9eefbdadefbdb0efbdb0efbdb0efbdb0efbe9d read='⊂(•−•⊂ )))Σ≡=─ﾋﾞｭｰｰｰｰﾝ' base='⊂(•−•⊂ )))Σ≡=─ﾋﾞｭｰｰｰｰﾝ' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=115446 ptr=247879 surf='⊂(•−•⊂ )))Σ≡=ーﾋﾞｭｰｰｰｰﾝ' hex=e28a8228e280a2e28892e280a2e28a8220292929cea3e289a13de383bcefbe8befbe9eefbdadefbdb0efbdb0efbdb0efbdb0efbe9d read='⊂(•−•⊂ )))Σ≡=ーﾋﾞｭｰｰｰｰﾝ' base='⊂(•−•⊂ )))Σ≡=ーﾋﾞｭｰｰｰｰﾝ' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=115548 ptr=5943 surf='( T−T)' hex=282054e288925429 read='( T−T)' base='( T−T)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=115590 ptr=141267 surf='(−−*)' hex=28e28892e288922a29 read='(−−*)' base='(−−*)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=115704 ptr=140201 surf='(−ε−)' hex=28e28892ceb5e2889229 read='(−ε−)' base='(−ε−)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=115719 ptr=340477 surf='（◎−◎；）' hex=efbc88e2978ee28892e2978eefbc9befbc89 read='（◎−◎；）' base='（◎−◎；）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=115884 ptr=329743 surf='（−”−；）' hex=efbc88e28892e2809de28892efbc9befbc89 read='（−”−；）' base='（−”−；）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=116186 ptr=103629 surf='(p○−)' hex=2870e2978be2889229 read='(p○−)' base='(p○−)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=116340 ptr=415133 surf='（／−−）' hex=efbc88efbc8fe28892e28892efbc89 read='（／−−）' base='（／−−）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=116742 ptr=369711 surf='（゜−Å）' hex=efbc88e3829ce28892e284abefbc89 read='（゜−Å）' base='（゜−Å）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=117146 ptr=14155 surf='( •−• )good☆morning' hex=2820e280a2e28892e280a22029676f6f64e298866d6f726e696e67 read='( •−• )good☆morning' base='( •−• )good☆morning' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=117442 ptr=330283 surf='（−−＋）' hex=efbc88e28892e28892efbc8befbc89 read='（−−＋）' base='（−−＋）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=117453 ptr=173307 surf='(・ω−`○)' hex=28e383bbcf89e2889260e2978b29 read='(・ω−`○)' base='(・ω−`○)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=117549 ptr=438287 surf='（＾ε−）' hex=efbc88efbcbeceb5e28892efbc89 read='（＾ε−）' base='（＾ε−）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=117584 ptr=138941 surf='(−_^)' hex=28e288925f5e29 read='(−_^)' base='(−_^)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=117732 ptr=321569 surf='（”−＿・）' hex=efbc88e2809de28892efbcbfe383bbefbc89 read='（”−＿・）' base='（”−＿・）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=117761 ptr=141819 surf='(−▽−*)' hex=28e28892e296bde288922a29 read='(−▽−*)' base='(−▽−*)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=117799 ptr=398791 surf='（＊⌒−⌒＊）' hex=efbc88efbc8ae28c92e28892e28c92efbc8aefbc89 read='（＊⌒−⌒＊）' base='（＊⌒−⌒＊）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=117984 ptr=330321 surf='（−−，）' hex=efbc88e28892e28892efbc8cefbc89 read='（−−，）' base='（−−，）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=118004 ptr=396533 surf='（＊‾−‾）' hex=efbc88efbc8ae280bee28892e280beefbc89 read='（＊‾−‾）' base='（＊‾−‾）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=118037 ptr=395423 surf='（＊’−’）' hex=efbc88efbc8ae28099e28892e28099efbc89 read='（＊’−’）' base='（＊’−’）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=118042 ptr=395499 surf='（＊’−＾）' hex=efbc88efbc8ae28099e28892efbcbeefbc89 read='（＊’−＾）' base='（＊’−＾）' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=118061 ptr=211585 surf='o( •−• )oﾜｰｲ♪' hex=6f2820e280a2e28892e280a220296fefbe9cefbdb0efbdb2e299aa read='o( •−• )oﾜｰｲ♪' base='o( •−• )oﾜｰｲ♪' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+    id=118394 ptr=124503 surf='(ω−`*)' hex=28cf89e28892602a29 read='(ω−`*)' base='(ω−`*)' pos=1[特殊] sub=5[記号] ct=0[] cf=0[]
+surfaces with U+2212/fullwidth2 total=1800 (first 60 shown)
+
+== raw jpp trie step ==
+  step('２−３木' hex=efbc92e28892efbc93e69ca8) -> status=0
+    ent ptr=34905536 surf='２−３木' read='き'
+    entries=1
+  step('者' hex=e88085) -> status=0
+    ent ptr=27244476 surf='者' read='しゃ'
+    ent ptr=27244514 surf='者' read='もの'
+    entries=2
+  step('２−３木者' hex=efbc92e28892efbc93e69ca8e88085) -> status=2
+  step('木者' hex=e69ca8e88085) -> status=2
+  step('２' hex=efbc92) -> status=0
+    ent ptr=717838 surf='２' read='に'
+    entries=1
+  step('−' hex=e28892) -> status=0
+    ent ptr=4315586 surf='−' read='−'
+    entries=1
+  step('３' hex=efbc93) -> status=0
+    ent ptr=717990 surf='３' read='さん'
+    entries=1
+
+== surface string storage around suspicious offset ==
+  target ptr=789443 found_at=543836 total_strings=1719089
+      [543832] pos=789436 str='ホームヘルパーロボット' hex=e3839be383bce383a0e38398e383abe38391e383bce383ade3839ce38383e38388
+      [543833] pos=789439 str='ベラローザ' hex=e38399e383a9e383ade383bce382b6
+      [543834] pos=789440 str='特殺官' hex=e789b9e6aebae5ae98
+      [543835] pos=789441 str='マンデルバウム' hex=e3839ee383b3e38387e383abe38390e382a6e383a0
+    >>[543836] pos=789443 str='２−３−４木' hex=efbc92e28892efbc93e28892efbc94e69ca8
+      [543837] pos=789445 str='ｓｏｍｅｏｎｅ' hex=efbd93efbd8fefbd8defbd85efbd8fefbd8eefbd85
+      [543838] pos=789447 str='ループウイング' hex=e383abe383bce38397e382a6e382a4e383b3e382b0
+      [543839] pos=789449 str='ＭＯＹＯ' hex=efbcadefbcafefbcb9efbcaf
+      [543840] pos=789450 str='テッチラ' hex=e38386e38383e38381e383a9
+  target ptr=1349349 found_at=926163 total_strings=1719089
+      [926159] pos=1349342 str='Ａｌｄｕｓ' hex=efbca1efbd8cefbd84efbd95efbd93
+      [926160] pos=1349343 str='ＭＡＣＨＩ' hex=efbcadefbca1efbca3efbca8efbca9
+      [926161] pos=1349344 str='ｆｒｅｅｂｉｔ' hex=efbd86efbd92efbd85efbd85efbd82efbd89efbd94
+      [926162] pos=1349346 str='首都圏ケーブルメディア' hex=e9a696e983bde59c8fe382b1e383bce38396e383abe383a1e38387e382a3e382a2
+    >>[926163] pos=1349349 str='ホテル１−２−３' hex=e3839be38386e383abefbc91e28892efbc92e28892efbc93
+      [926164] pos=1349351 str='ムベンベ' hex=e383a0e38399e383b3e38399
+      [926165] pos=1349352 str='あせみどろやったろ' hex=e38182e3819be381bfe381a9e3828de38284e381a3e3819fe3828d
+      [926166] pos=1349354 str='イグジェト' hex=e382a4e382b0e382b8e382a7e38388
+      [926167] pos=1349355 str='ぞっちょくやろ' hex=e3819ee381a3e381a1e38287e3818fe38284e3828d
+  target ptr=1436073 found_at=985451 total_strings=1719089
+      [985447] pos=1436067 str='ラワスラタン' hex=e383a9e383afe382b9e383a9e382bfe383b3
+      [985448] pos=1436069 str='ズマーリア' hex=e382bae3839ee383bce383aae382a2
+      [985449] pos=1436070 str='ロイッと' hex=e383ade382a4e38383e381a8
+      [985450] pos=1436071 str='Ｈｙｎｏｂｉｕｓ' hex=efbca8efbd99efbd8eefbd8fefbd82efbd89efbd95efbd93
+    >>[985451] pos=1436073 str='１−２−３' hex=efbc91e28892efbc92e28892efbc93
+      [985452] pos=1436074 str='ｓｐｅｃｔｒｕｍ' hex=efbd93efbd90efbd85efbd83efbd94efbd92efbd95efbd8d
+      [985453] pos=1436076 str='ウィークエンドケア' hex=e382a6e382a3e383bce382afe382a8e383b3e38389e382b1e382a2
+      [985454] pos=1436078 str='万盛里' hex=e4b887e79b9be9878c
+      [985455] pos=1436079 str='ズストゥルゼームグニ' hex=e382bae382b9e38388e382a5e383abe382bce383bce383a0e382b0e3838b
+  target ptr=1719334 found_at=1189234 total_strings=1719089
+      [1189230] pos=1719330 str='蘆山' hex=e89886e5b1b1
+      [1189231] pos=1719331 str='いき巻けよ' hex=e38184e3818de5b7bbe38191e38288
+      [1189232] pos=1719332 str='着色' hex=e79d80e889b2
+      [1189233] pos=1719333 str='見殺し' hex=e8a68be6aebae38197
+    >>[1189234] pos=1719334 str='２−３木' hex=efbc92e28892efbc93e69ca8
+      [1189235] pos=1719335 str='へたっちゃ' hex=e381b8e3819fe381a3e381a1e38283
+      [1189236] pos=1719336 str='主にん' hex=e4b8bbe381abe38293
+      [1189237] pos=1719337 str='よれよれじゃ' hex=e38288e3828ce38288e3828ce38198e38283
+      [1189238] pos=1719339 str='郡司' hex=e983a1e58fb8

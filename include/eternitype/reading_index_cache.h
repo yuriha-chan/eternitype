@@ -44,6 +44,10 @@ struct ReadingIndexIdentity {
   int64_t modelMtimeSec = 0;         // stat() of the model file
   std::string jumanppVersion;        // JPP_VERSION_STRING via fillVersion
   std::vector<ReadingIndexIdentityPart> parts;  // ALL parts, model order
+  // Stage C: kBadReadingFilterVersion — set by computeReadingIndexIdentity,
+  // compared in operator==, written into the framed identity (framing
+  // formatVersion 2). A mismatch rejects the cache and rebuilds.
+  uint32_t filterVersion = 0;
 };
 
 bool operator==(const ReadingIndexIdentity& lhs,

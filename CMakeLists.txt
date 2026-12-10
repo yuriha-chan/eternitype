@@ -71,6 +71,7 @@ add_executable(eternitype_reading_index_test
   tests/test_main.cpp
   tests/reading_index_test.cpp
   src/dictionary/reading_index.cpp
+  src/dictionary/bad_reading.cpp
   src/dictionary/morphemes.cpp
   src/util/normalize.cpp
 )
@@ -96,6 +97,7 @@ add_executable(eternitype_cache_test
   tests/reading_index_cache_test.cpp
   src/dictionary/reading_index_cache.cpp
   src/dictionary/reading_index.cpp
+  src/dictionary/bad_reading.cpp
   src/dictionary/morphemes.cpp
   src/util/normalize.cpp
 )
@@ -166,6 +168,7 @@ add_executable(eternitype_score_compat_test
   tests/score_compat_test.cpp
   src/scorer/rnn_scorer.cpp
   src/dictionary/reading_index.cpp
+  src/dictionary/bad_reading.cpp
   src/dictionary/morphemes.cpp
   src/util/normalize.cpp
 )
@@ -192,6 +195,7 @@ add_executable(eternitype_constraint_test
   tests/constraint_test.cpp
   src/constraint/constraint.cpp
   src/dictionary/reading_index.cpp
+  src/dictionary/bad_reading.cpp
   src/dictionary/morphemes.cpp
   src/util/normalize.cpp
 )
@@ -240,6 +244,7 @@ add_executable(eternitype_adapters_test
   src/constraint/constraint.cpp
   src/scorer/rnn_scorer.cpp
   src/dictionary/reading_index.cpp
+  src/dictionary/bad_reading.cpp
   src/dictionary/morphemes.cpp
   src/util/normalize.cpp
 )
@@ -273,6 +278,7 @@ add_executable(eternitype_unknown_test
   src/decoder/beam_decoder.cpp
   src/scorer/rnn_scorer.cpp
   src/dictionary/reading_index.cpp
+  src/dictionary/bad_reading.cpp
   src/dictionary/morphemes.cpp
   src/util/normalize.cpp
 )
@@ -304,6 +310,7 @@ add_executable(eternitype_engine_test
   src/constraint/unknown.cpp
   src/scorer/rnn_scorer.cpp
   src/dictionary/reading_index.cpp
+  src/dictionary/bad_reading.cpp
   src/dictionary/reading_index_cache.cpp
   src/dictionary/morphemes.cpp
   src/util/normalize.cpp
@@ -337,6 +344,7 @@ add_executable(eternitype
   src/constraint/unknown.cpp
   src/scorer/rnn_scorer.cpp
   src/dictionary/reading_index.cpp
+  src/dictionary/bad_reading.cpp
   src/dictionary/reading_index_cache.cpp
   src/dictionary/morphemes.cpp
   src/util/normalize.cpp
@@ -361,6 +369,7 @@ add_executable(eternitype_cli_test
   src/constraint/unknown.cpp
   src/scorer/rnn_scorer.cpp
   src/dictionary/reading_index.cpp
+  src/dictionary/bad_reading.cpp
   src/dictionary/reading_index_cache.cpp
   src/dictionary/morphemes.cpp
   src/util/normalize.cpp

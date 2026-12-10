@@ -1,0 +1,32 @@
+19:36:59.573 T src/core/analysis/rnn_scorer_gbeam.cc:440 Loaded RNN model header: nce_bias=5.62844 scale=0.0176
+19:36:59.574 T src/core/analysis/rnn_scorer_gbeam.cc:302 Making new RnnScorerGbeam, params=5.62844 -3.47481 (!) -2.92995 (!)
+total morphemes = 1778692
+
+== UNION R1k|R2|R3 flagged=8 (R1k=3 R2=3 R3=4) ==
+id | entryPtr | surface | reading | pos/subpos | kv(自動獲得) | which
+257808 | 63167534 | 豆油 | ご | 名詞/普通名詞 | 自動獲得:EN_Wiktionary | R1k
+1253998 | 28949036 | 凛！ | りん | 名詞/普通名詞 | 自動獲得:Wikipedia | R3
+1286181 | 63055734 | 目翳 | ひ | 名詞/普通名詞 | 自動獲得:EN_Wiktionary | R1k
+1296876 | 34905536 | ２−３木 | き | 名詞/普通名詞 | 自動獲得:Wikipedia | R1k+R2+R3
+1307278 | 40985644 | 桜（もも）ｍｉｎｔ’ｓ | ももミンツ | 名詞/組織名 | 自動獲得:Wikipedia | R2
+1367890 | 39181048 | 操−ｍｉｓａｏ | みさお | 名詞/人名 | 自動獲得:Wikipedia | R3
+1388246 | 29912136 | Ｚ薬 | やく | 名詞/普通名詞 | 自動獲得:Wikipedia | R3
+1395292 | 39941566 | 輝−Ａｋｉｒａ− | アキラ | 名詞/人名 | 自動獲得:Wikipedia | R2
+
+== flagged records with |R| < kanjiCount (jukujikun-shaped) ==
+  豆油 | ご | 名詞/普通名詞 | 自動獲得:EN_Wiktionary | |S|=2 |R|=1 kanji=2
+  目翳 | ひ | 名詞/普通名詞 | 自動獲得:EN_Wiktionary | |S|=2 |R|=1 kanji=2
+
+== named jukujikun preservation check ==
+  山毛欅:ぶな present=1 flagged=0 -> preserved
+  飯匙倩:はぶ present=1 flagged=0 -> preserved
+  蝦虎魚:はぜ present=1 flagged=0 -> preserved
+  胡頽子:ぐみ present=1 flagged=0 -> preserved
+
+== must-survive class hits (union) ==
+single-kanji noun total=4038 hits=0
+katakana-only     total=828943 hits=0
+alpha-only        total=86495 hits=0
+verb stems        total=20268 hits=0
+adjective stems   total=8730 hits=0
+any tracked class hit total=0

@@ -1,0 +1,24 @@
+$ ./build/eternitype/eternitype --model third_party/jumanpp/model/jumandic.jppmdl --nbest 10 --json <<< きしゃのきしゃ
+{"input":"きしゃのきしゃ","candidates":[{"surface":"記者の記者","morphemes":["記者","の","記者"],"score":-13.5766,"rnn_score":-8.88491,"linear_score":0,"local_score":0},{"surface":"汽車の汽車","morphemes":["汽車","の","汽車"],"score":-16.9949,"rnn_score":-14.2829,"linear_score":0,"local_score":0},{"surface":"記者の汽車","morphemes":["記者","の","汽車"],"score":-17.0199,"rnn_score":-14.2573,"linear_score":0,"local_score":0},{"surface":"帰社の記者","morphemes":["帰","社","の","記者"],"score":-17.3759,"rnn_score":-12.6788,"linear_score":0,"local_score":0},{"surface":"記者の聞しゃ","morphemes":["記者","の","聞","しゃ"],"score":-17.6968,"rnn_score":-14.9175,"linear_score":0,"local_score":0},{"surface":"き者の記者","morphemes":["き","者","の","記者"],"score":-17.8566,"rnn_score":-13.1637,"linear_score":0,"local_score":0},{"surface":"来者の記者","morphemes":["来","者","の","記者"],"score":-17.8566,"rnn_score":-13.1637,"linear_score":0,"local_score":0},{"surface":"機者の記者","morphemes":["機","者","の","記者"],"score":-17.8566,"rnn_score":-13.1637,"linear_score":0,"local_score":0},{"surface":"騎者の記者","morphemes":["騎","者","の","記者"],"score":-17.8566,"rnn_score":-13.1637,"linear_score":0,"local_score":0},{"surface":"２−３木者の記者","morphemes":["２−３木","者","の","記者"],"score":-17.8566,"rnn_score":-13.1637,"linear_score":0,"local_score":0}]}
+
+$ ./build/eternitype/jpp/src/jumandic/jumanpp_v2 --model third_party/jumanpp/model/jumandic.jppmdl <<< ２−３木
+２−３木 き ２−３木 名詞 6 普通名詞 1 * 0 * 0 "自動獲得:Wikipedia Wikipedia上位語:木構造"
+EOS
+
+$ ./build/eternitype/jpp/src/jumandic/jumanpp_v2 --model third_party/jumanpp/model/jumandic.jppmdl <<< ２−３木者の記者
+２−３木 き ２−３木 名詞 6 普通名詞 1 * 0 * 0 "自動獲得:Wikipedia Wikipedia上位語:木構造"
+者 しゃ 者 接尾辞 14 名詞性名詞接尾辞 2 * 0 * 0 "代表表記:者/しゃ カテゴリ:人 内容語"
+の の の 助詞 9 接続助詞 3 * 0 * 0 "代表表記:の/の"
+記者 きしゃ 記者 名詞 6 普通名詞 1 * 0 * 0 "代表表記:記者/きしゃ ドメイン:メディア カテゴリ:人 人名末尾"
+EOS
+$ ./build/eternitype/eternitype --model third_party/jumanpp/model/jumandic.jppmdl --nbest 10 <<< き
+き
+来
+機
+騎
+２−３木
+木
+記
+気
+紀
+旗

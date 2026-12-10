@@ -231,7 +231,7 @@ TEST_CASE("Unit7 case 1: fixture integrity", "[score_compat]") {
   REQUIRE(fx.stats.total == 1778692u);
   REQUIRE(fx.stats.knownHits == 447214u);
   REQUIRE(fx.stats.knownMisses == 1331478u);
-  REQUIRE(fx.index.numReadings() == 1151411u);
+  REQUIRE(fx.index.numReadings() == 1068847u);
 }
 
 TEST_CASE("Unit7 case 2: きょうはいしゃにいく", "[score_compat]") {

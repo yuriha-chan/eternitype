@@ -1,0 +1,70 @@
+19:37:32.889 T src/core/analysis/rnn_scorer_gbeam.cc:440 Loaded RNN model header: nce_bias=5.62844 scale=0.0176
+19:37:32.889 T src/core/analysis/rnn_scorer_gbeam.cc:302 Making new RnnScorerGbeam, params=5.62844 -3.47481 (!) -2.92995 (!)
+recommended predicate flags 8 records:
+  id=257808 surf='豆油' read='ご' entryPtr=63167534 exactSearch(read).size=19
+  id=1253998 surf='凛！' read='りん' entryPtr=28949036 exactSearch(read).size=15
+  id=1286181 surf='目翳' read='ひ' entryPtr=63055734 exactSearch(read).size=29
+  id=1296876 surf='２−３木' read='き' entryPtr=34905536 exactSearch(read).size=53
+  id=1307278 surf='桜（もも）ｍｉｎｔ’ｓ' read='ももミンツ' entryPtr=40985644 exactSearch(read).size=1
+  id=1367890 surf='操−ｍｉｓａｏ' read='みさお' entryPtr=39181048 exactSearch(read).size=6
+  id=1388246 surf='Ｚ薬' read='やく' entryPtr=29912136 exactSearch(read).size=18
+  id=1395292 surf='輝−Ａｋｉｒａ−' read='アキラ' entryPtr=39941566 exactSearch(read).size=28
+
+== GATE INPUT 'きょうはいしゃにいく' ==
+  きょう      read='きょう' dic=1 node_flag=0 matched=1123 flagged=0 exactSearch_cands_wo_flagged=27
+  は            read='は' dic=1 node_flag=0 matched=8878 flagged=0 exactSearch_cands_wo_flagged=21
+  いしゃ      read='いしゃ' dic=1 node_flag=0 matched=251201 flagged=0 exactSearch_cands_wo_flagged=3
+  に            read='に' dic=1 node_flag=0 matched=10025 flagged=0 exactSearch_cands_wo_flagged=22
+  いく         read='いく' dic=1 node_flag=0 matched=472 flagged=0 exactSearch_cands_wo_flagged=20
+
+== GATE INPUT 'はし' ==
+  はし         read='はし' dic=1 node_flag=0 matched=50038 flagged=0 exactSearch_cands_wo_flagged=7
+
+== GATE INPUT 'ほんをよんだ' ==
+  ほん         read='ほん' dic=1 node_flag=0 matched=107403 flagged=0 exactSearch_cands_wo_flagged=5
+  を            read='を' dic=1 node_flag=0 matched=777453 flagged=0 exactSearch_cands_wo_flagged=1
+  よんだ      read='よんだ' dic=1 node_flag=0 matched=74982 flagged=0 exactSearch_cands_wo_flagged=6
+
+== GATE INPUT 'にわにはにわにわとりがいる' ==
+  にわ         read='にわ' dic=1 node_flag=0 matched=144408 flagged=0 exactSearch_cands_wo_flagged=4
+  に            read='に' dic=1 node_flag=0 matched=10025 flagged=0 exactSearch_cands_wo_flagged=22
+  は            read='は' dic=1 node_flag=0 matched=8878 flagged=0 exactSearch_cands_wo_flagged=21
+  にわにわ   read='にわにわ' dic=0 node_flag=0 matched=4294967295 flagged=0 exactSearch_cands_wo_flagged=0
+  とり         read='とり' dic=1 node_flag=0 matched=8731 flagged=0 exactSearch_cands_wo_flagged=26
+  が            read='が' dic=1 node_flag=0 matched=3635 flagged=0 exactSearch_cands_wo_flagged=15
+  いる         read='いる' dic=1 node_flag=0 matched=97 flagged=0 exactSearch_cands_wo_flagged=10
+
+== GATE INPUT 'とうきょうだいがく' ==
+  とうきょう read='とうきょう' dic=1 node_flag=0 matched=116713 flagged=0 exactSearch_cands_wo_flagged=5
+  だいがく   read='だいがく' dic=1 node_flag=0 matched=72202 flagged=0 exactSearch_cands_wo_flagged=6
+
+== GATE INPUT 'コンピューター' ==
+  コンピューター read='こんぴゅーたー' dic=1 node_flag=0 matched=1370238 flagged=0 exactSearch_cands_wo_flagged=1
+
+== GATE INPUT 'てすとようみとうろくご' ==
+  て            read='て' dic=1 node_flag=0 matched=70419 flagged=0 exactSearch_cands_wo_flagged=6
+  す            read='す' dic=1 node_flag=0 matched=921 flagged=0 exactSearch_cands_wo_flagged=26
+  とよ         read='とよ' dic=1 node_flag=0 matched=308038 flagged=0 exactSearch_cands_wo_flagged=2
+  うみ         read='うみ' dic=1 node_flag=0 matched=22020 flagged=0 exactSearch_cands_wo_flagged=12
+  とうろく   read='とうろく' dic=1 node_flag=0 matched=235057 flagged=0 exactSearch_cands_wo_flagged=3
+  ご            read='ご' dic=1 node_flag=0 matched=9338 flagged=0 exactSearch_cands_wo_flagged=18
+
+== GATE INPUT '医者に行った' ==
+  医者         read='いしゃ' dic=1 node_flag=0 matched=1346012 flagged=0 exactSearch_cands_wo_flagged=3
+  に            read='に' dic=1 node_flag=0 matched=10025 flagged=0 exactSearch_cands_wo_flagged=22
+  行った      read='いった' dic=1 node_flag=0 matched=1257873 flagged=0 exactSearch_cands_wo_flagged=11
+
+== GATE INPUT '本を読んだ' ==
+  本            read='ほん' dic=1 node_flag=0 matched=131522 flagged=0 exactSearch_cands_wo_flagged=5
+  を            read='を' dic=1 node_flag=0 matched=777453 flagged=0 exactSearch_cands_wo_flagged=1
+  読んだ      read='よんだ' dic=1 node_flag=0 matched=1547584 flagged=0 exactSearch_cands_wo_flagged=6
+
+== GATE INPUT '今日は医者に行く' ==
+  今日         read='きょう' dic=1 node_flag=0 matched=129521 flagged=0 exactSearch_cands_wo_flagged=27
+  は            read='は' dic=1 node_flag=0 matched=8878 flagged=0 exactSearch_cands_wo_flagged=21
+  医者         read='いしゃ' dic=1 node_flag=0 matched=1346012 flagged=0 exactSearch_cands_wo_flagged=3
+  に            read='に' dic=1 node_flag=0 matched=10025 flagged=0 exactSearch_cands_wo_flagged=22
+  行く         read='いく' dic=1 node_flag=0 matched=45008 flagged=0 exactSearch_cands_wo_flagged=20
+
+== GATE INPUT 'ぴぽぱぺぽをよんだ' ==
+  ぴぽぱぺぽをよんだ read='ぴぽぱぺぽをよんだ' dic=0 node_flag=0 matched=4294967295 flagged=0 exactSearch_cands_wo_flagged=0

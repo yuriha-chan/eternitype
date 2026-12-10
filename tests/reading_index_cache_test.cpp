@@ -24,6 +24,7 @@
 
 #include "core/env.h"
 
+#include "eternitype/bad_reading.h"
 #include "eternitype/morphemes.h"
 #include "eternitype/normalize.h"
 #include "eternitype/reading_index.h"
@@ -105,6 +106,7 @@ void checkMetricsEqual(const jime::ReadingQualityMetrics& actual,
   CHECK(actual.rnnMappingFailed == expected.rnnMappingFailed);
   CHECK(actual.duplicateReadingSurface == expected.duplicateReadingSurface);
   CHECK(actual.distinctReadings == expected.distinctReadings);
+  CHECK(actual.badReadingFiltered == expected.badReadingFiltered);
 }
 
 std::vector<jime::MorphemeId> sortedIds(std::vector<jime::MorphemeId> ids) {
@@ -124,6 +126,23 @@ std::string readFile(const std::string& path) {
 void writeFile(const std::string& path, const std::string& bytes) {
   std::ofstream out(path, std::ios::binary | std::ios::trunc);
   out.write(bytes.data(), static_cast<std::streamsize>(bytes.size()));
+}
+
+uint32_t readLeU32(const std::string& bytes, size_t offset) {
+  return static_cast<uint32_t>(static_cast<unsigned char>(bytes[offset])) |
+         (static_cast<uint32_t>(static_cast<unsigned char>(bytes[offset + 1]))
+          << 8) |
+         (static_cast<uint32_t>(static_cast<unsigned char>(bytes[offset + 2]))
+          << 16) |
+         (static_cast<uint32_t>(static_cast<unsigned char>(bytes[offset + 3]))
+          << 24);
+}
+
+void writeLeU32(std::string* bytes, size_t offset, uint32_t value) {
+  for (size_t i = 0; i < 4; ++i) {
+    (*bytes)[offset + i] =
+        static_cast<char>((value >> (8 * i)) & 0xFFu);
+  }
 }
 
 }  // namespace
@@ -147,6 +166,8 @@ TEST_CASE("C1 identity content matches model facts") {
   CHECK(identity.parts[1].dataSize > 0);
   CHECK(identity.parts[2].comment.empty());
   CHECK(identity.parts[2].kind == 2u);
+  CHECK(jime::kBadReadingFilterVersion == 1u);
+  CHECK(identity.filterVersion == jime::kBadReadingFilterVersion);
 }
 
 TEST_CASE("C2 identity computation is deterministic") {
@@ -182,7 +203,7 @@ TEST_CASE("C4 cache file roundtrips through save and load") {
   REQUIRE(jime::saveReadingIndex(path, fx.identity, fx.idx).isOk());
   jime::ReadingIndex restored;
   REQUIRE(jime::loadReadingIndex(path, fx.identity, &restored).isOk());
-  CHECK(restored.numReadings() == 1151411u);
+  CHECK(restored.numReadings() == 1068847u);
   checkMetricsEqual(restored.metrics(), fx.idx.metrics());
   CHECK(sortedIds(restored.exactSearch(U"はし")) ==
         sortedIds(fx.idx.exactSearch(U"はし")));
@@ -231,7 +252,7 @@ TEST_CASE("C7 loadOrBuild serves a cache hit") {
   REQUIRE(jime::loadOrBuildReadingIndex(path, fx.identity,
                                         jime::MorphemeDictionary{}, &out, false)
               .isOk());
-  CHECK(out.numReadings() == 1151411u);
+  CHECK(out.numReadings() == 1068847u);
   checkMetricsEqual(out.metrics(), fx.idx.metrics());
 }
 
@@ -256,12 +277,12 @@ TEST_CASE("C9 loadOrBuild builds and saves on a cache miss") {
   jime::ReadingIndex out;
   REQUIRE(jime::loadOrBuildReadingIndex(path, fx.identity, fx.dict, &out, true)
               .isOk());
-  CHECK(out.numReadings() == 1151411u);
+  CHECK(out.numReadings() == 1068847u);
   checkMetricsEqual(out.metrics(), fx.idx.metrics());
   CHECK(std::filesystem::exists(path));
   jime::ReadingIndex reloaded;
   REQUIRE(jime::loadReadingIndex(path, fx.identity, &reloaded).isOk());
-  CHECK(reloaded.numReadings() == 1151411u);
+  CHECK(reloaded.numReadings() == 1068847u);
 }
 
 TEST_CASE("C10 corrupt cache is rebuilt and overwritten") {
@@ -330,5 +351,75 @@ TEST_CASE("C12 errors and edges") {
   CHECK(jime::loadOrBuildReadingIndex("/nonexistent-dir-xyz/f.bin", fx.identity,
                                       fx.dict, &rebuilt, true)
             .isOk());
-  CHECK(rebuilt.numReadings() == 1151411u);
+  CHECK(rebuilt.numReadings() == 1068847u);
+}
+
+TEST_CASE("C13 filterVersion mismatch is rejected and rebuilt") {
+  const auto& fx = shared();
+  REQUIRE(fx.ok);
+  const std::string path = tempPath("C13", 1);
+  const jime::ReadingIndexIdentity current = fx.identity;
+  jime::ReadingIndexIdentity stale = fx.identity;
+  stale.filterVersion = current.filterVersion + 1u;
+  REQUIRE(jime::saveReadingIndex(path, current, fx.idx).isOk());
+
+  jime::ReadingIndex out;
+  CHECK_FALSE(jime::loadReadingIndex(path, stale, &out).isOk());
+
+  jime::ReadingIndex rebuilt;
+  REQUIRE(jime::loadOrBuildReadingIndex(path, stale, fx.dict, &rebuilt, true)
+              .isOk());
+  checkMetricsEqual(rebuilt.metrics(), fx.idx.metrics());
+  jime::ReadingIndex reloaded;
+  REQUIRE(jime::loadReadingIndex(path, stale, &reloaded).isOk());
+  CHECK(reloaded.numReadings() == fx.idx.numReadings());
+}
+
+TEST_CASE("C14 metrics roundtrip preserves badReadingFiltered") {
+  const auto& fx = shared();
+  REQUIRE(fx.ok);
+  const std::string path = tempPath("C14", 1);
+  REQUIRE(jime::saveReadingIndex(path, fx.identity, fx.idx).isOk());
+  jime::ReadingIndex restored;
+  REQUIRE(jime::loadReadingIndex(path, fx.identity, &restored).isOk());
+  CHECK(restored.metrics().badReadingFiltered == 84735u);
+  CHECK(restored.metrics().badReadingFiltered ==
+        fx.idx.metrics().badReadingFiltered);
+}
+
+TEST_CASE("C15 stale framing layout is rejected and rebuilt") {
+  const auto& fx = shared();
+  REQUIRE(fx.ok);
+  const std::string path = tempPath("C15", 1);
+
+  // Framing layout: "JPPIME" (0..5), formatVersion u32 @6,
+  // normalizationVersion u32 @10, filterVersion u32 @14, modelFileSize u64
+  // @18. The filterVersion slot is the u32 right after normalizationVersion.
+  constexpr size_t kFormatVersionOffset = 6;
+  constexpr size_t kFilterVersionOffset = 14;
+
+  REQUIRE(jime::saveReadingIndex(path, fx.identity, fx.idx).isOk());
+  std::string bytes = readFile(path);
+  REQUIRE(bytes.size() >= kFilterVersionOffset + 4);
+  writeLeU32(&bytes, kFilterVersionOffset, fx.identity.filterVersion + 1u);
+  writeFile(path, bytes);
+
+  jime::ReadingIndex out;
+  CHECK_FALSE(jime::loadReadingIndex(path, fx.identity, &out).isOk());
+
+  REQUIRE(jime::saveReadingIndex(path, fx.identity, fx.idx).isOk());
+  bytes = readFile(path);
+  REQUIRE(bytes.size() >= kFormatVersionOffset + 4);
+  writeLeU32(&bytes, kFormatVersionOffset, 1u);
+  writeFile(path, bytes);
+  CHECK_FALSE(jime::loadReadingIndex(path, fx.identity, &out).isOk());
+
+  jime::ReadingIndex rebuilt;
+  REQUIRE(jime::loadOrBuildReadingIndex(path, fx.identity, fx.dict, &rebuilt,
+                                        true)
+              .isOk());
+  checkMetricsEqual(rebuilt.metrics(), fx.idx.metrics());
+  jime::ReadingIndex reloaded;
+  REQUIRE(jime::loadReadingIndex(path, fx.identity, &reloaded).isOk());
+  CHECK(reloaded.numReadings() == fx.idx.numReadings());
 }

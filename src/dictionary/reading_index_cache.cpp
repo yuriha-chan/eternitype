@@ -29,6 +29,7 @@
 
 #include "core/impl/model_format.h"
 #include "le_bytes.h"
+#include "eternitype/bad_reading.h"
 #include "eternitype/normalize.h"
 #include "eternitype/reading_index.h"
 
@@ -49,6 +50,7 @@ using detail::BlobReader;
 bool operator==(const ReadingIndexIdentity& lhs,
                 const ReadingIndexIdentity& rhs) {
   if (lhs.normalizationVersion != rhs.normalizationVersion ||
+      lhs.filterVersion != rhs.filterVersion ||
       lhs.modelFileSize != rhs.modelFileSize ||
       lhs.modelMtimeSec != rhs.modelMtimeSec ||
       lhs.jumanppVersion != rhs.jumanppVersion ||
@@ -91,6 +93,7 @@ Status computeReadingIndexIdentity(const core::JumanppEnv& env,
 
   ReadingIndexIdentity identity;
   identity.normalizationVersion = kNormalizationVersion;
+  identity.filterVersion = kBadReadingFilterVersion;
   identity.modelFileSize = static_cast<uint64_t>(st.st_size);
   identity.modelMtimeSec = static_cast<int64_t>(st.st_mtime);
   identity.jumanppVersion = version.binary;
@@ -119,11 +122,12 @@ Status saveReadingIndex(const std::string& path,
   JPP_RETURN_IF_ERROR(index.serializeTo(&payload));
 
   std::string blob;
-  blob.reserve(6 + 4 + 4 + 8 + 8 + 4 + identity.jumanppVersion.size() + 8 +
+  blob.reserve(6 + 4 + 4 + 4 + 8 + 8 + 4 + identity.jumanppVersion.size() + 8 +
                identity.parts.size() * 20 + 8 + payload.size());
   blob.append("JPPIME", 6);
-  putU32(&blob, 1);  // formatVersion
+  putU32(&blob, 2);  // formatVersion
   putU32(&blob, identity.normalizationVersion);
+  putU32(&blob, identity.filterVersion);
   putU64(&blob, identity.modelFileSize);
   putI64(&blob, identity.modelMtimeSec);
   putU32(&blob, static_cast<uint32_t>(identity.jumanppVersion.size()));
@@ -194,13 +198,14 @@ Status loadReadingIndex(const std::string& path,
     return Status::InvalidState()
            << "loadReadingIndex: truncated format version";
   }
-  if (formatVersion != 1) {
+  if (formatVersion != 2) {
     return Status::InvalidState()
            << "loadReadingIndex: unknown format version " << formatVersion;
   }
 
   ReadingIndexIdentity parsed;
   parsed.normalizationVersion = reader.u32();
+  parsed.filterVersion = reader.u32();
   parsed.modelFileSize = reader.u64();
   parsed.modelMtimeSec = reader.i64();
   const uint32_t versionLen = reader.u32();

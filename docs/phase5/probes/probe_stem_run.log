@@ -1,0 +1,343 @@
+total fields = 10
+  field[0] surface        type=0 idxInEntry=0
+  field[1] pos            type=0 idxInEntry=1
+  field[2] subpos         type=0 idxInEntry=2
+  field[3] conjform       type=0 idxInEntry=3
+  field[4] conjtype       type=0 idxInEntry=4
+  field[5] baseform       type=0 idxInEntry=5
+  field[6] reading        type=0 idxInEntry=6
+  field[7] __autogen_int_flags_9 type=1 idxInEntry=7
+  field[8] features       type=3 idxInEntry=-2
+  field[9] canonic        type=0 idxInEntry=-1
+total morphemes = 1778692
+
+== id=35641 surface='食べる' reading='たべる' baseform='食べる'
+   entryPtrRaw=17412668 pos=2 subpos=0 conjType=1 conjForm=2 (ptr pos=2 sub=0 ct=1 cf=1)
+      surface        idx=0 raw=27167 str='食べる'
+      pos            idx=1 raw=2 str='動詞'
+      subpos         idx=2 raw=0 str=''
+      conjform       idx=3 raw=1 str='基本形'
+      conjtype       idx=4 raw=1 str='母音動詞'
+      baseform       idx=5 raw=27167 str='食べる'
+      reading        idx=6 raw=17915 str='たべる'
+      __autogen_int_flags_9 idx=7 raw=0 
+   data.num=2: 25628 46386
+
+== id=42647 surface='貼る' reading='はる' baseform='貼る'
+   entryPtrRaw=21794836 pos=2 subpos=0 conjType=10 conjForm=2 (ptr pos=2 sub=0 ct=4 cf=1)
+      surface        idx=0 raw=34250 str='貼る'
+      pos            idx=1 raw=2 str='動詞'
+      subpos         idx=2 raw=0 str=''
+      conjform       idx=3 raw=1 str='基本形'
+      conjtype       idx=4 raw=4 str='子音動詞ラ行'
+      baseform       idx=5 raw=34250 str='貼る'
+      reading        idx=6 raw=1761 str='はる'
+      __autogen_int_flags_9 idx=7 raw=0 
+   data.num=2: 19996 0
+
+== id=43905 surface='走る' reading='はしる' baseform='走る'
+   entryPtrRaw=21449106 pos=2 subpos=0 conjType=10 conjForm=2 (ptr pos=2 sub=0 ct=4 cf=1)
+      surface        idx=0 raw=35389 str='走る'
+      pos            idx=1 raw=2 str='動詞'
+      subpos         idx=2 raw=0 str=''
+      conjform       idx=3 raw=1 str='基本形'
+      conjtype       idx=4 raw=4 str='子音動詞ラ行'
+      baseform       idx=5 raw=35389 str='走る'
+      reading        idx=6 raw=20126 str='はしる'
+      __autogen_int_flags_9 idx=7 raw=0 
+   data.num=2: 19214 0
+
+== id=45277 surface='聞く' reading='きく' baseform='聞く'
+   entryPtrRaw=10967244 pos=2 subpos=0 conjType=2 conjForm=2 (ptr pos=2 sub=0 ct=10 cf=1)
+      surface        idx=0 raw=36667 str='聞く'
+      pos            idx=1 raw=2 str='動詞'
+      subpos         idx=2 raw=0 str=''
+      conjform       idx=3 raw=1 str='基本形'
+      conjtype       idx=4 raw=10 str='子音動詞カ行'
+      baseform       idx=5 raw=36667 str='聞く'
+      reading        idx=6 raw=103 str='きく'
+      __autogen_int_flags_9 idx=7 raw=0 
+   data.num=2: 19784 56811
+
+== id=47580 surface='食う' reading='くう' baseform='食う'
+   entryPtrRaw=11835952 pos=2 subpos=0 conjType=12 conjForm=2 (ptr pos=2 sub=0 ct=12 cf=1)
+      surface        idx=0 raw=38854 str='食う'
+      pos            idx=1 raw=2 str='動詞'
+      subpos         idx=2 raw=0 str=''
+      conjform       idx=3 raw=1 str='基本形'
+      conjtype       idx=4 raw=12 str='子音動詞ワ行'
+      baseform       idx=5 raw=38854 str='食う'
+      reading        idx=6 raw=16373 str='くう'
+      __autogen_int_flags_9 idx=7 raw=0 
+   data.num=2: 16881 46386
+
+== id=113891 surface='食' reading='く' baseform='食う'
+   entryPtrRaw=21673526 pos=2 subpos=0 conjType=12 conjForm=1 (ptr pos=2 sub=0 ct=12 cf=2)
+      surface        idx=0 raw=102441 str='食'
+      pos            idx=1 raw=2 str='動詞'
+      subpos         idx=2 raw=0 str=''
+      conjform       idx=3 raw=2 str='語幹'
+      conjtype       idx=4 raw=12 str='子音動詞ワ行'
+      baseform       idx=5 raw=38854 str='食う'
+      reading        idx=6 raw=2521 str='く'
+      __autogen_int_flags_9 idx=7 raw=0 
+   data.num=2: 16881 46386
+
+== id=113892 surface='食' reading='しょく' baseform='食'
+   entryPtrRaw=21673564 pos=6 subpos=1 conjType=0 conjForm=0 (ptr pos=1 sub=1 ct=0 cf=0)
+      surface        idx=0 raw=102441 str='食'
+      pos            idx=1 raw=1 str='名詞'
+      subpos         idx=2 raw=1 str='普通名詞'
+      conjform       idx=3 raw=0 str=''
+      conjtype       idx=4 raw=0 str=''
+      baseform       idx=5 raw=102441 str='食'
+      reading        idx=6 raw=24641 str='しょく'
+      __autogen_int_flags_9 idx=7 raw=0 
+   data.num=2: 72360 49919
+
+== id=113893 surface='食' reading='しょく' baseform='食す'
+   entryPtrRaw=21673604 pos=2 subpos=0 conjType=5 conjForm=1 (ptr pos=2 sub=0 ct=6 cf=2)
+      surface        idx=0 raw=102441 str='食'
+      pos            idx=1 raw=2 str='動詞'
+      subpos         idx=2 raw=0 str=''
+      conjform       idx=3 raw=2 str='語幹'
+      conjtype       idx=4 raw=6 str='子音動詞サ行'
+      baseform       idx=5 raw=24147 str='食す'
+      reading        idx=6 raw=24641 str='しょく'
+      __autogen_int_flags_9 idx=7 raw=0 
+   data.num=2: 19982 64680
+
+== id=113894 surface='食' reading='しょく' baseform='食する'
+   entryPtrRaw=21673644 pos=2 subpos=0 conjType=16 conjForm=1 (ptr pos=2 sub=0 ct=18 cf=2)
+      surface        idx=0 raw=102441 str='食'
+      pos            idx=1 raw=2 str='動詞'
+      subpos         idx=2 raw=0 str=''
+      conjform       idx=3 raw=2 str='語幹'
+      conjtype       idx=4 raw=18 str='サ変動詞'
+      baseform       idx=5 raw=19449 str='食する'
+      reading        idx=6 raw=24641 str='しょく'
+      __autogen_int_flags_9 idx=7 raw=0 
+   data.num=2: 17016 46386
+
+== id=113895 surface='食' reading='は' baseform='食む'
+   entryPtrRaw=21673684 pos=2 subpos=0 conjType=9 conjForm=1 (ptr pos=2 sub=0 ct=16 cf=2)
+      surface        idx=0 raw=102441 str='食'
+      pos            idx=1 raw=2 str='動詞'
+      subpos         idx=2 raw=0 str=''
+      conjform       idx=3 raw=2 str='語幹'
+      conjtype       idx=4 raw=16 str='子音動詞マ行'
+      baseform       idx=5 raw=36078 str='食む'
+      reading        idx=6 raw=8361 str='は'
+      __autogen_int_flags_9 idx=7 raw=0 
+   data.num=2: 19389 46386
+
+== id=255838 surface='走' reading='はし' baseform='走る'
+   entryPtrRaw=31448172 pos=2 subpos=0 conjType=10 conjForm=1 (ptr pos=2 sub=0 ct=4 cf=2)
+      surface        idx=0 raw=232640 str='走'
+      pos            idx=1 raw=2 str='動詞'
+      subpos         idx=2 raw=0 str=''
+      conjform       idx=3 raw=2 str='語幹'
+      conjtype       idx=4 raw=4 str='子音動詞ラ行'
+      baseform       idx=5 raw=35389 str='走る'
+      reading        idx=6 raw=40024 str='はし'
+      __autogen_int_flags_9 idx=7 raw=0 
+   data.num=2: 19214 0
+
+== id=255839 surface='走' reading='走' baseform='走'
+   entryPtrRaw=31448208 pos=6 subpos=5 conjType=0 conjForm=0 (ptr pos=1 sub=3 ct=0 cf=0)
+      surface        idx=0 raw=232640 str='走'
+      pos            idx=1 raw=1 str='名詞'
+      subpos         idx=2 raw=3 str='人名'
+      conjform       idx=3 raw=0 str=''
+      conjtype       idx=4 raw=0 str=''
+      baseform       idx=5 raw=232640 str='走'
+      reading        idx=6 raw=232640 str='走'
+      __autogen_int_flags_9 idx=7 raw=0 
+   data.num=2: 0 88714
+
+== id=259220 surface='聞' reading='き' baseform='聞く'
+   entryPtrRaw=31318968 pos=2 subpos=0 conjType=2 conjForm=1 (ptr pos=2 sub=0 ct=10 cf=2)
+      surface        idx=0 raw=237116 str='聞'
+      pos            idx=1 raw=2 str='動詞'
+      subpos         idx=2 raw=0 str=''
+      conjform       idx=3 raw=2 str='語幹'
+      conjtype       idx=4 raw=10 str='子音動詞カ行'
+      baseform       idx=5 raw=36667 str='聞く'
+      reading        idx=6 raw=29 str='き'
+      __autogen_int_flags_9 idx=7 raw=0 
+   data.num=2: 19784 56811
+
+== id=259221 surface='聞' reading='聞' baseform='聞'
+   entryPtrRaw=31319004 pos=6 subpos=5 conjType=0 conjForm=0 (ptr pos=1 sub=3 ct=0 cf=0)
+      surface        idx=0 raw=237116 str='聞'
+      pos            idx=1 raw=1 str='名詞'
+      subpos         idx=2 raw=3 str='人名'
+      conjform       idx=3 raw=0 str=''
+      conjtype       idx=4 raw=0 str=''
+      baseform       idx=5 raw=237116 str='聞'
+      reading        idx=6 raw=237116 str='聞'
+      __autogen_int_flags_9 idx=7 raw=0 
+   data.num=2: 0 91569
+
+== id=837630 surface='貼' reading='は' baseform='貼る'
+   entryPtrRaw=65130702 pos=2 subpos=0 conjType=10 conjForm=1 (ptr pos=2 sub=0 ct=4 cf=2)
+      surface        idx=0 raw=1072115 str='貼'
+      pos            idx=1 raw=2 str='動詞'
+      subpos         idx=2 raw=0 str=''
+      conjform       idx=3 raw=2 str='語幹'
+      conjtype       idx=4 raw=4 str='子音動詞ラ行'
+      baseform       idx=5 raw=34250 str='貼る'
+      reading        idx=6 raw=8361 str='は'
+      __autogen_int_flags_9 idx=7 raw=0 
+   data.num=2: 19996 0
+
+== id=837631 surface='貼' reading='はり' baseform='貼'
+   entryPtrRaw=65130736 pos=6 subpos=1 conjType=0 conjForm=0 (ptr pos=1 sub=1 ct=0 cf=0)
+      surface        idx=0 raw=1072115 str='貼'
+      pos            idx=1 raw=1 str='名詞'
+      subpos         idx=2 raw=1 str='普通名詞'
+      conjform       idx=3 raw=0 str=''
+      conjtype       idx=4 raw=0 str=''
+      baseform       idx=5 raw=1072115 str='貼'
+      reading        idx=6 raw=12116 str='はり'
+      __autogen_int_flags_9 idx=7 raw=0 
+   data.num=2: 174596 2352664
+
+== signature stats ==
+verbs(pos='動詞')=356217 conjform='語幹' total=29111 nonVerbWithStem=8843 stemSurfEqReading=10020
+stem by pos: [助動詞]=22 [動詞]=20268 [形容詞]=8730 [接尾辞]=91 
+verb-stem total=20268 kanjiSurface(surf!=read)=13531 surf==read=6737
+resolved conjForm id histogram (raw cf='語幹'): [1]=29111 
+resolved pos id histogram (raw cf='語幹'): [2]=20268 [3]=8730 [5]=22 [14]=91 
+resolved conjForm id histogram (ALL records): [0]=1056797 [1]=29111 [2]=29128 [3]=29123 [4]=28768 [5]=28768 [6]=28765 [7]=28764 [8]=28763 [9]=28763 [10]=28764 [11]=28757 [12]=28757 [13]=28756 [14]=28756 [15]=28756 [16]=28756 [17]=27862 [18]=20317 [19]=8739 [20]=8739 [21]=8414 [22]=8414 [23]=8414 [24]=6442 [25]=6442 [26]=6442 [27]=6442 [28]=6442 [29]=6442 [30]=6442 [31]=6442 [32]=6442 [33]=6442 [34]=6442 [35]=6442 [36]=6442 [37]=6442 [38]=6442 [39]=6442 [40]=6442 [41]=6442 [42]=6439 [43]=6439 [44]=6439 [45]=6439 [46]=6439 [47]=6439 [48]=6439 [49]=6439 [50]=2269 [51]=4 
+raw conjform strings that resolve to id 1: [語幹]=29111 
+stem by conjtype:
+  イ形容詞アウオ段 1387
+  イ形容詞イ段 578
+  イ形容詞イ段特殊 6
+  カ変動詞   1
+  サ変動詞   251
+  ザ変動詞   72
+  タル形容詞 355
+  ナノ形容詞 2265
+  ナ形容詞   4170
+  ナ形容詞特殊 4
+  判定詞      2
+  助動詞く型 3
+  助動詞そうだ型 1
+  動詞性接尾辞ます型 6
+  子音動詞カ行 1067
+  子音動詞カ行促音便形 4
+  子音動詞ガ行 119
+  子音動詞サ行 2360
+  子音動詞タ行 301
+  子音動詞ナ行 7
+  子音動詞バ行 109
+  子音動詞マ行 621
+  子音動詞ラ行 2935
+  子音動詞ラ行イ形 13
+  子音動詞ワ行 886
+  子音動詞ワ行文語音便形 7
+  母音動詞   11577
+  無活用型   4
+conjform histogram:
+             1056797
+  エ基本形 1972
+  タ形     22321
+  タ接連用形 20340
+  タ系推量形 22314
+  タ系条件形 22321
+  タ系省略推量形 22314
+  タ系連用タリ形 22320
+  タ系連用チャ形 22313
+  タ系連用チャ形２ 1972
+  タ系連用テ形 22321
+  ダ列タ形 6442
+  ダ列タ系推量形 6442
+  ダ列タ系条件形 6442
+  ダ列タ系省略推量形 6442
+  ダ列タ系連用ジャ形 6442
+  ダ列タ系連用タリ形 6442
+  ダ列タ系連用テ形 6443
+  ダ列基本推量形 6442
+  ダ列基本条件形 6443
+  ダ列基本省略推量形 6443
+  ダ列基本連体形 6442
+  ダ列基本連用形 6439
+  ダ列文語基本形 6442
+  ダ列文語条件形 6442
+  ダ列文語連体形 6442
+  ダ列特殊連体形 2272
+  ダ列特殊連用形 4
+  デアル列タ形 6442
+  デアル列タ系推量形 6442
+  デアル列タ系条件形 6442
+  デアル列タ系省略推量形 6442
+  デアル列タ系連用タリ形 6442
+  デアル列タ系連用テ形 6442
+  デアル列命令形 6442
+  デアル列基本形 6443
+  デアル列基本推量形 6443
+  デアル列基本条件形 6442
+  デアル列基本省略推量形 6443
+  デアル列基本連用形 6442
+  デス列タ形 6442
+  デス列タ系推量形 6442
+  デス列タ系条件形 6442
+  デス列タ系省略推量形 6442
+  デス列タ系連用タリ形 6442
+  デス列タ系連用テ形 6442
+  デス列基本形 6443
+  デス列基本推量形 6443
+  デス列基本省略推量形 6443
+  デス列音便基本形 6443
+  デス列音便基本推量形 6443
+  デス列音便基本省略推量形 6443
+  ヤ列タ形 6439
+  ヤ列タ系推量形 6439
+  ヤ列タ系条件形 6439
+  ヤ列タ系省略推量形 6439
+  ヤ列タ系連用タリ形 6439
+  ヤ列基本形 6439
+  ヤ列基本推量形 6440
+  ヤ列基本省略推量形 6440
+  命令形  22320
+  基本形  29128
+  基本推量形 1973
+  基本条件形 22315
+  基本省略推量形 1973
+  基本連用形 22671
+  意志形  20348
+  文語命令形 13875
+  文語基本形 2297
+  文語未然形 2300
+  文語条件形 1
+  文語連体形 1976
+  文語連用形 1972
+  文語音便条件形 1
+  未然形  20347
+  省略意志形 20348
+  語幹     29111
+  音便基本形 1
+  音便推量形 1
+  音便条件形 21419
+  音便条件形２ 1972
+  音便省略推量形 1
+
+== 語幹 samples (one per conjtype) ==
+  id=3510 surf='目だ' read='めだ' base='目だつ' ct='子音動詞タ行' cf='語幹' pos='動詞'
+  id=4993 surf='切だ' read='きりだ' base='切だす' ct='子音動詞サ行' cf='語幹' pos='動詞'
+  id=16033 surf='強い' read='しい' base='強いる' ct='母音動詞' cf='語幹' pos='動詞'
+  id=29551 surf='揺る' read='ゆる' base='揺るぐ' ct='子音動詞ガ行' cf='語幹' pos='動詞'
+  id=34886 surf='振る' read='ふる' base='振るう' ct='子音動詞ワ行' cf='語幹' pos='動詞'
+  id=50809 surf='得' read='とく' base='得する' ct='サ変動詞' cf='語幹' pos='動詞'
+  id=53717 surf='剥' read='む' base='剥く' ct='子音動詞カ行' cf='語幹' pos='動詞'
+  id=56120 surf='好' read='この' base='好む' ct='子音動詞マ行' cf='語幹' pos='動詞'
+  id=57364 surf='被' read='かぶ' base='被る' ct='子音動詞ラ行' cf='語幹' pos='動詞'
+  id=61016 surf='弄' read='もてあそ' base='弄ぶ' ct='子音動詞バ行' cf='語幹' pos='動詞'
+  id=65094 surf='通' read='つう' base='通ずる' ct='ザ変動詞' cf='語幹' pos='動詞'
+  id=137173 surf='行' read='い' base='行く' ct='子音動詞カ行促音便形' cf='語幹' pos='動詞'
+  id=168745 surf='恋' read='こ' base='恋う' ct='子音動詞ワ行文語音便形' cf='語幹' pos='動詞'
+  id=207074 surf='仰' read='おっしゃ' base='仰る' ct='子音動詞ラ行イ形' cf='語幹' pos='動詞'
+  id=260164 surf='死' read='し' base='死ぬ' ct='子音動詞ナ行' cf='語幹' pos='動詞'
+  id=1403666 surf='御座い' read='ござい' base='御座います' ct='動詞性接尾辞ます型' cf='語幹' pos='動詞'

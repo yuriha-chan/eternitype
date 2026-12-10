@@ -62,7 +62,16 @@ struct Morpheme {
   uint32_t conjForm;     // jumandic conjugation-form id (0 = none)
   uint32_t rnnId;        // §6.1 rnn_id; 0 = unresolved (populated in Phase 2)
   bool isUnknown;        // false for dictionary morphemes (§11 = runtime)
+  // Stage C F4b: the record's features kv-list carries the 自動獲得 key
+  // (captured at load; consumed ONLY by BadReadingFilter::isBad — the
+  // R1k/R2/R3 kanji rules stay marker-independent).
+  bool autogenMarker = false;
 };
+
+// Stage C: the features kv-list key that marks an auto-acquired record.
+// MorphemeDictionary::load writes it into Morpheme::autogenMarker; the
+// BadReadingFilter reads only the captured flag.
+constexpr char kAutogenMarkerKey[] = "自動獲得";
 
 // Enumerates all dictionary morphemes of a loaded jumandic model
 // (REPORT-B traversal workaround; no upstream enumeration API exists).
@@ -85,6 +94,11 @@ class MorphemeDictionary {
   // the mapped RNN vocab id (§6.1 rnn_id) per record. No other mutation is
   // supported.
   void setRnnId(size_t idx, uint32_t rnnId);
+
+  // Stage C F4b: whether the record's features kv-list carries the
+  // 自動獲得 key (captured at load; consumed ONLY by BadReadingFilter —
+  // the R1k/R2/R3 kanji rules stay marker-independent).
+  bool autogenMarkerOf(size_t idx) const { return morphemes_.at(idx).autogenMarker; }
 
  private:
   std::vector<Morpheme> morphemes_;

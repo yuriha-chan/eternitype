@@ -1,0 +1,287 @@
+19:25:23.722 T src/core/analysis/rnn_scorer_gbeam.cc:440 Loaded RNN model header: nce_bias=5.62844 scale=0.0176
+19:25:23.723 T src/core/analysis/rnn_scorer_gbeam.cc:302 Making new RnnScorerGbeam, params=5.62844 -3.47481 (!) -2.92995 (!)
+total morphemes = 1778692
+features field: idxInEntry=-2 dataIdx=1 type=3
+single-kanji records = 5817, distinct (kanji,reading) pairs = 5160
+
+== TARGET ２−３木 ==
+  id=1296876 ptr=34905536 surf='２−３木' read='き' base='２−３木' pos=6[名詞] sub=1[普通名詞] ct=0[] cf=0[] autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:木構造'
+  surfaceCps=4 readCps=1 kanji=1 figSym=3 kana=0 runs=2
+
+== R1 scp>=2 && rcp<=1 flagged=5 ==
+  id=257808 ptr=63167534 surf='豆油' read='ご' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:EN_Wiktionary'
+  id=1284563 ptr=29892854 surf='Ｐｉ' read='ぴ' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:画像圧縮フォーマット Wikipediaリダイレクト:ＰＩ'
+  id=1286181 ptr=63055734 surf='目翳' read='ひ' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:EN_Wiktionary'
+  id=1296876 ptr=34905536 surf='２−３木' read='き' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:木構造'
+  id=1305089 ptr=38331312 surf='Ｔｈｅ．．．' read='ザ' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:アルバム/あるばむ Wikipedia組織名'
+
+== R1k R1 && kanji>0 flagged=3 ==
+  id=257808 ptr=63167534 surf='豆油' read='ご' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:EN_Wiktionary'
+  id=1286181 ptr=63055734 surf='目翳' read='ひ' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:EN_Wiktionary'
+  id=1296876 ptr=34905536 surf='２−３木' read='き' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:木構造'
+
+== R2 kanji>0 && rcp < nonKanaUnits flagged=3 ==
+  id=1296876 ptr=34905536 surf='２−３木' read='き' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:木構造'
+  id=1307278 ptr=40985644 surf='桜（もも）ｍｉｎｔ’ｓ' read='ももミンツ' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:アイドルユニット/アイドルユニット Wikipedia組織名'
+  id=1395292 ptr=39941566 surf='輝−Ａｋｉｒａ−' read='アキラ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:俳優/はいゆう Wikipedia人名'
+
+== R2b kanji>0 && rcp < kanji+dsRuns flagged=13 ==
+  id=257808 ptr=63167534 surf='豆油' read='ご' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:EN_Wiktionary'
+  id=1237227 ptr=24546564 surf='山毛欅' read='ぶな' pos=名詞/普通名詞 ct= cf= autogen=0 feats=カテゴリ:植物'
+  id=1240825 ptr=21655492 surf='飯匙倩' read='はぶ' pos=名詞/普通名詞 ct= cf= autogen=0 feats=カテゴリ:動物'
+  id=1241127 ptr=33096172 surf='亜利弥’' read='ありや' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia人名'
+  id=1273397 ptr=21503226 surf='蝦虎魚' read='はぜ' pos=名詞/普通名詞 ct= cf= autogen=0 feats=ドメイン:料理・食事 カテゴリ:動物;人工物-食べ物'
+  id=1274717 ptr=32912194 surf='一色絢巳' read='あやみ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia人名'
+  id=1285627 ptr=12237324 surf='胡頽子' read='ぐみ' pos=名詞/普通名詞 ct= cf= autogen=0 feats=ドメイン:料理・食事 カテゴリ:植物;人工物-食べ物'
+  id=1286181 ptr=63055734 surf='目翳' read='ひ' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:EN_Wiktionary'
+  id=1289443 ptr=31224154 surf='真央♪' read='まお' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:ＡＶ女優 Wikipedia人名'
+  id=1296876 ptr=34905536 surf='２−３木' read='き' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:木構造'
+  id=1337739 ptr=30796258 surf='御柱祭' read='さい' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:祭'
+  id=1361837 ptr=30799246 surf='徳南線' read='せん' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:鉄道路線'
+  id=1381208 ptr=31195156 surf='田手氏' read='たで' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:庶流/庶流'
+
+== R2pos R2 && pos==名詞 flagged=3 ==
+  id=1296876 ptr=34905536 surf='２−３木' read='き' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:木構造'
+  id=1307278 ptr=40985644 surf='桜（もも）ｍｉｎｔ’ｓ' read='ももミンツ' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:アイドルユニット/アイドルユニット Wikipedia組織名'
+  id=1395292 ptr=39941566 surf='輝−Ａｋｉｒａ−' read='アキラ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:俳優/はいゆう Wikipedia人名'
+
+== R2auto R2 && 自動獲得 flagged=3 ==
+  id=1296876 ptr=34905536 surf='２−３木' read='き' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:木構造'
+  id=1307278 ptr=40985644 surf='桜（もも）ｍｉｎｔ’ｓ' read='ももミンツ' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:アイドルユニット/アイドルユニット Wikipedia組織名'
+  id=1395292 ptr=39941566 surf='輝−Ａｋｉｒａ−' read='アキラ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:俳優/はいゆう Wikipedia人名'
+
+== R3 one kanji + nonkana rest + reading==single-kanji reading flagged=4 ==
+  id=1253998 ptr=28949036 surf='凛！' read='りん' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia'
+  id=1296876 ptr=34905536 surf='２−３木' read='き' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:木構造'
+  id=1367890 ptr=39181048 surf='操−ｍｉｓａｏ' read='みさお' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:シンガーソングライター Wikipedia人名'
+  id=1388246 ptr=29912136 surf='Ｚ薬' read='やく' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia'
+
+== R4a autogen && scp>=2 && rcp<=1 flagged=5 ==
+  id=257808 ptr=63167534 surf='豆油' read='ご' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:EN_Wiktionary'
+  id=1284563 ptr=29892854 surf='Ｐｉ' read='ぴ' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:画像圧縮フォーマット Wikipediaリダイレクト:ＰＩ'
+  id=1286181 ptr=63055734 surf='目翳' read='ひ' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:EN_Wiktionary'
+  id=1296876 ptr=34905536 surf='２−３木' read='き' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:木構造'
+  id=1305089 ptr=38331312 surf='Ｔｈｅ．．．' read='ザ' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:アルバム/あるばむ Wikipedia組織名'
+
+== R4b autogen && scp/rcp>=2 flagged=710 ==
+  id=254741 ptr=38118984 surf='ＥＬＬＥ' read='エル' pos=名詞/地名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:ライフスタイルショップ Wikipediaリダイレクト:エル'
+  id=254742 ptr=38119020 surf='ＥＬＬＥ' read='エル' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia人名 Wikipedia名'
+  id=257808 ptr=63167534 surf='豆油' read='ご' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:EN_Wiktionary'
+  id=1219066 ptr=40013814 surf='ＮＡＴＳＵＭＥＮ' read='ナツメン' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:ハードコア・フリージャズバンド'
+  id=1219845 ptr=39224398 surf='ＣＨＩＨＡＲＵ' read='ちはる' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia多義'
+  id=1220687 ptr=39982410 surf='Ｇ．Ｉ．Ｓ．Ｍ．' read='ギズム' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:ロックバンド'
+  id=1220908 ptr=35110364 surf='Ｒａｔｏ' read='らと' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia人名 Wikipedia多義'
+  id=1221114 ptr=35118728 surf='ＳＩＭＭ' read='しむ' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:メモリモジュール'
+  id=1221865 ptr=35168108 surf='Ｙａｓｕ' read='ヤス' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia人名 Wikipedia多義'
+  id=1222090 ptr=38309790 surf='ＳＡＫＵＲＡ' read='さくら' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:Ｒ＆Ｂシンガーソングライター Wikipediaリダイレクト:Ｓａ�'
+  id=1222098 ptr=38236706 surf='Ｆｕｔａｂａ' read='ふたば' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia多義'
+  id=1222113 ptr=35041136 surf='Ｋａｌａ' read='から' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:編曲家 Wikipedia人名'
+  id=1222161 ptr=38236818 surf='Ｆｕｗａｌａ' read='ふわら' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:タレント/たれんと Wikipedia人名'
+  id=1222176 ptr=38309826 surf='ＳＡＬＡＬＡ' read='さらら' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:フリーペーパー'
+  id=1222232 ptr=38236454 surf='Ｆｕｍｉｋａ' read='フミカ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:女性歌手 Wikipedia人名'
+  id=1222234 ptr=38262228 surf='ＫＯＺＩＭＡ' read='こじま' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:バンド/ばんど'
+  id=1222361 ptr=39255186 surf='ＨＩＲＯＳＨＩ' read='ひろし' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia人名 Wikipedia多義'
+  id=1222587 ptr=39255220 surf='ＨＩＳＡＳＨＩ' read='ヒサシ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:ミュージシャン/みゅーじしゃん Wikipedia人名'
+  id=1222630 ptr=37001272 surf='Ｒｈｙｚｚ' read='りず' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:シンガーソングライター Wikipedia人名'
+  id=1222651 ptr=38310232 surf='ＳＡＲＩＮＡ' read='さりな' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:元ＡＶ女優 Wikipedia人名'
+  id=1222702 ptr=40020850 surf='ＰＡＫＵＴＡＳＯ' read='ぱくたそ' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:ウェブサイト'
+  id=1222974 ptr=41946730 surf='Ｍｏｒｅ' read='モア' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipediaページ内一覧:アイドル歌謡曲 Wikipedia上位語:森林保全団体'
+  id=1222981 ptr=34923818 surf='Ａｍｉｅ' read='あみ' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia多義'
+  id=1223860 ptr=36923250 surf='Ｇａｌｌａ' read='ガラ' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:ロックバンド Wikipedia組織名'
+  id=1224446 ptr=39337360 surf='Ｙｕｎ＊ｃｈｉ' read='ユンチ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:歌手/かしゅ Wikipedia人名'
+  id=1224475 ptr=38282002 surf='Ｍｏｍｏｃｏ' read='ももこ' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:月刊女性アイドルグラビア雑誌'
+  id=1224658 ptr=38329718 surf='Ｔａｃｉｃａ' read='タシカ' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:ロックバンド'
+  id=1224708 ptr=38325782 surf='ＴＡＫＵＹＡ' read='タクヤ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia人名 Wikipedia多義'
+  id=1224763 ptr=38329936 surf='Ｔａｋｕｍａ' read='たくま' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:ミュージシャン/みゅーじしゃん Wikipedia人名'
+  id=1224781 ptr=38325926 surf='ＴＡＭＡＹＡ' read='たまや' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia多義'
+  id=1224928 ptr=38310378 surf='ＳＡＹＵＫＩ' read='さゆき' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:株式会社ＶＯＣＥ代表取締役社長／ＣＥＯ Wikipedia人名'
+  id=1225111 ptr=35113756 surf='ＳＡＫＵ' read='サク' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia人名 Wikipedia多義'
+  id=1225161 ptr=38304586 surf='ＲＩＲＩＣＯ' read='りりこ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:元ＡＶ女優 Wikipedia人名'
+  id=1225162 ptr=38342016 surf='ＷＯＷＡＫＡ' read='ヲワカ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:ミュージシャン/みゅーじしゃん Wikipedia人名'
+  id=1225223 ptr=38304406 surf='ＲＩＫＡＣＯ' read='りかこ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:女優/じょゆう Wikipedia人名'
+  id=1225338 ptr=38677576 surf='ジェームス藤木' read='ふじき' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:ミュージシャン/みゅーじしゃん Wikipedia人名'
+  id=1225727 ptr=39274484 surf='ＭＡＳＨＩＲＯ' read='ましろ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:タレント/たれんと Wikipedia人名'
+  id=1225729 ptr=35165728 surf='ＹＡＳＳ' read='ヤス' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:ロックミュージシャン Wikipedia人名'
+  id=1226628 ptr=36920828 surf='ＧＨＥＥＥ' read='ギー' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:４人組ロックバンド'
+  id=1227461 ptr=38246460 surf='Ｈａｎａｋｏ' read='はなこ' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:雑誌/ざっし'
+  id=1227602 ptr=38347864 surf='ＹＵＦＵＫＯ' read='ユウコ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:女性ファッションモデル Wikipedia人名'
+  id=1227696 ptr=38261326 surf='ＫＩＲＡＲＡ' read='きらら' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:漫画/まんが'
+  id=1227698 ptr=38261506 surf='ＫＩＺＵＮＡ' read='きずな' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia多義'
+  id=1227726 ptr=38348080 surf='ＹＵＲＩＮＯ' read='ユリノ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:女性ダンサー Wikipedia人名'
+  id=1227730 ptr=38348044 surf='ＹＵＭＩＫＯ' read='ゆみこ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:ボイストレーナー Wikipedia人名'
+  id=1228298 ptr=39938132 surf='矢野ニュータウン' read='やの' pos=名詞/地名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:ニュータウン/にゅーたうん Wikipedia地名'
+  id=1228617 ptr=40810996 surf='ＰＥＮＩＣＩＬＬＩＮ' read='ペニシリン' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia多義 Wikipedia組織名'
+  id=1229467 ptr=38271194 surf='ＭＡＤＯＫＡ' read='マドカ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:絵画モデル Wikipedia人名'
+  id=1229482 ptr=38272746 surf='ＭＡＺＡＤＡ' read='マサダ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia人名 Wikipedia多義'
+  id=1229500 ptr=38272238 surf='ＭＡＳＡＤＡ' read='マサダ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia人名 Wikipedia多義'
+  id=1229510 ptr=38272382 surf='ＭＡＳＡＹＡ' read='マサヤ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:実業家 Wikipedia人名'
+  id=1229514 ptr=38272602 surf='ＭＡＹＵＫＡ' read='まゆか' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:元ＡＶ女優 Wikipedia人名'
+  id=1229542 ptr=39129508 surf='レーモンド松屋' read='まつや' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia人名'
+  id=1229595 ptr=39336488 surf='ＹＯＳＨＩＫＡ' read='ヨシカ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia人名 Wikipedia多義'
+  id=1229636 ptr=40496422 surf='ＰｉｉｉｉｉｉｉＮ' read='ピーン' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:女性アイドルグループ Wikipedia組織名'
+  id=1229724 ptr=38225528 surf='Ｅ☆イヤホン' read='イー' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:音響製品小売販売店 Wikipedia組織名'
+  id=1229853 ptr=35137222 surf='ＴＯＷＡ' read='トワ' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia多義 Wikipedia組織名'
+  id=1230180 ptr=38258248 surf='Ｊｅｅｐｔａ' read='ジプタ' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:バンド/ばんど'
+  id=1230749 ptr=40498234 surf='Ｒ★Ｏ★Ｃ★Ｋ★Ｓ' read='ロックス' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:楽曲/がっきょく'
+  id=1231452 ptr=35042428 surf='Ｋｉｙｏ' read='キヨ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia人名 Wikipedia多義'
+
+== R4c autogen && scp/rcp>=3 flagged=21 ==
+  id=1228298 ptr=39938132 surf='矢野ニュータウン' read='やの' pos=名詞/地名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:ニュータウン/にゅーたうん Wikipedia地名'
+  id=1229636 ptr=40496422 surf='ＰｉｉｉｉｉｉｉＮ' read='ピーン' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:女性アイドルグループ Wikipedia組織名'
+  id=1229724 ptr=38225528 surf='Ｅ☆イヤホン' read='イー' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:音響製品小売販売店 Wikipedia組織名'
+  id=1236546 ptr=38339846 surf='ＶｉｅＶｉｅ' read='びび' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:声優/せいゆう'
+  id=1246879 ptr=40807954 surf='Ｎ．Ｏ．Ｂ．Ｕ！！！' read='のぶ' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:男性歌手 Wikipedia組織名'
+  id=1248591 ptr=40625034 surf='ステートファーム保険' read='ほけん' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:保険相互会社 Wikipedia組織名'
+  id=1254396 ptr=40000612 surf='Ｌ．Ａ．Ｆ．Ｕ．' read='ラフ' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:ステージユニット Wikipedia組織名'
+  id=1254610 ptr=37659066 surf='ナンシー久美' read='くみ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:元女子プロレスラー Wikipedia人名'
+  id=1268746 ptr=38677470 surf='ジェームス三木' read='みき' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:元歌手 Wikipedia人名'
+  id=1281855 ptr=37049680 surf='☆ＭＩＫＡ☆' read='みか' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia人名'
+  id=1284400 ptr=38345930 surf='ＸＲｕｋｉｘ' read='ルキ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:歌手/かしゅ Wikipedia人名'
+  id=1296876 ptr=34905536 surf='２−３木' read='き' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:木構造'
+  id=1298197 ptr=40378608 surf='ミットフォード姉妹' read='しまい' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:６人姉妹 Wikipedia人名'
+  id=1299182 ptr=40803274 surf='Ｍ．Ｏ．Ｓ．Ａ．Ｄ．' read='モサド' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:ヒップホップグループ Wikipedia組織名'
+  id=1300212 ptr=41030026 surf='アメリカンセービング銀行' read='ぎんこう' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia組織名'
+  id=1301442 ptr=40130348 surf='オールステート保険' read='ほけん' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:保険相互会社 Wikipedia組織名'
+  id=1305089 ptr=38331312 surf='Ｔｈｅ．．．' read='ザ' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:アルバム/あるばむ Wikipedia組織名'
+  id=1334414 ptr=38214322 surf='Ｃｈｉｙｏ＋' read='ちよ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:シンガーソングライター Wikipedia人名'
+  id=1370544 ptr=37049644 surf='☆ＬＵＮＡ☆' read='るな' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia人名'
+  id=1387540 ptr=40626014 surf='ストロングマシン２号' read='ごう' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia人名 Wikipedia多義'
+  id=1392438 ptr=40909870 surf='チャパリータＡＳＡＲＩ' read='あさり' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:元女子プロレスラー Wikipedia人名'
+
+== R5 reading/surface prefix of same-baseform sibling flagged=288617 ==
+  id=8 ptr=64419703 surf='とれ' read='とれ' pos=動詞/ ct=子音動詞ラ行 cf=命令形 autogen=0 feats='
+  id=9 ptr=64419801 surf='とれ' read='とれ' pos=動詞/ ct=母音動詞 cf=基本連用形 autogen=0 feats='
+  id=10 ptr=64419943 surf='とれ' read='とれ' pos=動詞/ ct=母音動詞 cf=タ接連用形 autogen=0 feats='
+  id=11 ptr=64420085 surf='とれ' read='とれ' pos=動詞/ ct=母音動詞 cf=未然形 autogen=0 feats='
+  id=12 ptr=64420227 surf='とれ' read='とれ' pos=動詞/ ct=母音動詞 cf=語幹 autogen=0 feats='
+  id=13 ptr=64420368 surf='とれ' read='とれ' pos=接尾辞/動詞性接尾辞 ct=子音動詞ラ行 cf=命令形 autogen=0 feats=DEV:JPP'
+  id=20 ptr=64300873 surf='つけ' read='つけ' pos=動詞/ ct=子音動詞カ行 cf=命令形 autogen=0 feats='
+  id=21 ptr=64300959 surf='つけ' read='つけ' pos=動詞/ ct=母音動詞 cf=タ接連用形 autogen=0 feats='
+  id=22 ptr=64301083 surf='つけ' read='つけ' pos=動詞/ ct=母音動詞 cf=基本連用形 autogen=0 feats='
+  id=23 ptr=64301207 surf='つけ' read='つけ' pos=動詞/ ct=母音動詞 cf=語幹 autogen=0 feats='
+  id=24 ptr=64301331 surf='つけ' read='つけ' pos=動詞/ ct=母音動詞 cf=未然形 autogen=0 feats='
+  id=26 ptr=26421675 surf='むじょうだ' read='むじょうだ' pos=形容詞/ ct=ナノ形容詞 cf=基本形 autogen=0 feats='
+  id=27 ptr=27633341 surf='ゆういだ' read='ゆういだ' pos=形容詞/ ct=ナノ形容詞 cf=基本形 autogen=0 feats='
+  id=39 ptr=30995036 surf='こう' read='こう' pos=指示詞/副詞形態指示詞 ct= cf= autogen=0 feats='
+  id=41 ptr=30995089 surf='こう' read='こう' pos=動詞/ ct=子音動詞ワ行文語音便形 cf=基本形 autogen=0 feats='
+  id=42 ptr=30995131 surf='こう' read='こう' pos=動詞/ ct=子音動詞ワ行文語音便形 cf=タ接連用形 autogen=0 feats='
+  id=43 ptr=30995173 surf='こう' read='こう' pos=名詞/普通名詞 ct= cf= autogen=0 feats='
+  id=44 ptr=30995382 surf='こう' read='こう' pos=動詞/ ct=子音動詞サ行 cf=語幹 autogen=0 feats=同義:動詞:抗する/こうする'
+  id=45 ptr=30995412 surf='こう' read='こう' pos=動詞/ ct=サ変動詞 cf=語幹 autogen=0 feats='
+  id=46 ptr=30995441 surf='こう' read='こう' pos=動詞/ ct=ザ変動詞 cf=語幹 autogen=0 feats='
+  id=48 ptr=30995514 surf='こう' read='こう' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia人名 Wikipedia名 Wikipedia多義'
+  id=50 ptr=17348133 surf='たて' read='たて' pos=動詞/ ct=子音動詞タ行 cf=命令形 autogen=0 feats='
+  id=52 ptr=17348265 surf='たて' read='たて' pos=動詞/ ct=母音動詞 cf=語幹 autogen=0 feats='
+  id=53 ptr=17348383 surf='たて' read='たて' pos=動詞/ ct=母音動詞 cf=タ接連用形 autogen=0 feats='
+  id=54 ptr=17348501 surf='たて' read='たて' pos=動詞/ ct=母音動詞 cf=未然形 autogen=0 feats='
+  id=55 ptr=17348619 surf='たて' read='たて' pos=動詞/ ct=母音動詞 cf=基本連用形 autogen=0 feats='
+  id=57 ptr=28842002 surf='い' read='い' pos=接尾辞/動詞性接尾辞 ct=子音動詞カ行促音便形 cf=語幹 autogen=0 feats='
+  id=58 ptr=28842028 surf='い' read='い' pos=接尾辞/動詞性接尾辞 ct=母音動詞 cf=語幹 autogen=0 feats='
+  id=59 ptr=28842052 surf='い' read='い' pos=接尾辞/動詞性接尾辞 ct=母音動詞 cf=未然形 autogen=0 feats='
+  id=60 ptr=28842076 surf='い' read='い' pos=接尾辞/動詞性接尾辞 ct=母音動詞 cf=基本連用形 autogen=0 feats='
+  id=61 ptr=28842100 surf='い' read='い' pos=接尾辞/動詞性接尾辞 ct=母音動詞 cf=タ接連用形 autogen=0 feats='
+  id=65 ptr=28842306 surf='い' read='い' pos=形容詞/ ct=イ形容詞イ段 cf=語幹 autogen=0 feats=反義:形容詞:悪い/わるい'
+  id=66 ptr=28842334 surf='い' read='い' pos=形容詞/ ct=イ形容詞イ段 cf=文語基本形 autogen=0 feats=反義:形容詞:悪い/わるい'
+  id=67 ptr=28842362 surf='い' read='い' pos=動詞/ ct=子音動詞ワ行 cf=語幹 autogen=0 feats=補文ト'
+  id=68 ptr=28842395 surf='い' read='い' pos=動詞/ ct=子音動詞カ行促音便形 cf=語幹 autogen=0 feats='
+  id=69 ptr=28842439 surf='い' read='い' pos=動詞/ ct=子音動詞ラ行 cf=語幹 autogen=0 feats='
+  id=70 ptr=28842477 surf='い' read='い' pos=動詞/ ct=母音動詞 cf=語幹 autogen=0 feats='
+  id=71 ptr=28842519 surf='い' read='い' pos=動詞/ ct=母音動詞 cf=未然形 autogen=0 feats='
+  id=72 ptr=28842561 surf='い' read='い' pos=動詞/ ct=母音動詞 cf=タ接連用形 autogen=0 feats='
+  id=73 ptr=28842603 surf='い' read='い' pos=動詞/ ct=母音動詞 cf=基本連用形 autogen=0 feats='
+  id=74 ptr=28842644 surf='い' read='い' pos=接尾辞/動詞性接尾辞 ct=子音動詞カ行 cf=タ接連用形 autogen=0 feats=DEV:JPP'
+  id=77 ptr=18334258 surf='つく' read='つく' pos=動詞/ ct=子音動詞サ行 cf=語幹 autogen=0 feats=自他動詞:自:尽きる/つきる 付属動詞候補（基本）'
+  id=78 ptr=18334291 surf='つく' read='つく' pos=動詞/ ct=子音動詞ラ行 cf=語幹 autogen=0 feats='
+  id=80 ptr=63609089 surf='どれ' read='どれ' pos=動詞/ ct=子音動詞ラ行 cf=命令形 autogen=0 feats='
+  id=81 ptr=63609191 surf='どれ' read='どれ' pos=動詞/ ct=母音動詞 cf=未然形 autogen=0 feats='
+  id=82 ptr=63609333 surf='どれ' read='どれ' pos=動詞/ ct=母音動詞 cf=タ接連用形 autogen=0 feats='
+  id=83 ptr=63609475 surf='どれ' read='どれ' pos=動詞/ ct=母音動詞 cf=基本連用形 autogen=0 feats='
+  id=84 ptr=63609617 surf='どれ' read='どれ' pos=動詞/ ct=母音動詞 cf=語幹 autogen=0 feats='
+  id=99 ptr=2917030 surf='づく' read='づく' pos=動詞/ ct=子音動詞サ行 cf=語幹 autogen=0 feats=濁音化D 自他動詞:自:尽きる/つきる 付属動詞候補（基本）'
+  id=100 ptr=2917063 surf='づく' read='づく' pos=動詞/ ct=子音動詞ラ行 cf=語幹 autogen=0 feats='
+  id=101 ptr=28841282 surf='き' read='き' pos=接尾辞/形容詞性名詞接尾辞 ct=イ形容詞アウオ段 cf=文語連体形 autogen=0 feats='
+  id=102 ptr=28841306 surf='き' read='き' pos=接尾辞/動詞性接尾辞 ct=カ変動詞 cf=基本連用形 autogen=0 feats='
+  id=103 ptr=28841332 surf='き' read='き' pos=接尾辞/動詞性接尾辞 ct=カ変動詞 cf=タ接連用形 autogen=0 feats='
+  id=106 ptr=28841549 surf='き' read='き' pos=動詞/ ct=子音動詞カ行 cf=語幹 autogen=0 feats='
+  id=107 ptr=28841607 surf='き' read='き' pos=動詞/ ct=子音動詞サ行 cf=語幹 autogen=0 feats='
+  id=108 ptr=28841651 surf='き' read='き' pos=動詞/ ct=サ変動詞 cf=語幹 autogen=0 feats='
+  id=109 ptr=28841687 surf='き' read='き' pos=動詞/ ct=子音動詞ラ行 cf=語幹 autogen=0 feats='
+  id=110 ptr=28841726 surf='き' read='き' pos=動詞/ ct=母音動詞 cf=語幹 autogen=0 feats=ドメイン:家庭・暮らし 反義:動詞:脱ぐ/ぬぐ'
+  id=111 ptr=28841756 surf='き' read='き' pos=動詞/ ct=母音動詞 cf=未然形 autogen=0 feats=ドメイン:家庭・暮らし 反義:動詞:脱ぐ/ぬぐ'
+  id=112 ptr=28841786 surf='き' read='き' pos=動詞/ ct=母音動詞 cf=基本連用形 autogen=0 feats=ドメイン:家庭・暮らし 反義:動詞:脱ぐ/ぬぐ'
+
+== UNION R1k|R2 flagged=5 ==
+  id=257808 ptr=63167534 surf='豆油' read='ご' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:EN_Wiktionary'
+  id=1286181 ptr=63055734 surf='目翳' read='ひ' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:EN_Wiktionary'
+  id=1296876 ptr=34905536 surf='２−３木' read='き' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:木構造'
+  id=1307278 ptr=40985644 surf='桜（もも）ｍｉｎｔ’ｓ' read='ももミンツ' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:アイドルユニット/アイドルユニット Wikipedia組織名'
+  id=1395292 ptr=39941566 surf='輝−Ａｋｉｒａ−' read='アキラ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:俳優/はいゆう Wikipedia人名'
+
+== UNION R1|R2 flagged=7 ==
+  id=257808 ptr=63167534 surf='豆油' read='ご' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:EN_Wiktionary'
+  id=1284563 ptr=29892854 surf='Ｐｉ' read='ぴ' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:画像圧縮フォーマット Wikipediaリダイレクト:ＰＩ'
+  id=1286181 ptr=63055734 surf='目翳' read='ひ' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:EN_Wiktionary'
+  id=1296876 ptr=34905536 surf='２−３木' read='き' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:木構造'
+  id=1305089 ptr=38331312 surf='Ｔｈｅ．．．' read='ザ' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:アルバム/あるばむ Wikipedia組織名'
+  id=1307278 ptr=40985644 surf='桜（もも）ｍｉｎｔ’ｓ' read='ももミンツ' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:アイドルユニット/アイドルユニット Wikipedia組織名'
+  id=1395292 ptr=39941566 surf='輝−Ａｋｉｒａ−' read='アキラ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:俳優/はいゆう Wikipedia人名'
+
+== UNION R1|R2|R3 flagged=10 ==
+  id=257808 ptr=63167534 surf='豆油' read='ご' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:EN_Wiktionary'
+  id=1253998 ptr=28949036 surf='凛！' read='りん' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia'
+  id=1284563 ptr=29892854 surf='Ｐｉ' read='ぴ' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:画像圧縮フォーマット Wikipediaリダイレクト:ＰＩ'
+  id=1286181 ptr=63055734 surf='目翳' read='ひ' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:EN_Wiktionary'
+  id=1296876 ptr=34905536 surf='２−３木' read='き' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:木構造'
+  id=1305089 ptr=38331312 surf='Ｔｈｅ．．．' read='ザ' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:アルバム/あるばむ Wikipedia組織名'
+  id=1307278 ptr=40985644 surf='桜（もも）ｍｉｎｔ’ｓ' read='ももミンツ' pos=名詞/組織名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:アイドルユニット/アイドルユニット Wikipedia組織名'
+  id=1367890 ptr=39181048 surf='操−ｍｉｓａｏ' read='みさお' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:シンガーソングライター Wikipedia人名'
+  id=1388246 ptr=29912136 surf='Ｚ薬' read='やく' pos=名詞/普通名詞 ct= cf= autogen=1 feats=自動獲得:Wikipedia'
+  id=1395292 ptr=39941566 surf='輝−Ａｋｉｒａ−' read='アキラ' pos=名詞/人名 ct= cf= autogen=1 feats=自動獲得:Wikipedia Wikipedia上位語:俳優/はいゆう Wikipedia人名'
+
+== autogen count=891392 ==
+autogen ratio*10 histogram:
+  ratio>=0.0 : 7
+  ratio>=0.1 : 70
+  ratio>=1.0 : 830653
+  ratio>=1.1 : 221
+  ratio>=1.2 : 513
+  ratio>=1.3 : 351
+  ratio>=1.4 : 185
+  ratio>=1.5 : 451
+  ratio>=1.6 : 444
+  ratio>=1.7 : 139
+  ratio>=1.8 : 48
+  ratio>=0.2 : 279
+  ratio>=2.0 : 539
+  ratio>=2.2 : 22
+  ratio>=2.3 : 69
+  ratio>=2.5 : 46
+  ratio>=2.6 : 12
+  ratio>=2.7 : 1
+  ratio>=0.3 : 1379
+  ratio>=3.0 : 11
+  ratio>=3.3 : 2
+  ratio>=3.5 : 1
+  ratio>=3.6 : 1
+  ratio>=0.4 : 8014
+  ratio>=4.0 : 3
+  ratio>=0.5 : 23735
+  ratio>=5.0 : 2
+  ratio>=0.6 : 14181
+  ratio>=6.0 : 1
+  ratio>=0.7 : 5786
+  ratio>=0.8 : 4035
+  ratio>=0.9 : 191
+
+pos histogram of flags (posId -> count):
+  R1: [6]=5
+  R2: [6]=3
+  R3: [6]=4
+  R4b: [6]=710
+
+== legit-class survival (counts) ==
+single-kanji noun total=4038 flags R1=0 R2=0 R3=0 R4a=0 R4b=0 R5=0
+katakana-only total=828943 flags R1=0 R2=0 R3=0 R4a=0 R4b=0 R5=100710
+alpha-only total=86495 flags R1=1 R2=0 R3=0 R4a=1 R4b=600 R5=0
+verb stems(pos=2,cf=1) total=20268 flags R1=0 R2=0 R3=0 R4a=0 R4b=0 R5=20268
+adjective stems(pos=3,cf=1) total=8730 flags R1=0 R2=0 R3=0 R4a=0 R4b=0 R5=8730

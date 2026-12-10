@@ -19,11 +19,14 @@
 // model-dependent cases; C1/C12 are local.
 #include <catch.hpp>
 
+#include "eternitype/bad_reading.h"
 #include "eternitype/morphemes.h"
 #include "eternitype/normalize.h"
 #include "eternitype/reading_index.h"
 
+#include <algorithm>
 #include <cstdint>
+#include <cstring>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -58,6 +61,57 @@ std::u32string normalizeReading(jumanpp::StringPiece reading) {
   return eternitype::normalize(
       std::string_view{reading.data(), reading.size()});
 }
+
+bool pieceEquals(jumanpp::StringPiece view, std::string_view text) {
+  return view.size() == text.size() &&
+         (text.empty() ||
+          std::memcmp(view.data(), text.data(), text.size()) == 0);
+}
+
+jumanpp::StringPiece piece(std::string_view text) {
+  return jumanpp::StringPiece{text.data(), text.size()};
+}
+
+std::vector<eternitype::MorphemeId> liveIds(const SharedFixture& fx,
+                                            std::string_view surface,
+                                            std::string_view reading) {
+  std::vector<eternitype::MorphemeId> ids;
+  for (size_t i = 0; i < fx.dict.size(); ++i) {
+    if (!pieceEquals(fx.dict.surface(i), surface)) {
+      continue;
+    }
+    if (!pieceEquals(fx.dict.reading(i), reading)) {
+      continue;
+    }
+    ids.push_back(static_cast<eternitype::MorphemeId>(i));
+  }
+  return ids;
+}
+
+bool isBadRecord(const SharedFixture& fx,
+                 const eternitype::BadReadingFilter& filter,
+                 eternitype::MorphemeId id) {
+  return filter.isBad(fx.dict.surface(id), fx.dict.reading(id),
+                      fx.dict.autogenMarkerOf(id));
+}
+
+struct Pair {
+  const char* surface;
+  const char* reading;
+};
+
+// The complete base-union enumeration of probe_badreading2_run.log (8 ids),
+// selected live by (surface, reading) rather than by pinned id.
+const Pair kBaseUnionPairs[] = {
+    {"豆油", "ご"},
+    {"凛！", "りん"},
+    {"目翳", "ひ"},
+    {"２−３木", "き"},
+    {"桜（もも）ｍｉｎｔ’ｓ", "ももミンツ"},
+    {"操−ｍｉｓａｏ", "みさお"},
+    {"Ｚ薬", "やく"},
+    {"輝−Ａｋｉｒａ−", "アキラ"},
+};
 
 }  // namespace
 
@@ -235,4 +289,104 @@ TEST_CASE("Unit3 case 11: exactSearch is consistent with dictionary readings",
 TEST_CASE("Unit3 case 12: null out-parameter is rejected", "[reading_index]") {
   eternitype::MorphemeDictionary dic;
   CHECK_FALSE(eternitype::ReadingIndex::build(dic, nullptr).isOk());
+}
+
+TEST_CASE("R-B1 union-flagged records are bad readings",
+          "[reading_index][bad_reading]") {
+  const auto& fx = shared();
+  REQUIRE(fx.ok);
+  eternitype::BadReadingFilter filter;
+  REQUIRE(eternitype::BadReadingFilter::build(fx.dict, &filter).isOk());
+
+  const Pair flaggedPairs[] = {
+      {"豆油", "ご"},
+      {"凛！", "りん"},
+      {"目翳", "ひ"},
+      {"２−３木", "き"},
+      {"桜（もも）ｍｉｎｔ’ｓ", "ももミンツ"},
+      {"操−ｍｉｓａｏ", "みさお"},
+      {"Ｚ薬", "やく"},
+      {"輝−Ａｋｉｒａ−", "アキラ"},
+      {"ＥＬＬＥ", "エル"},
+      {"Ｓ", "しょうわ"},
+      {"ＡＫＩＲＡ", "あきら"},
+      {"Ｐｉ", "ぴ"},
+  };
+  for (const Pair& pair : flaggedPairs) {
+    INFO("pair: " << pair.surface << ":" << pair.reading);
+    const auto ids = liveIds(fx, pair.surface, pair.reading);
+    REQUIRE_FALSE(ids.empty());
+    bool allFlagged = true;
+    for (const auto id : ids) {
+      allFlagged = allFlagged && isBadRecord(fx, filter, id);
+    }
+    CHECK(allFlagged);
+  }
+}
+
+TEST_CASE("R-B2 legitimately read records are not bad readings",
+          "[reading_index][bad_reading]") {
+  const auto& fx = shared();
+  REQUIRE(fx.ok);
+  eternitype::BadReadingFilter filter;
+  REQUIRE(eternitype::BadReadingFilter::build(fx.dict, &filter).isOk());
+
+  const Pair keptPairs[] = {
+      {"山毛欅", "ぶな"},
+      {"飯匙倩", "はぶ"},
+      {"蝦虎魚", "はぜ"},
+      {"胡頽子", "ぐみ"},
+      {"木", "き"},
+      {"東京大学", "とうきょうだいがく"},
+      {"ASEAN", "あせあん"},
+      {"NAFTA", "なふた"},
+      {"ｋＨｚ", "きろへるつ"},
+      {"Ｔｈｅ．．．", "ザ"},
+  };
+  for (const Pair& pair : keptPairs) {
+    INFO("pair: " << pair.surface << ":" << pair.reading);
+    const auto ids = liveIds(fx, pair.surface, pair.reading);
+    bool kept = true;
+    if (ids.empty()) {
+      kept = !filter.isBad(piece(pair.surface), piece(pair.reading), false);
+    } else {
+      for (const auto id : ids) {
+        kept = kept && !isBadRecord(fx, filter, id);
+      }
+    }
+    CHECK(kept);
+  }
+}
+
+TEST_CASE("R-B3 build reports the Stage-C exclusion counts",
+          "[reading_index][bad_reading]") {
+  const auto& fx = shared();
+  REQUIRE(fx.ok);
+  const auto& metrics = fx.index.metrics();
+  CHECK(metrics.badReadingFiltered == 84735u);
+  CHECK(metrics.distinctReadings == 1068847u);
+  CHECK(metrics.totalEntries == 1778692u);
+}
+
+TEST_CASE("R-B4 flagged records never enter the reading trie",
+          "[reading_index][bad_reading]") {
+  const auto& fx = shared();
+  REQUIRE(fx.ok);
+
+  std::vector<eternitype::MorphemeId> flaggedIds;
+  for (const Pair& pair : kBaseUnionPairs) {
+    INFO("pair: " << pair.surface << ":" << pair.reading);
+    const auto ids = liveIds(fx, pair.surface, pair.reading);
+    REQUIRE_FALSE(ids.empty());
+    flaggedIds.insert(flaggedIds.end(), ids.begin(), ids.end());
+  }
+  REQUIRE(flaggedIds.size() == 8u);
+
+  for (const auto id : flaggedIds) {
+    INFO("flagged id: " << id);
+    REQUIRE(id < fx.dict.size());
+    const std::u32string reading = normalizeReading(fx.dict.reading(id));
+    const auto hits = fx.index.exactSearch(reading);
+    CHECK(std::find(hits.begin(), hits.end(), id) == hits.end());
+  }
 }

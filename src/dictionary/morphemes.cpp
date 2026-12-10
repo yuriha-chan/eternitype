@@ -57,6 +57,8 @@ Status MorphemeDictionary::load(core::JumanppEnv* env,
       dic.fieldByName(StringPiece("conjtype"));
   const core::dic::DictionaryField* conjFormField =
       dic.fieldByName(StringPiece("conjform"));
+  const core::dic::DictionaryField* featuresField =
+      dic.fieldByName(StringPiece("features"));
 
   if (surfaceField == nullptr || readingField == nullptr ||
       baseformField == nullptr || posField == nullptr ||
@@ -71,6 +73,11 @@ Status MorphemeDictionary::load(core::JumanppEnv* env,
   if (!resolverStatus.isOk()) {
     return resolverStatus;
   }
+
+  const int featuresDataIdx =
+      (featuresField != nullptr && featuresField->idxInEntry < 0)
+          ? ~featuresField->idxInEntry
+          : -1;
 
   std::vector<Morpheme> morphemes;
   core::dic::impl::StringStorageTraversal trav{surfaceField->strings};
@@ -118,6 +125,31 @@ Status MorphemeDictionary::load(core::JumanppEnv* env,
       m.id = static_cast<uint32_t>(morphemes.size());
       m.rnnId = 0;
       m.isUnknown = false;
+      if (featuresDataIdx >= 0 && buf.nextData()) {
+        // Aliased entries materialize their data row on nextData().
+        const auto data = buf.data();
+        if (static_cast<size_t>(featuresDataIdx) < data.size()) {
+          const jumanpp::i32 featuresPtr = data[featuresDataIdx];
+          if (featuresPtr >= 0) {
+            auto features = featuresField->postions.kvListAt(featuresPtr);
+            while (features.moveNext()) {
+              StringPiece key;
+              if (!featuresField->strings.readAt(features.key(), &key)) {
+                continue;
+              }
+              StringPiece value;
+              if (!features.hasValue() ||
+                  !featuresField->strings.readAt(features.value(), &value)) {
+                continue;
+              }
+              if (key == kAutogenMarkerKey) {
+                m.autogenMarker = true;
+                break;
+              }
+            }
+          }
+        }
+      }
       morphemes.push_back(m);
     }
   }

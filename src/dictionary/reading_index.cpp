@@ -27,6 +27,7 @@
 #include <vector>
 
 #include "le_bytes.h"
+#include "eternitype/bad_reading.h"
 #include "eternitype/morphemes.h"
 #include "eternitype/normalize.h"
 
@@ -87,6 +88,9 @@ Status ReadingIndex::build(const MorphemeDictionary& dic,
   const size_t count = dic.size();
   metrics.totalEntries = static_cast<uint32_t>(count);
 
+  BadReadingFilter badReadings;
+  JPP_RETURN_IF_ERROR(BadReadingFilter::build(dic, &badReadings));
+
   std::vector<BuildNode> buildNodes;
   buildNodes.emplace_back();
 
@@ -106,6 +110,10 @@ Status ReadingIndex::build(const MorphemeDictionary& dic,
         normalize(std::string_view{sp.data(), sp.size()});
     if (norm.empty()) {
       ++metrics.emptyReading;
+      continue;
+    }
+    if (badReadings.isBad(dic.surface(i), sp, dic.autogenMarkerOf(i))) {
+      ++metrics.badReadingFiltered;
       continue;
     }
 
@@ -281,9 +289,9 @@ Status ReadingIndex::serializeTo(std::string* out) const {
            << "ReadingIndex::serializeTo: null out pointer";
   }
   out->clear();
-  out->reserve(4 + 8 + nodes_.size() * 21 + 8 + pool_.size() * 4 + 28);
+  out->reserve(4 + 8 + nodes_.size() * 21 + 8 + pool_.size() * 4 + 36);
 
-  putU32(out, 1);  // payloadVersion
+  putU32(out, 2);  // payloadVersion
   putU64(out, static_cast<uint64_t>(nodes_.size()));
   for (const TrieNode& node : nodes_) {
     putU32(out, static_cast<uint32_t>(node.edge));
@@ -304,6 +312,7 @@ Status ReadingIndex::serializeTo(std::string* out) const {
   putU32(out, metrics_.rnnMappingFailed);
   putU32(out, metrics_.duplicateReadingSurface);
   putU32(out, metrics_.distinctReadings);
+  putU64(out, metrics_.badReadingFiltered);
   return Status::Ok();
 }
 
@@ -315,7 +324,7 @@ Status ReadingIndex::deserializeFrom(std::string_view blob) {
     return Status::InvalidState()
            << "ReadingIndex::deserializeFrom: blob too short";
   }
-  if (payloadVersion != 1) {
+  if (payloadVersion != 2) {
     return Status::InvalidState()
            << "ReadingIndex::deserializeFrom: unknown payload version "
            << payloadVersion;
@@ -374,6 +383,7 @@ Status ReadingIndex::deserializeFrom(std::string_view blob) {
   metrics.rnnMappingFailed = reader.u32();
   metrics.duplicateReadingSurface = reader.u32();
   metrics.distinctReadings = reader.u32();
+  metrics.badReadingFiltered = reader.u64();
   if (!reader.ok) {
     return Status::InvalidState()
            << "ReadingIndex::deserializeFrom: truncated metrics";

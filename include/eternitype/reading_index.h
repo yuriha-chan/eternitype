@@ -44,6 +44,9 @@ struct ReadingQualityMetrics {
   uint32_t rnnMappingFailed = 0;        // Phase-2 sentinel, IMPLPLAN-3 §2.5
   uint32_t duplicateReadingSurface = 0;
   uint32_t distinctReadings = 0;
+  // Stage C: records skipped by BadReadingFilter (union
+  // R1k|R2|R3|F4a|F4b); they stay in the dictionary but never enter the trie.
+  uint64_t badReadingFiltered = 0;
 };
 
 // §6.2 reading reverse index: normalized_reading -> List<MorphemeId>, trie.

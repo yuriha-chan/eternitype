@@ -1,0 +1,329 @@
+20:23:26.259 T src/core/analysis/rnn_scorer_gbeam.cc:440 Loaded RNN model header: nce_bias=5.62844 scale=0.0176
+20:23:26.259 T src/core/analysis/rnn_scorer_gbeam.cc:302 Making new RnnScorerGbeam, params=5.62844 -3.47481 (!) -2.92995 (!)
+== 1. SIX USER-CITED RECORDS (exact surface+reading) ==
+
+-- ASEAN: surface='ASEAN' reading='あせあん' exact_matches=1 --
+  id=1282373 ptr=705006 surf='ASEAN' read='あせあん' base='ASEAN' pos=6[名詞] sub=6[組織名] ct=0[] cf=0[] |S|=5 |R|=4 autogen=0 cand_bits=0
+    features=
+
+-- NAFTA: surface='NAFTA' reading='なふた' exact_matches=1 --
+  id=1288632 ptr=711970 surf='NAFTA' read='なふた' base='NAFTA' pos=6[名詞] sub=6[組織名] ct=0[] cf=0[] |S|=5 |R|=3 autogen=0 cand_bits=8 RF4d
+    features=
+
+-- kHz: surface='ｋＨｚ' reading='きろへるつ' exact_matches=1 --
+  id=170000 ptr=43607358 surf='ｋＨｚ' read='きろへるつ' base='ｋＨｚ' pos=14[接尾辞] sub=3[名詞性名詞助数辞] ct=0[] cf=0[] |S|=3 |R|=5 autogen=0 cand_bits=0
+    features=準内容語
+
+-- S: surface='S' reading='しょうわ' exact_matches=1 --
+  id=181127 ptr=4319586 surf='S' read='しょうわ' base='S' pos=6[名詞] sub=3[固有名詞] ct=0[] cf=0[] |S|=1 |R|=4 autogen=0 cand_bits=9 RF4a RF4d
+    features=
+
+-- ELLE: surface='ＥＬＬＥ' reading='エル' exact_matches=2 --
+  id=254741 ptr=38118984 surf='ＥＬＬＥ' read='エル' base='ＥＬＬＥ' pos=6[名詞] sub=4[地名] ct=0[] cf=0[] |S|=4 |R|=2 autogen=1 cand_bits=6 RF4b RF4c
+    features=自動獲得:Wikipedia Wikipedia上位語:ライフスタイルショップ Wikipediaリダイレクト:エル
+  id=254742 ptr=38119020 surf='ＥＬＬＥ' read='エル' base='ＥＬＬＥ' pos=6[名詞] sub=5[人名] ct=0[] cf=0[] |S|=4 |R|=2 autogen=1 cand_bits=6 RF4b RF4c
+    features=自動獲得:Wikipedia Wikipedia人名 Wikipedia名
+
+-- akira: surface='ａｋｉｒａ' reading='あきら' exact_matches=0 --
+  NOT FOUND by exact (surface,reading).
+  same-surface near-misses (0 shown):
+  same-reading near-misses (12 shown):
+    id=16738 ptr=33798060 surf='あきら' read='あきら' pos=名詞/人名
+    id=66892 ptr=6150804 surf='旭' read='あきら' pos=名詞/人名
+    id=83901 ptr=569268 surf='啓' read='あきら' pos=名詞/人名
+    id=89032 ptr=595534 surf='昌' read='あきら' pos=名詞/人名
+    id=112148 ptr=557446 surf='亮' read='あきら' pos=名詞/人名
+    id=117741 ptr=6030224 surf='暁' read='あきら' pos=名詞/人名
+    id=131148 ptr=560608 surf='亨' read='あきら' pos=名詞/人名
+    id=148876 ptr=591070 surf='享' read='あきら' pos=名詞/人名
+    id=158654 ptr=554664 surf='聡' read='あきら' pos=名詞/人名
+    id=161392 ptr=22029490 surf='東' read='あきら' pos=名詞/人名
+    id=207797 ptr=26728628 surf='明' read='あきら' pos=名詞/人名
+    id=278433 ptr=556586 surf='晃' read='あきら' pos=名詞/人名
+  width-folded-surface matches for 'akira' (up to 12):
+    id=1345162 ptr=36866030 surf='ＡＫＩＲＡ' read='あきら' pos=名詞/人名
+    id=1396000 ptr=36873394 surf='Ａｋｉｒａ' read='あきら' pos=名詞/人名
+  F4 records with same reading (up to 12):
+    id=1345162 ptr=36866030 surf='ＡＫＩＲＡ' read='あきら' pos=名詞/人名 mark=1 bits=2
+    id=1396000 ptr=36873394 surf='Ａｋｉｒａ' read='あきら' pos=名詞/人名 mark=1 bits=2
+
+== 2. KATAKANA-FORM RECORD EXISTENCE FOR THE SIX ==
+
+-- ASEAN: reading='あせあん' katakana='アセアン' --
+  record id=742839 ptr=32041270 surf='アセアン' read='アセアン' pos=名詞/普通名詞
+  katakana-form surface records: FOUND (1)
+
+-- NAFTA: reading='なふた' katakana='ナフタ' --
+  katakana-form surface records: NOT FOUND (0)
+
+-- kHz: reading='きろへるつ' katakana='キロヘルツ' --
+  record id=946420 ptr=35456780 surf='キロヘルツ' read='キロヘルツ' pos=名詞/普通名詞
+  katakana-form surface records: FOUND (1)
+
+-- S: reading='しょうわ' katakana='ショウワ' --
+  katakana-form surface records: NOT FOUND (0)
+
+-- ELLE: reading='エル' katakana='エル' --
+  record id=103846 ptr=60000712 surf='エル' read='エル' pos=名詞/人名
+  record id=103847 ptr=60000748 surf='エル' read='える' pos=名詞/普通名詞
+  katakana-form surface records: FOUND (2)
+
+-- akira: reading='あきら' katakana='アキラ' --
+  record id=291940 ptr=599830 surf='アキラ' read='あきら' pos=名詞/人名
+  katakana-form surface records: FOUND (1)
+
+== 3. F4 AGGREGATES (over 84981 F4 records) ==
+(a) has 自動獲得 marker: 84703 / 84981
+(b) kana-reading=3139 (marker 3029) | non-kana=81842 (marker 81674)
+(d) single-Latin-letter surface=132 (kana-reading 27, marker 4)
+(c) pos/subpos top-10 for kana-reading subset:
+    名詞/組織名 = 1400
+    名詞/人名 = 1199
+    名詞/普通名詞 = 390
+    名詞/地名 = 76
+    接尾辞/名詞性名詞助数辞 = 68
+    名詞/固有名詞 = 6
+(e) kana-reading F4 records WITHOUT 自動獲得 marker = 110; samples (up to 40):
+    surf='Ｋ' read='けるびん' pos=接尾辞/名詞性名詞助数辞
+    surf='Ｒ' read='れいわ' pos=名詞/固有名詞
+    surf='ａ' read='あーる' pos=接尾辞/名詞性名詞助数辞
+    surf='ｋＨｚ' read='きろへるつ' pos=接尾辞/名詞性名詞助数辞
+    surf='ＭＢ' read='めがばいと' pos=接尾辞/名詞性名詞助数辞
+    surf='ｌ' read='りっとる' pos=接尾辞/名詞性名詞助数辞
+    surf='Ｖ' read='ぼると' pos=接尾辞/名詞性名詞助数辞
+    surf='Ａ' read='あんぺあ' pos=接尾辞/名詞性名詞助数辞
+    surf='S' read='しょうわ' pos=名詞/固有名詞
+    surf='ｂｙｔｅ' read='ばいと' pos=接尾辞/名詞性名詞助数辞
+    surf='ｔ' read='とん' pos=接尾辞/名詞性名詞助数辞
+    surf='Ｈｚ' read='へるつ' pos=接尾辞/名詞性名詞助数辞
+    surf='H' read='へいせい' pos=名詞/固有名詞
+    surf='ｇ' read='ぐらむ' pos=接尾辞/名詞性名詞助数辞
+    surf='t' read='とん' pos=接尾辞/名詞性名詞助数辞
+    surf='Ｓ' read='しょうわ' pos=名詞/固有名詞
+    surf='ＫＢ' read='きろばいと' pos=接尾辞/名詞性名詞助数辞
+    surf='ｋＷ' read='きろわっと' pos=接尾辞/名詞性名詞助数辞
+    surf='W' read='わっと' pos=接尾辞/名詞性名詞助数辞
+    surf='V' read='ぼると' pos=接尾辞/名詞性名詞助数辞
+    surf='a' read='あーる' pos=接尾辞/名詞性名詞助数辞
+    surf='ＣＣ' read='しーしー' pos=接尾辞/名詞性名詞助数辞
+    surf='m' read='めーとる' pos=接尾辞/名詞性名詞助数辞
+    surf='R' read='れいわ' pos=名詞/固有名詞
+    surf='ｍ' read='めーとる' pos=接尾辞/名詞性名詞助数辞
+    surf='ｋｇ' read='きろぐらむ' pos=接尾辞/名詞性名詞助数辞
+    surf='A' read='あんぺあ' pos=接尾辞/名詞性名詞助数辞
+    surf='Ｈ' read='へいせい' pos=名詞/固有名詞
+    surf='ｃｍ' read='せんちめーとる' pos=接尾辞/名詞性名詞助数辞
+    surf='ｈＰａ' read='へくとぱすかる' pos=接尾辞/名詞性名詞助数辞
+    surf='Ｗ' read='わっと' pos=接尾辞/名詞性名詞助数辞
+    surf='l' read='りっとる' pos=接尾辞/名詞性名詞助数辞
+    surf='K' read='けるびん' pos=接尾辞/名詞性名詞助数辞
+    surf='ＭＨｚ' read='めがへるつ' pos=接尾辞/名詞性名詞助数辞
+    surf='g' read='ぐらむ' pos=接尾辞/名詞性名詞助数辞
+    surf='ｂｉｔ' read='びっと' pos=接尾辞/名詞性名詞助数辞
+    surf='ＧＢ' read='ぎがばいと' pos=接尾辞/名詞性名詞助数辞
+    surf='ICOT' read='あいこっと' pos=名詞/組織名
+    surf='APEC' read='えいぺっく' pos=名詞/組織名
+    surf='au' read='えーゆー' pos=名詞/組織名
+
+== 4. CANDIDATE RULES ==
+
+-- RF4a: flags=27 (kana-reading flagged 27) --
+  six-record verdicts:
+    ASEAN matches=1 flagged=0 -> kept
+    NAFTA matches=1 flagged=0 -> kept
+    kHz   matches=1 flagged=0 -> kept
+    S     matches=1 flagged=1 -> EXCLUDED
+    ELLE  matches=2 flagged=0 -> kept
+    akira matches=0 flagged=0 -> kept
+  flagged samples (kana reading, up to 10):
+      surf='Ｋ' read='けるびん' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='Ｋ' read='ケイ' |S|=1 marker=1 pos=名詞/人名
+      surf='Ｒ' read='れいわ' |S|=1 marker=0 pos=名詞/固有名詞
+      surf='Ｒ' read='アール' |S|=1 marker=1 pos=名詞/人名
+      surf='ａ' read='あーる' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ｌ' read='りっとる' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='Ｖ' read='ぼると' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='Ａ' read='あんぺあ' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='S' read='しょうわ' |S|=1 marker=0 pos=名詞/固有名詞
+      surf='ｔ' read='とん' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+  UNFLAGGED F4 samples (kana reading, up to 10):
+      surf='ｋＨｚ' read='きろへるつ' |S|=3 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ＭＢ' read='めがばいと' |S|=2 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ｂｙｔｅ' read='ばいと' |S|=4 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='Ｈｚ' read='へるつ' |S|=2 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ＫＢ' read='きろばいと' |S|=2 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ｋＷ' read='きろわっと' |S|=2 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ＣＣ' read='しーしー' |S|=2 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ｋｇ' read='きろぐらむ' |S|=2 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ｃｍ' read='せんちめーとる' |S|=2 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ｈＰａ' read='へくとぱすかる' |S|=3 marker=0 pos=接尾辞/名詞性名詞助数辞
+
+-- RF4b: flags=84703 (kana-reading flagged 3029) --
+  six-record verdicts:
+    ASEAN matches=1 flagged=0 -> kept
+    NAFTA matches=1 flagged=0 -> kept
+    kHz   matches=1 flagged=0 -> kept
+    S     matches=1 flagged=0 -> kept
+    ELLE  matches=2 flagged=2 -> EXCLUDED
+    akira matches=0 flagged=0 -> kept
+  flagged samples (kana reading, up to 10):
+      surf='Ｋ' read='ケイ' |S|=1 marker=1 pos=名詞/人名
+      surf='Ｒ' read='アール' |S|=1 marker=1 pos=名詞/人名
+      surf='Ｏ' read='オー' |S|=1 marker=1 pos=名詞/人名
+      surf='ＧＢ' read='じーびー' |S|=2 marker=1 pos=名詞/普通名詞
+      surf='ＥＬＬＥ' read='エル' |S|=4 marker=1 pos=名詞/地名
+      surf='ＥＬＬＥ' read='エル' |S|=4 marker=1 pos=名詞/人名
+      surf='ＮＳＵ' read='エヌエスウー' |S|=3 marker=1 pos=名詞/組織名
+      surf='ＮＳＵ' read='エヌエスウー' |S|=3 marker=1 pos=名詞/地名
+      surf='ＪＵＮ' read='ジュン' |S|=3 marker=1 pos=名詞/組織名
+      surf='ＪＵＮ' read='ジュン' |S|=3 marker=1 pos=名詞/人名
+  UNFLAGGED F4 samples (kana reading, up to 10):
+      surf='Ｋ' read='けるびん' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='Ｒ' read='れいわ' |S|=1 marker=0 pos=名詞/固有名詞
+      surf='ａ' read='あーる' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ｋＨｚ' read='きろへるつ' |S|=3 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ＭＢ' read='めがばいと' |S|=2 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ｌ' read='りっとる' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='Ｖ' read='ぼると' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='Ａ' read='あんぺあ' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='S' read='しょうわ' |S|=1 marker=0 pos=名詞/固有名詞
+      surf='ｂｙｔｅ' read='ばいと' |S|=4 marker=0 pos=接尾辞/名詞性名詞助数辞
+
+-- RF4c: flags=2117 (kana-reading flagged 2117) --
+  six-record verdicts:
+    ASEAN matches=1 flagged=0 -> kept
+    NAFTA matches=1 flagged=0 -> kept
+    kHz   matches=1 flagged=0 -> kept
+    S     matches=1 flagged=0 -> kept
+    ELLE  matches=2 flagged=2 -> EXCLUDED
+    akira matches=0 flagged=0 -> kept
+  flagged samples (kana reading, up to 10):
+      surf='Ｋ' read='ケイ' |S|=1 marker=1 pos=名詞/人名
+      surf='Ｒ' read='アール' |S|=1 marker=1 pos=名詞/人名
+      surf='Ｏ' read='オー' |S|=1 marker=1 pos=名詞/人名
+      surf='ＥＬＬＥ' read='エル' |S|=4 marker=1 pos=名詞/地名
+      surf='ＥＬＬＥ' read='エル' |S|=4 marker=1 pos=名詞/人名
+      surf='ＮＳＵ' read='エヌエスウー' |S|=3 marker=1 pos=名詞/組織名
+      surf='ＮＳＵ' read='エヌエスウー' |S|=3 marker=1 pos=名詞/地名
+      surf='ＪＵＮ' read='ジュン' |S|=3 marker=1 pos=名詞/組織名
+      surf='ＪＵＮ' read='ジュン' |S|=3 marker=1 pos=名詞/人名
+      surf='ＧＧ' read='ジージー' |S|=2 marker=1 pos=名詞/組織名
+  UNFLAGGED F4 samples (kana reading, up to 10):
+      surf='Ｋ' read='けるびん' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='Ｒ' read='れいわ' |S|=1 marker=0 pos=名詞/固有名詞
+      surf='ａ' read='あーる' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ｋＨｚ' read='きろへるつ' |S|=3 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ＭＢ' read='めがばいと' |S|=2 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ｌ' read='りっとる' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='Ｖ' read='ぼると' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='Ａ' read='あんぺあ' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='S' read='しょうわ' |S|=1 marker=0 pos=名詞/固有名詞
+      surf='ｂｙｔｅ' read='ばいと' |S|=4 marker=0 pos=接尾辞/名詞性名詞助数辞
+
+-- RF4d: flags=1172 (kana-reading flagged 1068) --
+  six-record verdicts:
+    ASEAN matches=1 flagged=0 -> kept
+    NAFTA matches=1 flagged=1 -> EXCLUDED
+    kHz   matches=1 flagged=0 -> kept
+    S     matches=1 flagged=1 -> EXCLUDED
+    ELLE  matches=2 flagged=0 -> kept
+    akira matches=0 flagged=0 -> kept
+  flagged samples (kana reading, up to 10):
+      surf='Ｒ' read='れいわ' |S|=1 marker=0 pos=名詞/固有名詞
+      surf='S' read='しょうわ' |S|=1 marker=0 pos=名詞/固有名詞
+      surf='H' read='へいせい' |S|=1 marker=0 pos=名詞/固有名詞
+      surf='Ｓ' read='しょうわ' |S|=1 marker=0 pos=名詞/固有名詞
+      surf='ＣＣ' read='しーしー' |S|=2 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='R' read='れいわ' |S|=1 marker=0 pos=名詞/固有名詞
+      surf='ｋｇ' read='きろぐらむ' |S|=2 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='Ｈ' read='へいせい' |S|=1 marker=0 pos=名詞/固有名詞
+      surf='ＮＳＵ' read='エヌエスウー' |S|=3 marker=1 pos=名詞/組織名
+      surf='ＮＳＵ' read='エヌエスウー' |S|=3 marker=1 pos=名詞/地名
+  UNFLAGGED F4 samples (kana reading, up to 10):
+      surf='Ｋ' read='けるびん' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='Ｋ' read='ケイ' |S|=1 marker=1 pos=名詞/人名
+      surf='Ｒ' read='アール' |S|=1 marker=1 pos=名詞/人名
+      surf='ａ' read='あーる' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ｋＨｚ' read='きろへるつ' |S|=3 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ＭＢ' read='めがばいと' |S|=2 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ｌ' read='りっとる' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='Ｖ' read='ぼると' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='Ａ' read='あんぺあ' |S|=1 marker=0 pos=接尾辞/名詞性名詞助数辞
+      surf='ｂｙｔｅ' read='ばいと' |S|=4 marker=0 pos=接尾辞/名詞性名詞助数辞
+
+== 4b. COMBINATION VERDICTS (union of candidates; six records) ==
+mask              flags  A:N:K | S:E:a
+1                    27  keep:keep:keep | EXCL:keep:keep | 
+2                 84703  keep:keep:keep | keep:EXCL:keep | 
+3                 84727  keep:keep:keep | EXCL:EXCL:keep | 
+4                  2117  keep:keep:keep | keep:EXCL:keep | 
+5                  2141  keep:keep:keep | EXCL:EXCL:keep | 
+6                 84703  keep:keep:keep | keep:EXCL:keep | 
+7                 84727  keep:keep:keep | EXCL:EXCL:keep | 
+8                  1172  keep:EXCL:keep | EXCL:keep:keep | 
+9                  1193  keep:EXCL:keep | EXCL:keep:keep | 
+10                84745  keep:EXCL:keep | EXCL:EXCL:keep | 
+11                84763  keep:EXCL:keep | EXCL:EXCL:keep | 
+12                 2554  keep:EXCL:keep | EXCL:EXCL:keep | 
+13                 2572  keep:EXCL:keep | EXCL:EXCL:keep | 
+14                84745  keep:EXCL:keep | EXCL:EXCL:keep | 
+15                84763  keep:EXCL:keep | EXCL:EXCL:keep | 
+
+== 4c. MASK 3 (RF4a|RF4b) KEEP CLASS ==
+  kana-reading: flagged=3053 kept=86 | non-kana: flagged=81674 kept=168
+  kept kana-reading samples (up to 15):
+    surf='ｋＨｚ' read='きろへるつ' pos=接尾辞/名詞性名詞助数辞
+    surf='ＭＢ' read='めがばいと' pos=接尾辞/名詞性名詞助数辞
+    surf='ｂｙｔｅ' read='ばいと' pos=接尾辞/名詞性名詞助数辞
+    surf='Ｈｚ' read='へるつ' pos=接尾辞/名詞性名詞助数辞
+    surf='ＫＢ' read='きろばいと' pos=接尾辞/名詞性名詞助数辞
+    surf='ｋＷ' read='きろわっと' pos=接尾辞/名詞性名詞助数辞
+    surf='ＣＣ' read='しーしー' pos=接尾辞/名詞性名詞助数辞
+    surf='ｋｇ' read='きろぐらむ' pos=接尾辞/名詞性名詞助数辞
+    surf='ｃｍ' read='せんちめーとる' pos=接尾辞/名詞性名詞助数辞
+    surf='ｈＰａ' read='へくとぱすかる' pos=接尾辞/名詞性名詞助数辞
+    surf='ＭＨｚ' read='めがへるつ' pos=接尾辞/名詞性名詞助数辞
+    surf='ｂｉｔ' read='びっと' pos=接尾辞/名詞性名詞助数辞
+    surf='ＧＢ' read='ぎがばいと' pos=接尾辞/名詞性名詞助数辞
+    surf='ICOT' read='あいこっと' pos=名詞/組織名
+    surf='APEC' read='えいぺっく' pos=名詞/組織名
+
+== 5. MUST-SURVIVE CLASS HITS ==
+  single-kanji noun  total=4038 RF4a=0 RF4b=0 RF4c=0 RF4d=0
+  katakana-only      total=828943 RF4a=0 RF4b=0 RF4c=0 RF4d=0
+  verb stems         total=20268 RF4a=0 RF4b=0 RF4c=0 RF4d=0
+  adjective stems    total=8730 RF4a=0 RF4b=0 RF4c=0 RF4d=0
+  pos=名詞(all)    total=1003585 RF4a=9 RF4b=84703 RF4c=2117 RF4d=1154
+
+== 5b. JUKUJIKUN ==
+  山毛欅:ぶな present=1 RF4a_hit=0 RF4b_hit=0 RF4c_hit=0 RF4d_hit=0
+  飯匙倩:はぶ present=1 RF4a_hit=0 RF4b_hit=0 RF4c_hit=0 RF4d_hit=0
+  蝦虎魚:はぜ present=1 RF4a_hit=0 RF4b_hit=0 RF4c_hit=0 RF4d_hit=0
+  胡頽子:ぐみ present=1 RF4a_hit=0 RF4b_hit=0 RF4c_hit=0 RF4d_hit=0
+
+== 5c. GATE NODES (top-1 of 11 inputs) ==
+  gate nodes=37 RF4a_hits=0 RF4b_hits=0 RF4c_hits=0 RF4d_hits=0 -> GREEN
+
+== 6. DISTINCT READINGS (baseline 1151411) ==
+  RF4a: removed=0 -> 1151411
+  RF4b: removed=82563 -> 1068848
+  RF4c: removed=669 -> 1150742
+  RF4d: removed=1012 -> 1150399
+  mask=1: removed=0 -> 1151411
+  mask=2: removed=82563 -> 1068848
+  mask=3: removed=82563 -> 1068848
+  mask=4: removed=669 -> 1150742
+  mask=5: removed=669 -> 1150742
+  mask=6: removed=82563 -> 1068848
+  mask=7: removed=82563 -> 1068848
+  mask=8: removed=1012 -> 1150399
+  mask=9: removed=1012 -> 1150399
+  mask=10: removed=82580 -> 1068831
+  mask=11: removed=82580 -> 1068831
+  mask=12: removed=1012 -> 1150399
+  mask=13: removed=1012 -> 1150399
+  mask=14: removed=82580 -> 1068831
+  mask=15: removed=82580 -> 1068831
+
+scanned=1778692 of 1778692
+unreadable-features records=0

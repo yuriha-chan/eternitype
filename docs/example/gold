@@ -1,0 +1,14 @@
+# vocab, colocation: 矩形
+矩形選択領域
+# end with noun-phrase きれいな海 or 綺麗な海
+イルカが泳ぐきれいな海
+# vocab: 狭隘な
+狭隘な谷間の集落
+# vocab: 凛々しい / 儀仗隊
+凛々しい表情で行進する儀仗隊
+# vocab: 醜聞, 糊塗する,  浅はかな ・end with noun-phrase  浅はかな祝賀会
+醜聞を糊塗するために開かれた浅はかな祝賀会
+# surface form selection: うるさい / 煩い / 五月蠅い ・no invalid conjugation 浮る
+ごちゃごちゃうるさい親父 / ごちゃごちゃ五月蝿い親父
+# more interpretable as lost left-context
+したが、うまくいかなかった。
