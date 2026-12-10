@@ -22,6 +22,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <istream>
+#include <limits>
 #include <ostream>
 #include <string>
 #include <string_view>
@@ -31,6 +32,12 @@ using jumanpp::Status;
 
 namespace eternitype {
 namespace {
+
+// Float-representable magnitude bound for weight tokens: a double outside
+// this range narrows to +/-inf when stored to float (the weights are
+// float). Named constant, not an inlined literal (user directive).
+constexpr double kFloatMaxBound =
+    static_cast<double>(std::numeric_limits<float>::max());
 
 Status parsePositiveSize(const std::string& flag, const std::string& text,
                          size_t* out) {
@@ -47,16 +54,36 @@ Status parsePositiveSize(const std::string& flag, const std::string& text,
 
 Status parseFiniteFloat(const std::string& flag, const std::string& text,
                         float* out) {
+  // Fast-math-proof finite-float validation (2026-12-10 fix): the global
+  // -ffast-math (commit adding it) implies -ffinite-math-only, under
+  // which the compiler may fold isfinite/isnan predicates to `true` on
+  // the assumption of finite values — observed as the P-C4 regression
+  // (a "nan" weight token was silently accepted). Validate without FP
+  // predicates:
+  //   1. charset gate — a decimal float token may contain only
+  //      [0-9 + - . e E]; rejects "nan"/"inf"/hex-float spellings
+  //      outright (hex-float weights were never a documented surface;
+  //      tightening is recorded in the Unit-15 cycle notes);
+  //   2. strtod with full-token consumption + ERANGE;
+  //   3. magnitude bound via plain comparison — comparisons are NOT
+  //      folded under fast-math, only NaN/Inf-specific predicates are.
+  for (char ch : text) {
+    const bool okChar = (ch >= '0' && ch <= '9') || ch == '.' || ch == '+' ||
+                        ch == '-' || ch == 'e' || ch == 'E';
+    if (!okChar) {
+      return Status::InvalidParameter()
+             << "invalid value for " << flag << ": " << text;
+    }
+  }
   errno = 0;
   char* end = nullptr;
   const double value = std::strtod(text.c_str(), &end);
-  const float narrowed = static_cast<float>(value);
   if (end == text.c_str() || *end != '\0' || errno == ERANGE ||
-      !std::isfinite(value) || !std::isfinite(narrowed)) {
+      value > kFloatMaxBound || value < -kFloatMaxBound) {
     return Status::InvalidParameter()
            << "invalid value for " << flag << ": " << text;
   }
-  *out = narrowed;
+  *out = static_cast<float>(value);
   return Status::Ok();
 }
 
