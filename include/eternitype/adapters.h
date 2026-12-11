@@ -127,4 +127,17 @@ class DictionarySurfaces final : public SurfaceLookup {
   const UnknownMorphemeGenerator* unknowns_;
 };
 
+// Unit 21 (IMPLPLAN-21 §2.3): production MorphemeCellLookup — copies
+// pos/conjType/conjForm from the dictionary record. Synthetic ids
+// (>= dic.size()) return MorphemeCell{}.
+class DictionaryCells final : public MorphemeCellLookup {
+ public:
+  explicit DictionaryCells(const MorphemeDictionary& dic);
+
+  MorphemeCell cell(MorphemeId id) const override;
+
+ private:
+  const MorphemeDictionary* dic_;
+};
+
 }  // namespace eternitype

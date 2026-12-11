@@ -45,6 +45,7 @@ Per-unit cycle records live in `docs/phase*/WALKTHROUGH.md`, not here.
 - [ ] Phase B: incremental search-time features (if feasible)
 
 ## Phase 6 — Context (§15)
+- [x] Unit 21: closed-set conjugation-form penalties (top-100 lexemes; verdicts 2/4/10, licence bigrams, host restrictions) — IMPLPLAN-21; ctest 15/15
 - [ ] ConversionSession: commit-driven state carryover, EOS handling
 
 ## Phase 7 — Prediction (§16.1)
@@ -54,7 +55,7 @@ Per-unit cycle records live in `docs/phase*/WALKTHROUGH.md`, not here.
 - [ ] FuzzyReadingConstraint with edit-distance state + penalties
 
 ## Cross-cutting
-- [ ] Evaluation scripts (§18): accuracy/CER/oracle/latency/RSS, beam sweep
-- [ ] Benchmark scripts (§19)
-- [ ] README with build/run instructions (§22)
-- [ ] License record (§22)
+- [x] Evaluation scripts (§18): scripts/eval_{gold,common,accuracy,perf}.py — docs/phase5/eval/
+- [x] Benchmark scripts (§19): scripts/eval_perf.py + scripts/measure_rss.sh
+- [x] README with build/run instructions (§22) — commit 66f679a
+- [x] License record (§22) — Apache-2.0 (0dd2315, corrected attribution)

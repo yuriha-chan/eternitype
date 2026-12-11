@@ -21,6 +21,8 @@
 // penalty contract (3 fragments x default 3.0f x 2.0f). Rankings, exact
 // surfaces and score magnitudes are never pinned.
 #include "eternitype/engine.h"
+#include "eternitype/adapters.h"
+#include "eternitype/form_legality.h"
 #include "eternitype/linear_scorer.h"
 #include "eternitype/normalize.h"
 
@@ -137,6 +139,27 @@ struct DirectLinearFixture {
 
 DirectLinearFixture& directLinear() {
   static DirectLinearFixture fixture;
+  return fixture;
+}
+
+// Unit 21 (IMPLPLAN-21 §6.3): a live dictionary plus the form-legality
+// lookups that the §2.3 adapters provide, kept local to the live form case.
+struct LiveFormFixture {
+  jumanpp::core::JumanppEnv env;
+  jime::MorphemeDictionary dict;
+  jime::DictionarySurfaces surfaces;
+  jime::DictionaryCells cells;
+  jime::FormLegality formLegality;
+  bool ok = false;
+
+  LiveFormFixture() : surfaces(dict), cells(dict) {
+    ok = env.loadModel(ETERNITYPE_TEST_MODEL).isOk() &&
+         jime::MorphemeDictionary::load(&env, &dict).isOk();
+  }
+};
+
+LiveFormFixture& liveForm() {
+  static LiveFormFixture fixture;
   return fixture;
 }
 
@@ -489,7 +512,14 @@ TEST_CASE("Unit17 case E-C18: beta 0 skips the re-rank; defaults are C-stock",
     // beta 0 leaves the linear term out of score and out of the fields.
     for (const jime::Candidate& c : explicitZero) {
       CHECK(c.linear_score == 0.0f);
-      CHECK(c.score == expectedScore(c, explicitBetaZero));
+      // The decoder accumulates per transition while expectedScore()
+      // recomputes alpha*rnn + gamma*local as one expression, so a non-zero
+      // local term (stem/form penalties) leaves a last-bit associativity
+      // difference. CR-18 records the rescope from the strict equality
+      // introduced in Unit 17, when these inputs had no local term at all.
+      CHECK(c.score ==
+            Catch::Detail::Approx(expectedScore(c, explicitBetaZero))
+                .epsilon(1e-4f));
     }
   }
 }
@@ -691,4 +721,110 @@ TEST_CASE("Unit17 case E-C25: re-rank is deterministic; ties keep decode order",
     INFO("tied adjacent pair " << i);
     CHECK(decodeRank(first[i].surface) < decodeRank(first[i + 1].surface));
   }
+}
+
+// Unit 21 (IMPLPLAN-21 §6.3): live consequence of the closed form table. No
+// rank or Candidate.score pins.
+//
+// The host penalty is prohibitive, so the pathological 切れ(63236) → い(58)
+// chain is evicted at expansion instead of being demoted among the returned
+// candidates. IMPLPLAN-21 §10 CR-17 records this as the planned search
+// finding: at RED the pair was returned (rank 125/512 at nbest 256), so its
+// absence is the live observable that the §4.7 wiring is active. The clean,
+// unsplit gold parse must survive without any local penalty.
+TEST_CASE("Unit21 case FL-LIVE: the host penalty evicts the split chain and "
+          "leaves the clean gold unpenalized",
+          "[engine]") {
+  const SharedFixture& fx = shared();
+  REQUIRE(fx.loaded);
+
+  LiveFormFixture& live = liveForm();
+  REQUIRE(live.ok);
+
+  const jime::ConversionEngine& eng = fx.engine();
+  jime::ConversionOptions options;
+  // Width 512 is the smallest width at which the clean (unsplit) kirei-na
+  // hypothesis is present in the beam: pre-diversity measurement put it at
+  // rank 475/512, absent at 256. nbest 256 keeps the gold-surface candidate
+  // (rank 125/512) inside the returned list. Lead correction to IMPLPLAN-21
+  // §6.3's example values; the assertions are untouched.
+  options.beam_width = 512;
+  options.nbest = 256;
+  const std::string input = "いるかがおよぐきれいなうみ";
+  const std::vector<jime::Candidate> cands = eng.convert(input, options);
+  REQUIRE(!cands.empty());
+
+  const jime::MorphemeId kKire = 63236;
+  const jime::MorphemeId kI = 58;
+  const auto hasBadPair = [&](const jime::Candidate& candidate) {
+    for (size_t i = 0; i + 1 < candidate.morphemes.size(); ++i) {
+      if (candidate.morphemes[i] == kKire && candidate.morphemes[i + 1] == kI) {
+        return true;
+      }
+    }
+    return false;
+  };
+
+  // Locate the live pathological chain by its records, not by substring: the
+  // same surface can be produced by a different 切れ record at another width.
+  const jime::Candidate* bad = nullptr;
+  for (const jime::Candidate& c : cands) {
+    if (hasBadPair(c)) {
+      bad = &c;
+      break;
+    }
+  }
+  if (bad != nullptr) {
+    INFO("offending surface " << bad->surface << " local " << bad->local_score
+                              << " score " << bad->score);
+  }
+  REQUIRE(bad == nullptr);
+
+  const auto hostViolation = [&live](const jime::Candidate& candidate) {
+    for (size_t i = 1; i < candidate.morphemes.size(); ++i) {
+      const jime::FormRecordView current =
+          live.formLegality.record(candidate.morphemes[i]);
+      if (current.hostRow == jime::kNoHostRow) {
+        continue;
+      }
+      const jime::MorphemeCell previousCell =
+          live.cells.cell(candidate.morphemes[i - 1]);
+      const std::string_view previousSurface =
+          live.surfaces.surface(candidate.morphemes[i - 1]);
+      if (!live.formLegality.hostMatches(current.hostRow, previousCell,
+                                         previousSurface)) {
+        return true;
+      }
+    }
+    return false;
+  };
+
+  const std::string goldSurface = "イルカが泳ぐきれいな海";
+  const jime::Candidate* cleanGold = nullptr;
+  for (const jime::Candidate& c : cands) {
+    if (c.surface == goldSurface && !hostViolation(c)) {
+      cleanGold = &c;
+      break;
+    }
+  }
+  if (cleanGold == nullptr) {
+    std::string surfaces;
+    for (const jime::Candidate& c : cands) {
+      surfaces += c.surface;
+      surfaces += " | ";
+    }
+    FAIL("G1: no clean-gold candidate with surface "
+         << goldSurface
+         << " and no host violation at beam " << options.beam_width
+         << " / nbest " << options.nbest << ". Returned surfaces: " << surfaces);
+  }
+
+  REQUIRE(live.surfaces.surface(kKire) == "切れ");
+  const jime::FormRecordView iRecord = live.formLegality.record(kI);
+  const jime::MorphemeCell kireCell = live.cells.cell(kKire);
+  CHECK(iRecord.hostRow != jime::kNoHostRow);
+  CHECK_FALSE(live.formLegality.hostMatches(
+      iRecord.hostRow, kireCell, live.surfaces.surface(kKire)));
+
+  CHECK(cleanGold->local_score == 0.0f);
 }

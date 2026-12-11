@@ -142,10 +142,12 @@ SearchResult runSearch(const Constraint& constraint,
                        const DecoderScorer& scorer,
                        const SurfaceLookup& surfaces,
                        const ConversionOptions& options, size_t inputLength,
-                       size_t width) {
+                       size_t width, const FormLegality* formLegality,
+                       const MorphemeCellLookup* cells) {
   const float alpha = options.rnn_weight;
   const float beta = options.linear_weight;
   const float gamma = options.local_weight;
+  const bool formEnabled = (formLegality != nullptr && cells != nullptr);
 
   std::vector<std::vector<Hypothesis>> beams;
   beams.resize(inputLength + 1);
@@ -198,7 +200,40 @@ SearchResult runSearch(const Constraint& constraint,
       for (const Transition& tr : transitions) {
         const RnnStepResult& res = results[resultIndex++];
         const float linear = 0.0f;
-        const float local = res.local_score;
+
+        const bool hasPrev = (hyp.last != kNone);
+        float transitionLocal = 0.0f;
+        const std::string_view candSurface = surfaces.surface(tr.morpheme);
+        FormRecordView cand;
+        if (formEnabled) {
+          cand = formLegality->record(tr.morpheme);
+          if (cand.licenceCount == 0) {
+            transitionLocal -= classPenalty(cand.verdict);
+          }
+        }
+        if (formEnabled && cand.hostRow != kNoHostRow && hasPrev) {
+          const MorphemeCell prevCell = cells->cell(hyp.last);
+          const std::string_view prevSurface = surfaces.surface(hyp.last);
+          if (!formLegality->hostMatches(cand.hostRow, prevCell, prevSurface)) {
+            transitionLocal -=
+                classPenalty(formLegality->hostRow(cand.hostRow).verdict);
+          }
+        }
+        if (formEnabled && hasPrev) {
+          const FormRecordView prev = formLegality->record(hyp.last);
+          if (prev.licenceCount > 0) {
+            FormVerdict charged = prev.verdict;
+            for (std::uint32_t i = 0; i < prev.licenceCount; ++i) {
+              if (prev.licences[i].surface == candSurface) {
+                charged = prev.licences[i].verdict;
+                break;
+              }
+            }
+            transitionLocal -= classPenalty(charged);
+          }
+        }
+
+        const float local = res.local_score + transitionLocal;
         const float total = (((hyp.total + alpha * res.score) + beta * linear) +
                              gamma * local) -
                             tr.penalty;
@@ -212,11 +247,10 @@ SearchResult runSearch(const Constraint& constraint,
         next.total = total;
         next.rnn = hyp.rnn + res.score;
         next.linear = hyp.linear + linear;
-        next.local = hyp.local + res.local_score;
+        next.local = hyp.local + local;
         next.parent = hyp.id;
         next.last = tr.morpheme;
-        next.surfaceHash =
-            fnvContinue(hyp.surfaceHash, surfaces.surface(tr.morpheme));
+        next.surfaceHash = fnvContinue(hyp.surfaceHash, candSurface);
         next.segHash = fnvContinueNumber(
             fnvContinueNumber(hyp.segHash, static_cast<uint64_t>(pos)),
             tr.next_state.value);
@@ -245,6 +279,15 @@ SearchResult runSearch(const Constraint& constraint,
     candidate.rnn_score = hyp.rnn;
     candidate.linear_score = 0.0f;
     candidate.local_score = hyp.local;
+    if (formEnabled && !candidate.morphemes.empty()) {
+      const FormRecordView last =
+          formLegality->record(candidate.morphemes.back());
+      if (last.licenceCount > 0) {
+        const float finalLocal = -classPenalty(last.verdict);
+        candidate.local_score += finalLocal;
+        candidate.score += gamma * finalLocal;
+      }
+    }
     completed.push_back(std::move(candidate));
   }
 
@@ -296,8 +339,13 @@ std::vector<RnnStepResult> DecoderScorer::stepBatch(
 }
 
 BeamDecoder::BeamDecoder(const DecoderScorer& scorer,
-                         const SurfaceLookup& surfaces)
-    : scorer_(&scorer), surfaces_(&surfaces) {}
+                         const SurfaceLookup& surfaces,
+                         const FormLegality* formLegality,
+                         const MorphemeCellLookup* cells)
+    : scorer_(&scorer),
+      surfaces_(&surfaces),
+      formLegality_(formLegality),
+      cells_(cells) {}
 
 std::vector<Candidate> BeamDecoder::decode(
     const Constraint& constraint,
@@ -309,7 +357,7 @@ std::vector<Candidate> BeamDecoder::decode(
   bool first = true;
   for (;;) {
     SearchResult result = runSearch(constraint, *scorer_, *surfaces_, options,
-                                    inputLength, width);
+                                    inputLength, width, formLegality_, cells_);
     if (result.unique >= options.nbest || width >= cap) {
       return std::move(result.top);
     }

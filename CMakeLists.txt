@@ -223,6 +223,8 @@ add_executable(eternitype_decoder_test
   tests/test_main.cpp
   tests/decoder_test.cpp
   src/decoder/beam_decoder.cpp
+  src/dictionary/form_legality.cpp
+  src/dictionary/form_table_data.cpp
 )
 
 target_include_directories(eternitype_decoder_test PRIVATE
@@ -241,6 +243,8 @@ add_executable(eternitype_adapters_test
   tests/adapters_test.cpp
   src/decoder/adapters.cpp
   src/decoder/beam_decoder.cpp
+  src/dictionary/form_legality.cpp
+  src/dictionary/form_table_data.cpp
   src/constraint/constraint.cpp
   src/scorer/rnn_scorer.cpp
   src/dictionary/reading_index.cpp
@@ -276,6 +280,8 @@ add_executable(eternitype_unknown_test
   src/constraint/constraint.cpp
   src/decoder/adapters.cpp
   src/decoder/beam_decoder.cpp
+  src/dictionary/form_legality.cpp
+  src/dictionary/form_table_data.cpp
   src/scorer/rnn_scorer.cpp
   src/dictionary/reading_index.cpp
   src/dictionary/bad_reading.cpp
@@ -306,6 +312,8 @@ add_executable(eternitype_engine_test
   src/engine/engine.cc
   src/decoder/adapters.cpp
   src/decoder/beam_decoder.cpp
+  src/dictionary/form_legality.cpp
+  src/dictionary/form_table_data.cpp
   src/constraint/constraint.cpp
   src/constraint/unknown.cpp
   src/scorer/rnn_scorer.cpp
@@ -342,6 +350,8 @@ add_executable(eternitype
   src/engine/engine.cc
   src/decoder/adapters.cpp
   src/decoder/beam_decoder.cpp
+  src/dictionary/form_legality.cpp
+  src/dictionary/form_table_data.cpp
   src/constraint/constraint.cpp
   src/constraint/unknown.cpp
   src/scorer/rnn_scorer.cpp
@@ -370,6 +380,8 @@ add_executable(eternitype_cli_test
   src/engine/engine.cc
   src/decoder/adapters.cpp
   src/decoder/beam_decoder.cpp
+  src/dictionary/form_legality.cpp
+  src/dictionary/form_table_data.cpp
   src/constraint/constraint.cpp
   src/constraint/unknown.cpp
   src/scorer/rnn_scorer.cpp
@@ -396,6 +408,23 @@ target_compile_definitions(eternitype_cli_test PRIVATE
 )
 
 add_test(NAME eternitype_cli_test COMMAND eternitype_cli_test)
+
+# Unit 21 (Phase 6): closed-set form-legality table (IMPLPLAN-21 §4.8) —
+# pure lookup, no jpp libraries and no model define.
+add_executable(eternitype_form_legality_test
+  tests/test_main.cpp
+  tests/form_legality_test.cpp
+  src/dictionary/form_legality.cpp
+  src/dictionary/form_table_data.cpp
+)
+
+target_include_directories(eternitype_form_legality_test PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}/include
+  ${CMAKE_CURRENT_SOURCE_DIR}/third_party/jumanpp/libs
+)
+
+add_test(NAME eternitype_form_legality_test
+         COMMAND eternitype_form_legality_test)
 
 # Unit 15 (Phase 5): LinearScorer adapter (§12 Phase A) — manual
 # perceptron re-scoring of FIXED morpheme sequences + §17.2-style live

@@ -1,0 +1,632 @@
+07:24:17.139 T src/core/analysis/rnn_scorer_gbeam.cc:440 Loaded RNN model header: nce_bias=5.62844 scale=0.0176
+MODEL third_party/jumanpp/model/jumandic.jppmdl
+DICTIONARY_RECORDS 1778692
+
+=== TARGET baseform='ない' records=47 groups=3 ===
+--- FAMILY baseform='ない' pos=3(形容詞) subpos=0() records=23 ---
+  distinct_rnnIds=1 rnnId=56(n=23)
+  distinct_conjFormIds=23 (23 over full family)
+  reading_filter=none scored_records=23
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  8998     な        な          18/イ形容詞アウオ段 1/語幹           56             0.045948
+  709      ない     ない       18/イ形容詞アウオ段 2/基本形        56             1.221152
+  55885    なかれ  なかれ    18/イ形容詞アウオ段 3/命令形        56             0.887538
+  90207    なかろう なかろう 18/イ形容詞アウオ段 4/基本推量形  56             1.020293
+  98917    なかろ  なかろ    18/イ形容詞アウオ段 5/基本省略推量形 56             0.888590
+  58847    なければ なければ 18/イ形容詞アウオ段 6/基本条件形  56             1.012698
+  2333     なく     なく       18/イ形容詞アウオ段 7/基本連用形  56             1.083853
+  96790    なかった なかった 18/イ形容詞アウオ段 8/タ形           56             1.314530
+  102062   なかったろう なかったろう 18/イ形容詞アウオ段 9/タ系推量形  56             1.322519
+  104601   なかったろ なかったろ 18/イ形容詞アウオ段 10/タ系省略推量形 56             1.281430
+  96143    なかったら なかったら 18/イ形容詞アウオ段 11/タ系条件形 56             1.330172
+  107257   なくて  なくて    18/イ形容詞アウオ段 12/タ系連用テ形 56             0.983146
+  109006   なかったり なかったり 18/イ形容詞アウオ段 13/タ系連用タリ形 56             1.294448
+  96122    なくちゃ なくちゃ 18/イ形容詞アウオ段 14/タ系連用チャ形 56             1.176259
+  102222   なくっちゃ なくっちゃ 18/イ形容詞アウオ段 15/タ系連用チャ形２ 56             1.311263
+  58104    なけりゃ なけりゃ 18/イ形容詞アウオ段 16/音便条件形 56             1.170170
+  57427    なきゃ  なきゃ    18/イ形容詞アウオ段 17/音便条件形２ 56             1.132513
+  23173    なし     なし       18/イ形容詞アウオ段 18/文語基本形 56             0.857773
+  92335    なから  なから    18/イ形容詞アウオ段 19/文語未然形 56             0.903453
+  16297    なう     なう       18/イ形容詞アウオ段 20/文語連用形 56             0.851419
+  24661    なき     なき       18/イ形容詞アウオ段 21/文語連体形 56             0.843354
+  55886    なかれ  なかれ    18/イ形容詞アウオ段 22/文語命令形 56             0.882164
+  56176    ねえ     ねえ       18/イ形容詞アウオ段 23/エ基本形    56             0.940649
+  FORM_AGGREGATES (scored records):
+    conjForm=1/語幹 n=1 mean_t0=0.045948 min=0.045948 max=0.045948
+    conjForm=2/基本形 n=1 mean_t0=1.221152 min=1.221152 max=1.221152
+    conjForm=3/命令形 n=1 mean_t0=0.887538 min=0.887538 max=0.887538
+    conjForm=4/基本推量形 n=1 mean_t0=1.020293 min=1.020293 max=1.020293
+    conjForm=5/基本省略推量形 n=1 mean_t0=0.888590 min=0.888590 max=0.888590
+    conjForm=6/基本条件形 n=1 mean_t0=1.012698 min=1.012698 max=1.012698
+    conjForm=7/基本連用形 n=1 mean_t0=1.083853 min=1.083853 max=1.083853
+    conjForm=8/タ形 n=1 mean_t0=1.314530 min=1.314530 max=1.314530
+    conjForm=9/タ系推量形 n=1 mean_t0=1.322519 min=1.322519 max=1.322519
+    conjForm=10/タ系省略推量形 n=1 mean_t0=1.281430 min=1.281430 max=1.281430
+    conjForm=11/タ系条件形 n=1 mean_t0=1.330172 min=1.330172 max=1.330172
+    conjForm=12/タ系連用テ形 n=1 mean_t0=0.983146 min=0.983146 max=0.983146
+    conjForm=13/タ系連用タリ形 n=1 mean_t0=1.294448 min=1.294448 max=1.294448
+    conjForm=14/タ系連用チャ形 n=1 mean_t0=1.176259 min=1.176259 max=1.176259
+    conjForm=15/タ系連用チャ形２ n=1 mean_t0=1.311263 min=1.311263 max=1.311263
+    conjForm=16/音便条件形 n=1 mean_t0=1.170170 min=1.170170 max=1.170170
+    conjForm=17/音便条件形２ n=1 mean_t0=1.132513 min=1.132513 max=1.132513
+    conjForm=18/文語基本形 n=1 mean_t0=0.857773 min=0.857773 max=0.857773
+    conjForm=19/文語未然形 n=1 mean_t0=0.903453 min=0.903453 max=0.903453
+    conjForm=20/文語連用形 n=1 mean_t0=0.851419 min=0.851419 max=0.851419
+    conjForm=21/文語連体形 n=1 mean_t0=0.843354 min=0.843354 max=0.843354
+    conjForm=22/文語命令形 n=1 mean_t0=0.882164 min=0.882164 max=0.882164
+    conjForm=23/エ基本形 n=1 mean_t0=0.940649 min=0.940649 max=0.940649
+
+--- FAMILY baseform='ない' pos=6(名詞) subpos=1(普通名詞) records=1 ---
+  distinct_rnnIds=1 rnnId=11(n=1)
+  distinct_conjFormIds=1 (1 over full family)
+  reading_filter=none scored_records=1
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  713      ない     ない       0/                 0/                 11             0.914685
+  FORM_AGGREGATES (scored records):
+    conjForm=0/ n=1 mean_t0=0.914685 min=0.914685 max=0.914685
+
+--- FAMILY baseform='ない' pos=14(接尾辞) subpos=5(形容詞性述語接尾辞) records=23 ---
+  distinct_rnnIds=1 rnnId=17(n=23)
+  distinct_conjFormIds=23 (23 over full family)
+  reading_filter=none scored_records=23
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  8995     な        な          18/イ形容詞アウオ段 1/語幹           17             -1.017170
+  708      ない     ない       18/イ形容詞アウオ段 2/基本形        17             -0.057793
+  55883    なかれ  なかれ    18/イ形容詞アウオ段 3/命令形        17             -0.189353
+  90206    なかろう なかろう 18/イ形容詞アウオ段 4/基本推量形  17             -0.136803
+  98916    なかろ  なかろ    18/イ形容詞アウオ段 5/基本省略推量形 17             -0.134927
+  58846    なければ なければ 18/イ形容詞アウオ段 6/基本条件形  17             -0.096307
+  2332     なく     なく       18/イ形容詞アウオ段 7/基本連用形  17             -0.140637
+  96789    なかった なかった 18/イ形容詞アウオ段 8/タ形           17             0.068906
+  102061   なかったろう なかったろう 18/イ形容詞アウオ段 9/タ系推量形  17             0.282722
+  104600   なかったろ なかったろ 18/イ形容詞アウオ段 10/タ系省略推量形 17             0.145169
+  96142    なかったら なかったら 18/イ形容詞アウオ段 11/タ系条件形 17             0.162126
+  107256   なくて  なくて    18/イ形容詞アウオ段 12/タ系連用テ形 17             -0.029923
+  109005   なかったり なかったり 18/イ形容詞アウオ段 13/タ系連用タリ形 17             0.179434
+  96121    なくちゃ なくちゃ 18/イ形容詞アウオ段 14/タ系連用チャ形 17             0.102624
+  102221   なくっちゃ なくっちゃ 18/イ形容詞アウオ段 15/タ系連用チャ形２ 17             0.106195
+  58103    なけりゃ なけりゃ 18/イ形容詞アウオ段 16/音便条件形 17             0.060807
+  57426    なきゃ  なきゃ    18/イ形容詞アウオ段 17/音便条件形２ 17             0.085615
+  23172    なし     なし       18/イ形容詞アウオ段 18/文語基本形 17             -0.428871
+  92334    なから  なから    18/イ形容詞アウオ段 19/文語未然形 17             -0.185511
+  16296    なう     なう       18/イ形容詞アウオ段 20/文語連用形 17             -0.305042
+  24660    なき     なき       18/イ形容詞アウオ段 21/文語連体形 17             -0.251605
+  55884    なかれ  なかれ    18/イ形容詞アウオ段 22/文語命令形 17             -0.162300
+  56175    ねえ     ねえ       18/イ形容詞アウオ段 23/エ基本形    17             -0.306237
+  FORM_AGGREGATES (scored records):
+    conjForm=1/語幹 n=1 mean_t0=-1.017170 min=-1.017170 max=-1.017170
+    conjForm=2/基本形 n=1 mean_t0=-0.057793 min=-0.057793 max=-0.057793
+    conjForm=3/命令形 n=1 mean_t0=-0.189353 min=-0.189353 max=-0.189353
+    conjForm=4/基本推量形 n=1 mean_t0=-0.136803 min=-0.136803 max=-0.136803
+    conjForm=5/基本省略推量形 n=1 mean_t0=-0.134927 min=-0.134927 max=-0.134927
+    conjForm=6/基本条件形 n=1 mean_t0=-0.096307 min=-0.096307 max=-0.096307
+    conjForm=7/基本連用形 n=1 mean_t0=-0.140637 min=-0.140637 max=-0.140637
+    conjForm=8/タ形 n=1 mean_t0=0.068906 min=0.068906 max=0.068906
+    conjForm=9/タ系推量形 n=1 mean_t0=0.282722 min=0.282722 max=0.282722
+    conjForm=10/タ系省略推量形 n=1 mean_t0=0.145169 min=0.145169 max=0.145169
+    conjForm=11/タ系条件形 n=1 mean_t0=0.162126 min=0.162126 max=0.162126
+    conjForm=12/タ系連用テ形 n=1 mean_t0=-0.029923 min=-0.029923 max=-0.029923
+    conjForm=13/タ系連用タリ形 n=1 mean_t0=0.179434 min=0.179434 max=0.179434
+    conjForm=14/タ系連用チャ形 n=1 mean_t0=0.102624 min=0.102624 max=0.102624
+    conjForm=15/タ系連用チャ形２ n=1 mean_t0=0.106195 min=0.106195 max=0.106195
+    conjForm=16/音便条件形 n=1 mean_t0=0.060807 min=0.060807 max=0.060807
+    conjForm=17/音便条件形２ n=1 mean_t0=0.085615 min=0.085615 max=0.085615
+    conjForm=18/文語基本形 n=1 mean_t0=-0.428871 min=-0.428871 max=-0.428871
+    conjForm=19/文語未然形 n=1 mean_t0=-0.185511 min=-0.185511 max=-0.185511
+    conjForm=20/文語連用形 n=1 mean_t0=-0.305042 min=-0.305042 max=-0.305042
+    conjForm=21/文語連体形 n=1 mean_t0=-0.251605 min=-0.251605 max=-0.251605
+    conjForm=22/文語命令形 n=1 mean_t0=-0.162300 min=-0.162300 max=-0.162300
+    conjForm=23/エ基本形 n=1 mean_t0=-0.306237 min=-0.306237 max=-0.306237
+
+=== TARGET baseform='いる' records=53 groups=2 ===
+--- FAMILY baseform='いる' pos=2(動詞) subpos=0() records=35 ---
+  distinct_rnnIds=1 rnnId=98(n=35)
+  distinct_conjFormIds=18 (18 over full family)
+  reading_filter=none scored_records=35
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  69       い        い          10/子音動詞ラ行 1/語幹           98             0.004391
+  70       い        い          1/母音動詞     1/語幹           98             0.051052
+  96       いる     いる       10/子音動詞ラ行 2/基本形        98             0.782832
+  97       いる     いる       1/母音動詞     2/基本形        98             0.721884
+  71       い        い          1/母音動詞     3/未然形        98             0.224523
+  80534    いら     いら       10/子音動詞ラ行 3/未然形        98             0.573855
+  56173    いよう  いよう    1/母音動詞     4/意志形        98             0.701857
+  47410    いろう  いろう    10/子音動詞ラ行 4/意志形        98             0.604766
+  17312    いよ     いよ       1/母音動詞     5/省略意志形  98             0.156692
+  26772    いろ     いろ       10/子音動詞ラ行 5/省略意志形  98             0.224666
+  8919     いれ     いれ       10/子音動詞ラ行 6/命令形        98             0.547486
+  26773    いろ     いろ       1/母音動詞     6/命令形        98             0.543940
+  25243    いれば  いれば    10/子音動詞ラ行 7/基本条件形  98             0.621182
+  25244    いれば  いれば    1/母音動詞     7/基本条件形  98             0.599589
+  73       い        い          1/母音動詞     8/基本連用形  98             0.278873
+  49073    いり     いり       10/子音動詞ラ行 8/基本連用形  98             0.552628
+  72       い        い          1/母音動詞     9/タ接連用形  98             0.004668
+  19099    いっ     いっ       10/子音動詞ラ行 9/タ接連用形  98             0.716228
+  14601    いた     いた       1/母音動詞     10/タ形          98             0.807957
+  39424    いった  いった    10/子音動詞ラ行 10/タ形          98             1.156617
+  49279    いたろう いたろう 1/母音動詞     11/タ系推量形 98             0.669972
+  30905    いったろう いったろう 10/子音動詞ラ行 11/タ系推量形 98             1.009327
+  49031    いたろ  いたろ    1/母音動詞     12/タ系省略推量形 98             0.611278
+  33867    いったろ いったろ 10/子音動詞ラ行 12/タ系省略推量形 98             0.893965
+  49764    いたら  いたら    1/母音動詞     13/タ系条件形 98             0.530107
+  32745    いったら いったら 10/子音動詞ラ行 13/タ系条件形 98             0.923599
+  31490    いって  いって    10/子音動詞ラ行 14/タ系連用テ形 98             1.137475
+  58866    いて     いて       1/母音動詞     14/タ系連用テ形 98             0.748363
+  29580    いたり  いたり    1/母音動詞     15/タ系連用タリ形 98             0.604137
+  25107    いったり いったり 10/子音動詞ラ行 15/タ系連用タリ形 98             0.917846
+  58033    いちゃ  いちゃ    1/母音動詞     16/タ系連用チャ形 98             0.805283
+  32813    いっちゃ いっちゃ 10/子音動詞ラ行 16/タ系連用チャ形 98             0.924823
+  47655    いりゃ  いりゃ    10/子音動詞ラ行 17/音便条件形 98             0.761166
+  47656    いりゃ  いりゃ    1/母音動詞     17/音便条件形 98             0.748849
+  17311    いよ     いよ       1/母音動詞     18/文語命令形 98             0.443008
+  FORM_AGGREGATES (scored records):
+    conjForm=1/語幹 n=2 mean_t0=0.027721 min=0.004391 max=0.051052
+    conjForm=2/基本形 n=2 mean_t0=0.752358 min=0.721884 max=0.782832
+    conjForm=3/未然形 n=2 mean_t0=0.399189 min=0.224523 max=0.573855
+    conjForm=4/意志形 n=2 mean_t0=0.653311 min=0.604766 max=0.701857
+    conjForm=5/省略意志形 n=2 mean_t0=0.190679 min=0.156692 max=0.224666
+    conjForm=6/命令形 n=2 mean_t0=0.545713 min=0.543940 max=0.547486
+    conjForm=7/基本条件形 n=2 mean_t0=0.610386 min=0.599589 max=0.621182
+    conjForm=8/基本連用形 n=2 mean_t0=0.415751 min=0.278873 max=0.552628
+    conjForm=9/タ接連用形 n=2 mean_t0=0.360448 min=0.004668 max=0.716228
+    conjForm=10/タ形 n=2 mean_t0=0.982287 min=0.807957 max=1.156617
+    conjForm=11/タ系推量形 n=2 mean_t0=0.839649 min=0.669972 max=1.009327
+    conjForm=12/タ系省略推量形 n=2 mean_t0=0.752621 min=0.611278 max=0.893965
+    conjForm=13/タ系条件形 n=2 mean_t0=0.726853 min=0.530107 max=0.923599
+    conjForm=14/タ系連用テ形 n=2 mean_t0=0.942919 min=0.748363 max=1.137475
+    conjForm=15/タ系連用タリ形 n=2 mean_t0=0.760991 min=0.604137 max=0.917846
+    conjForm=16/タ系連用チャ形 n=2 mean_t0=0.865053 min=0.805283 max=0.924823
+    conjForm=17/音便条件形 n=2 mean_t0=0.755008 min=0.748849 max=0.761166
+    conjForm=18/文語命令形 n=1 mean_t0=0.443008 min=0.443008 max=0.443008
+
+--- FAMILY baseform='いる' pos=14(接尾辞) subpos=7(動詞性接尾辞) records=18 ---
+  distinct_rnnIds=1 rnnId=16(n=18)
+  distinct_conjFormIds=18 (18 over full family)
+  reading_filter=none scored_records=18
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  58       い        い          1/母音動詞     1/語幹           16             -0.881293
+  95       いる     いる       1/母音動詞     2/基本形        16             -0.155261
+  59       い        い          1/母音動詞     3/未然形        16             -0.832596
+  56171    いよう  いよう    1/母音動詞     4/意志形        16             -0.334304
+  17309    いよ     いよ       1/母音動詞     5/省略意志形  16             -0.628083
+  26771    いろ     いろ       1/母音動詞     6/命令形        16             -0.438606
+  25242    いれば  いれば    1/母音動詞     7/基本条件形  16             -0.309312
+  60       い        い          1/母音動詞     8/基本連用形  16             -0.697385
+  61       い        い          1/母音動詞     9/タ接連用形  16             -0.846143
+  14595    いた     いた       1/母音動詞     10/タ形          16             -0.341582
+  49277    いたろう いたろう 1/母音動詞     11/タ系推量形 16             -0.229133
+  49029    いたろ  いたろ    1/母音動詞     12/タ系省略推量形 16             -0.301614
+  49762    いたら  いたら    1/母音動詞     13/タ系条件形 16             -0.261510
+  58865    いて     いて       1/母音動詞     14/タ系連用テ形 16             -0.293030
+  29578    いたり  いたり    1/母音動詞     15/タ系連用タリ形 16             -0.246439
+  58032    いちゃ  いちゃ    1/母音動詞     16/タ系連用チャ形 16             -0.091978
+  47654    いりゃ  いりゃ    1/母音動詞     17/音便条件形 16             -0.097427
+  17310    いよ     いよ       1/母音動詞     18/文語命令形 16             -0.449752
+  FORM_AGGREGATES (scored records):
+    conjForm=1/語幹 n=1 mean_t0=-0.881293 min=-0.881293 max=-0.881293
+    conjForm=2/基本形 n=1 mean_t0=-0.155261 min=-0.155261 max=-0.155261
+    conjForm=3/未然形 n=1 mean_t0=-0.832596 min=-0.832596 max=-0.832596
+    conjForm=4/意志形 n=1 mean_t0=-0.334304 min=-0.334304 max=-0.334304
+    conjForm=5/省略意志形 n=1 mean_t0=-0.628083 min=-0.628083 max=-0.628083
+    conjForm=6/命令形 n=1 mean_t0=-0.438606 min=-0.438606 max=-0.438606
+    conjForm=7/基本条件形 n=1 mean_t0=-0.309312 min=-0.309312 max=-0.309312
+    conjForm=8/基本連用形 n=1 mean_t0=-0.697385 min=-0.697385 max=-0.697385
+    conjForm=9/タ接連用形 n=1 mean_t0=-0.846143 min=-0.846143 max=-0.846143
+    conjForm=10/タ形 n=1 mean_t0=-0.341582 min=-0.341582 max=-0.341582
+    conjForm=11/タ系推量形 n=1 mean_t0=-0.229133 min=-0.229133 max=-0.229133
+    conjForm=12/タ系省略推量形 n=1 mean_t0=-0.301614 min=-0.301614 max=-0.301614
+    conjForm=13/タ系条件形 n=1 mean_t0=-0.261510 min=-0.261510 max=-0.261510
+    conjForm=14/タ系連用テ形 n=1 mean_t0=-0.293030 min=-0.293030 max=-0.293030
+    conjForm=15/タ系連用タリ形 n=1 mean_t0=-0.246439 min=-0.246439 max=-0.246439
+    conjForm=16/タ系連用チャ形 n=1 mean_t0=-0.091978 min=-0.091978 max=-0.091978
+    conjForm=17/音便条件形 n=1 mean_t0=-0.097427 min=-0.097427 max=-0.097427
+    conjForm=18/文語命令形 n=1 mean_t0=-0.449752 min=-0.449752 max=-0.449752
+
+=== TARGET baseform='れる' records=18 groups=1 ===
+--- FAMILY baseform='れる' pos=14(接尾辞) subpos=7(動詞性接尾辞) records=18 ---
+  distinct_rnnIds=1 rnnId=24(n=18)
+  distinct_conjFormIds=18 (18 over full family)
+  reading_filter=none scored_records=18
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  57666    れ        れ          1/母音動詞     1/語幹           24             -1.007148
+  30420    れる     れる       1/母音動詞     2/基本形        24             -0.250931
+  57667    れ        れ          1/母音動詞     3/未然形        24             -0.882549
+  1329716  れよう  れよう    1/母音動詞     4/意志形        24             -0.373776
+  251427   れよ     れよ       1/母音動詞     5/省略意志形  24             -0.653251
+  1404143  れろ     れろ       1/母音動詞     6/命令形        24             -0.493672
+  1327386  れれば  れれば    1/母音動詞     7/基本条件形  24             -0.345777
+  57668    れ        れ          1/母音動詞     8/基本連用形  24             -0.800548
+  57670    れ        れ          1/母音動詞     9/タ接連用形  24             -0.944848
+  1394373  れた     れた       1/母音動詞     10/タ形          24             -0.277290
+  1346904  れたろう れたろう 1/母音動詞     11/タ系推量形 24             -0.268048
+  1314331  れたろ  れたろ    1/母音動詞     12/タ系省略推量形 24             -0.352323
+  1236983  れたら  れたら    1/母音動詞     13/タ系条件形 24             -0.392138
+  1386533  れて     れて       1/母音動詞     14/タ系連用テ形 24             -0.288040
+  1296866  れたり  れたり    1/母音動詞     15/タ系連用タリ形 24             -0.298025
+  1360468  れちゃ  れちゃ    1/母音動詞     16/タ系連用チャ形 24             -0.160274
+  1245162  れりゃ  れりゃ    1/母音動詞     17/音便条件形 24             -0.119827
+  251428   れよ     れよ       1/母音動詞     18/文語命令形 24             -0.533770
+  FORM_AGGREGATES (scored records):
+    conjForm=1/語幹 n=1 mean_t0=-1.007148 min=-1.007148 max=-1.007148
+    conjForm=2/基本形 n=1 mean_t0=-0.250931 min=-0.250931 max=-0.250931
+    conjForm=3/未然形 n=1 mean_t0=-0.882549 min=-0.882549 max=-0.882549
+    conjForm=4/意志形 n=1 mean_t0=-0.373776 min=-0.373776 max=-0.373776
+    conjForm=5/省略意志形 n=1 mean_t0=-0.653251 min=-0.653251 max=-0.653251
+    conjForm=6/命令形 n=1 mean_t0=-0.493672 min=-0.493672 max=-0.493672
+    conjForm=7/基本条件形 n=1 mean_t0=-0.345777 min=-0.345777 max=-0.345777
+    conjForm=8/基本連用形 n=1 mean_t0=-0.800548 min=-0.800548 max=-0.800548
+    conjForm=9/タ接連用形 n=1 mean_t0=-0.944848 min=-0.944848 max=-0.944848
+    conjForm=10/タ形 n=1 mean_t0=-0.277290 min=-0.277290 max=-0.277290
+    conjForm=11/タ系推量形 n=1 mean_t0=-0.268048 min=-0.268048 max=-0.268048
+    conjForm=12/タ系省略推量形 n=1 mean_t0=-0.352323 min=-0.352323 max=-0.352323
+    conjForm=13/タ系条件形 n=1 mean_t0=-0.392138 min=-0.392138 max=-0.392138
+    conjForm=14/タ系連用テ形 n=1 mean_t0=-0.288040 min=-0.288040 max=-0.288040
+    conjForm=15/タ系連用タリ形 n=1 mean_t0=-0.298025 min=-0.298025 max=-0.298025
+    conjForm=16/タ系連用チャ形 n=1 mean_t0=-0.160274 min=-0.160274 max=-0.160274
+    conjForm=17/音便条件形 n=1 mean_t0=-0.119827 min=-0.119827 max=-0.119827
+    conjForm=18/文語命令形 n=1 mean_t0=-0.533770 min=-0.533770 max=-0.533770
+
+=== TARGET baseform='られる' records=18 groups=1 ===
+--- FAMILY baseform='られる' pos=14(接尾辞) subpos=7(動詞性接尾辞) records=18 ---
+  distinct_rnnIds=1 rnnId=73(n=18)
+  distinct_conjFormIds=18 (18 over full family)
+  reading_filter=none scored_records=18
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  63271    られ     られ       1/母音動詞     1/語幹           73             -0.747934
+  29577    られる  られる    1/母音動詞     2/基本形        73             -0.336470
+  63272    られ     られ       1/母音動詞     3/未然形        73             -0.606997
+  1390617  られよう られよう 1/母音動詞     4/意志形        73             -0.315738
+  269225   られよ  られよ    1/母音動詞     5/省略意志形  73             -0.610455
+  1403914  られろ  られろ    1/母音動詞     6/命令形        73             -0.455392
+  1306531  られれば られれば 1/母音動詞     7/基本条件形  73             -0.330767
+  63273    られ     られ       1/母音動詞     8/基本連用形  73             -0.511047
+  63275    られ     られ       1/母音動詞     9/タ接連用形  73             -0.681690
+  1282250  られた  られた    1/母音動詞     10/タ形          73             -0.315141
+  1401712  られたろう られたろう 1/母音動詞     11/タ系推量形 73             -0.345145
+  1251636  られたろ られたろ 1/母音動詞     12/タ系省略推量形 73             -0.291710
+  1331579  られたら られたら 1/母音動詞     13/タ系条件形 73             -0.293566
+  1380154  られて  られて    1/母音動詞     14/タ系連用テ形 73             -0.233466
+  1268351  られたり られたり 1/母音動詞     15/タ系連用タリ形 73             -0.273678
+  1252271  られちゃ られちゃ 1/母音動詞     16/タ系連用チャ形 73             -0.125530
+  1338830  られりゃ られりゃ 1/母音動詞     17/音便条件形 73             -0.134245
+  269226   られよ  られよ    1/母音動詞     18/文語命令形 73             -0.473895
+  FORM_AGGREGATES (scored records):
+    conjForm=1/語幹 n=1 mean_t0=-0.747934 min=-0.747934 max=-0.747934
+    conjForm=2/基本形 n=1 mean_t0=-0.336470 min=-0.336470 max=-0.336470
+    conjForm=3/未然形 n=1 mean_t0=-0.606997 min=-0.606997 max=-0.606997
+    conjForm=4/意志形 n=1 mean_t0=-0.315738 min=-0.315738 max=-0.315738
+    conjForm=5/省略意志形 n=1 mean_t0=-0.610455 min=-0.610455 max=-0.610455
+    conjForm=6/命令形 n=1 mean_t0=-0.455392 min=-0.455392 max=-0.455392
+    conjForm=7/基本条件形 n=1 mean_t0=-0.330767 min=-0.330767 max=-0.330767
+    conjForm=8/基本連用形 n=1 mean_t0=-0.511047 min=-0.511047 max=-0.511047
+    conjForm=9/タ接連用形 n=1 mean_t0=-0.681690 min=-0.681690 max=-0.681690
+    conjForm=10/タ形 n=1 mean_t0=-0.315141 min=-0.315141 max=-0.315141
+    conjForm=11/タ系推量形 n=1 mean_t0=-0.345145 min=-0.345145 max=-0.345145
+    conjForm=12/タ系省略推量形 n=1 mean_t0=-0.291710 min=-0.291710 max=-0.291710
+    conjForm=13/タ系条件形 n=1 mean_t0=-0.293566 min=-0.293566 max=-0.293566
+    conjForm=14/タ系連用テ形 n=1 mean_t0=-0.233466 min=-0.233466 max=-0.233466
+    conjForm=15/タ系連用タリ形 n=1 mean_t0=-0.273678 min=-0.273678 max=-0.273678
+    conjForm=16/タ系連用チャ形 n=1 mean_t0=-0.125530 min=-0.125530 max=-0.125530
+    conjForm=17/音便条件形 n=1 mean_t0=-0.134245 min=-0.134245 max=-0.134245
+    conjForm=18/文語命令形 n=1 mean_t0=-0.473895 min=-0.473895 max=-0.473895
+
+=== TARGET baseform='ます' records=28 groups=4 ===
+--- FAMILY baseform='ます' pos=2(動詞) subpos=0() records=17 ---
+  distinct_rnnIds=1 rnnId=4957(n=17)
+  distinct_conjFormIds=17 (17 over full family)
+  reading_filter=none scored_records=17
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  11261    ま        ま          5/子音動詞サ行 1/語幹           4957           -0.455694
+  9576     ます     ます       5/子音動詞サ行 2/基本形        4957           0.566873
+  56521    まさ     まさ       5/子音動詞サ行 3/未然形        4957           0.383884
+  507341   まそう  まそう    5/子音動詞サ行 4/意志形        4957           0.443713
+  298268   まそ     まそ       5/子音動詞サ行 5/省略意志形  4957           0.111408
+  15766    ませ     ませ       5/子音動詞サ行 6/命令形        4957           0.428702
+  321467   ませば  ませば    5/子音動詞サ行 7/基本条件形  4957           0.520303
+  54479    まし     まし       5/子音動詞サ行 8/基本連用形  4957           0.435968
+  54480    まし     まし       5/子音動詞サ行 9/タ接連用形  4957           0.214900
+  151200   ました  ました    5/子音動詞サ行 10/タ形          4957           0.823913
+  1194573  ましたろう ましたろう 5/子音動詞サ行 11/タ系推量形 4957           0.610802
+  867651   ましたろ ましたろ 5/子音動詞サ行 12/タ系省略推量形 4957           0.543702
+  197893   ましたら ましたら 5/子音動詞サ行 13/タ系条件形 4957           0.534965
+  85150    まして  まして    5/子音動詞サ行 14/タ系連用テ形 4957           0.742367
+  205417   ましたり ましたり 5/子音動詞サ行 15/タ系連用タリ形 4957           0.495752
+  313464   ましちゃ ましちゃ 5/子音動詞サ行 16/タ系連用チャ形 4957           0.708582
+  1023817  ましゃ  ましゃ    5/子音動詞サ行 17/音便条件形 4957           0.595461
+  FORM_AGGREGATES (scored records):
+    conjForm=1/語幹 n=1 mean_t0=-0.455694 min=-0.455694 max=-0.455694
+    conjForm=2/基本形 n=1 mean_t0=0.566873 min=0.566873 max=0.566873
+    conjForm=3/未然形 n=1 mean_t0=0.383884 min=0.383884 max=0.383884
+    conjForm=4/意志形 n=1 mean_t0=0.443713 min=0.443713 max=0.443713
+    conjForm=5/省略意志形 n=1 mean_t0=0.111408 min=0.111408 max=0.111408
+    conjForm=6/命令形 n=1 mean_t0=0.428702 min=0.428702 max=0.428702
+    conjForm=7/基本条件形 n=1 mean_t0=0.520303 min=0.520303 max=0.520303
+    conjForm=8/基本連用形 n=1 mean_t0=0.435968 min=0.435968 max=0.435968
+    conjForm=9/タ接連用形 n=1 mean_t0=0.214900 min=0.214900 max=0.214900
+    conjForm=10/タ形 n=1 mean_t0=0.823913 min=0.823913 max=0.823913
+    conjForm=11/タ系推量形 n=1 mean_t0=0.610802 min=0.610802 max=0.610802
+    conjForm=12/タ系省略推量形 n=1 mean_t0=0.543702 min=0.543702 max=0.543702
+    conjForm=13/タ系条件形 n=1 mean_t0=0.534965 min=0.534965 max=0.534965
+    conjForm=14/タ系連用テ形 n=1 mean_t0=0.742367 min=0.742367 max=0.742367
+    conjForm=15/タ系連用タリ形 n=1 mean_t0=0.495752 min=0.495752 max=0.495752
+    conjForm=16/タ系連用チャ形 n=1 mean_t0=0.708582 min=0.708582 max=0.708582
+    conjForm=17/音便条件形 n=1 mean_t0=0.595461 min=0.595461 max=0.595461
+
+--- FAMILY baseform='ます' pos=6(名詞) subpos=1(普通名詞) records=1 ---
+  distinct_rnnIds=1 rnnId=4198(n=1)
+  distinct_conjFormIds=1 (1 over full family)
+  reading_filter=none scored_records=1
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  9577     ます     ます       0/                 0/                 4198           0.849751
+  FORM_AGGREGATES (scored records):
+    conjForm=0/ n=1 mean_t0=0.849751 min=0.849751 max=0.849751
+
+--- FAMILY baseform='ます' pos=6(名詞) subpos=5(人名) records=1 ---
+  distinct_rnnIds=1 rnnId=4198(n=1)
+  distinct_conjFormIds=1 (1 over full family)
+  reading_filter=none scored_records=1
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  9578     ます     ます       0/                 0/                 4198           0.734364
+  FORM_AGGREGATES (scored records):
+    conjForm=0/ n=1 mean_t0=0.734364 min=0.734364 max=0.734364
+
+--- FAMILY baseform='ます' pos=14(接尾辞) subpos=7(動詞性接尾辞) records=9 ---
+  distinct_rnnIds=1 rnnId=10(n=9)
+  distinct_conjFormIds=9 (9 over full family)
+  reading_filter=none scored_records=9
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  9575     ます     ます       31/動詞性接尾辞ます型 2/基本形        10             -0.118644
+  15764    ませ     ませ       31/動詞性接尾辞ます型 3/未然形        10             -0.272352
+  1194049  ましょう ましょう 31/動詞性接尾辞ます型 4/意志形        10             0.108633
+  1324908  ましょ  ましょ    31/動詞性接尾辞ます型 5/省略意志形  10             -0.142729
+  15765    ませ     ませ       31/動詞性接尾辞ます型 6/命令形        10             -0.303280
+  151199   ました  ました    31/動詞性接尾辞ます型 7/タ形           10             0.133937
+  197892   ましたら ましたら 31/動詞性接尾辞ます型 8/タ系条件形  10             -0.038473
+  85148    まして  まして    31/動詞性接尾辞ます型 9/タ系連用テ形 10             -0.077325
+  205416   ましたり ましたり 31/動詞性接尾辞ます型 10/タ系連用タリ形 10             -0.083132
+  FORM_AGGREGATES (scored records):
+    conjForm=2/基本形 n=1 mean_t0=-0.118644 min=-0.118644 max=-0.118644
+    conjForm=3/未然形 n=1 mean_t0=-0.272352 min=-0.272352 max=-0.272352
+    conjForm=4/意志形 n=1 mean_t0=0.108633 min=0.108633 max=0.108633
+    conjForm=5/省略意志形 n=1 mean_t0=-0.142729 min=-0.142729 max=-0.142729
+    conjForm=6/命令形 n=1 mean_t0=-0.303280 min=-0.303280 max=-0.303280
+    conjForm=7/タ形 n=1 mean_t0=0.133937 min=0.133937 max=0.133937
+    conjForm=8/タ系条件形 n=1 mean_t0=-0.038473 min=-0.038473 max=-0.038473
+    conjForm=9/タ系連用テ形 n=1 mean_t0=-0.077325 min=-0.077325 max=-0.077325
+    conjForm=10/タ系連用タリ形 n=1 mean_t0=-0.083132 min=-0.083132 max=-0.083132
+
+=== TARGET baseform='た' records=1 groups=1 ===
+--- FAMILY baseform='た' pos=6(名詞) subpos=1(普通名詞) records=1 ---
+  distinct_rnnIds=1 rnnId=2740(n=1)
+  distinct_conjFormIds=1 (1 over full family)
+  reading_filter=none scored_records=1
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  8568     た        た          0/                 0/                 2740           0.331121
+  FORM_AGGREGATES (scored records):
+    conjForm=0/ n=1 mean_t0=0.331121 min=0.331121 max=0.331121
+
+=== TARGET baseform='だ' records=41 groups=2 ===
+--- FAMILY baseform='だ' pos=4(判定詞) subpos=0() records=40 ---
+  distinct_rnnIds=1 rnnId=12(n=40)
+  distinct_conjFormIds=40 (40 over full family)
+  reading_filter=none scored_records=40
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  673      だ        だ          25/判定詞       2/基本形        12             0.461829
+  8993     な        な          25/判定詞       3/ダ列基本連体形 12             -0.062373
+  12395    の        の          25/判定詞       4/ダ列特殊連体形 12             -0.031392
+  46657    だろう  だろう    25/判定詞       5/ダ列基本推量形 12             0.616684
+  133050   だろ     だろ       25/判定詞       6/ダ列基本省略推量形 12             0.287098
+  69551    ならば  ならば    25/判定詞       7/ダ列基本条件形 12             0.247564
+  44358    だった  だった    25/判定詞       8/ダ列タ形     12             0.762258
+  41069    だったろう だったろう 25/判定詞       9/ダ列タ系推量形 12             0.761102
+  42254    だったろ だったろ 25/判定詞       10/ダ列タ系省略推量形 12             0.702954
+  41971    だったら だったら 25/判定詞       11/ダ列タ系条件形 12             0.685506
+  18005    で        で          25/判定詞       12/ダ列タ系連用テ形 12             0.017431
+  27309    だったり だったり 25/判定詞       13/ダ列タ系連用タリ形 12             0.713985
+  56253    じゃ     じゃ       25/判定詞       14/ダ列タ系連用ジャ形 12             0.495159
+  25603    なり     なり       25/判定詞       15/ダ列文語基本形 12             0.128807
+  1119     なる     なる       25/判定詞       16/ダ列文語連体形 12             0.129787
+  72690    なれば  なれば    25/判定詞       17/ダ列文語条件形 12             0.305764
+  105755   である  である    25/判定詞       18/デアル列基本形 12             0.352678
+  1368987  であれ  であれ    25/判定詞       19/デアル列命令形 12             0.400406
+  256705   であろう であろう 25/判定詞       20/デアル列基本推量形 12             0.431200
+  254706   であろ  であろ    25/判定詞       21/デアル列基本省略推量形 12             0.354640
+  1239457  であれば であれば 25/判定詞       22/デアル列基本条件形 12             0.553115
+  1248351  であり  であり    25/判定詞       23/デアル列基本連用形 12             0.294879
+  62685    であった であった 25/判定詞       24/デアル列タ形 12             0.745407
+  62075    であったろう であったろう 25/判定詞       25/デアル列タ系推量形 12             0.621752
+  64091    であったろ であったろ 25/判定詞       26/デアル列タ系省略推量形 12             0.583801
+  63042    であったら であったら 25/判定詞       27/デアル列タ系条件形 12             0.667885
+  62296    であって であって 25/判定詞       28/デアル列タ系連用テ形 12             0.818471
+  64201    であったり であったり 25/判定詞       29/デアル列タ系連用タリ形 12             0.698651
+  81041    です     です       25/判定詞       30/デス列基本形 12             0.720815
+  88146    っす     っす       25/判定詞       31/デス列音便基本形 12             0.499976
+  252174   でしょう でしょう 25/判定詞       32/デス列基本推量形 12             0.573918
+  299736   っしょう っしょう 25/判定詞       33/デス列音便基本推量形 12             0.626935
+  266780   でしょ  でしょ    25/判定詞       34/デス列基本省略推量形 12             0.589451
+  269373   っしょ  っしょ    25/判定詞       35/デス列音便基本省略推量形 12             0.629453
+  171765   でした  でした    25/判定詞       36/デス列タ形 12             0.599669
+  1377983  でしたろう でしたろう 25/判定詞       37/デス列タ系推量形 12             0.480988
+  1285483  でしたろ でしたろ 25/判定詞       38/デス列タ系省略推量形 12             0.513602
+  1344149  でしたら でしたら 25/判定詞       39/デス列タ系条件形 12             0.488121
+  1394919  でして  でして    25/判定詞       40/デス列タ系連用テ形 12             0.365412
+  1398707  でしたり でしたり 25/判定詞       41/デス列タ系連用タリ形 12             0.408733
+  FORM_AGGREGATES (scored records):
+    conjForm=2/基本形 n=1 mean_t0=0.461829 min=0.461829 max=0.461829
+    conjForm=3/ダ列基本連体形 n=1 mean_t0=-0.062373 min=-0.062373 max=-0.062373
+    conjForm=4/ダ列特殊連体形 n=1 mean_t0=-0.031392 min=-0.031392 max=-0.031392
+    conjForm=5/ダ列基本推量形 n=1 mean_t0=0.616684 min=0.616684 max=0.616684
+    conjForm=6/ダ列基本省略推量形 n=1 mean_t0=0.287098 min=0.287098 max=0.287098
+    conjForm=7/ダ列基本条件形 n=1 mean_t0=0.247564 min=0.247564 max=0.247564
+    conjForm=8/ダ列タ形 n=1 mean_t0=0.762258 min=0.762258 max=0.762258
+    conjForm=9/ダ列タ系推量形 n=1 mean_t0=0.761102 min=0.761102 max=0.761102
+    conjForm=10/ダ列タ系省略推量形 n=1 mean_t0=0.702954 min=0.702954 max=0.702954
+    conjForm=11/ダ列タ系条件形 n=1 mean_t0=0.685506 min=0.685506 max=0.685506
+    conjForm=12/ダ列タ系連用テ形 n=1 mean_t0=0.017431 min=0.017431 max=0.017431
+    conjForm=13/ダ列タ系連用タリ形 n=1 mean_t0=0.713985 min=0.713985 max=0.713985
+    conjForm=14/ダ列タ系連用ジャ形 n=1 mean_t0=0.495159 min=0.495159 max=0.495159
+    conjForm=15/ダ列文語基本形 n=1 mean_t0=0.128807 min=0.128807 max=0.128807
+    conjForm=16/ダ列文語連体形 n=1 mean_t0=0.129787 min=0.129787 max=0.129787
+    conjForm=17/ダ列文語条件形 n=1 mean_t0=0.305764 min=0.305764 max=0.305764
+    conjForm=18/デアル列基本形 n=1 mean_t0=0.352678 min=0.352678 max=0.352678
+    conjForm=19/デアル列命令形 n=1 mean_t0=0.400406 min=0.400406 max=0.400406
+    conjForm=20/デアル列基本推量形 n=1 mean_t0=0.431200 min=0.431200 max=0.431200
+    conjForm=21/デアル列基本省略推量形 n=1 mean_t0=0.354640 min=0.354640 max=0.354640
+    conjForm=22/デアル列基本条件形 n=1 mean_t0=0.553115 min=0.553115 max=0.553115
+    conjForm=23/デアル列基本連用形 n=1 mean_t0=0.294879 min=0.294879 max=0.294879
+    conjForm=24/デアル列タ形 n=1 mean_t0=0.745407 min=0.745407 max=0.745407
+    conjForm=25/デアル列タ系推量形 n=1 mean_t0=0.621752 min=0.621752 max=0.621752
+    conjForm=26/デアル列タ系省略推量形 n=1 mean_t0=0.583801 min=0.583801 max=0.583801
+    conjForm=27/デアル列タ系条件形 n=1 mean_t0=0.667885 min=0.667885 max=0.667885
+    conjForm=28/デアル列タ系連用テ形 n=1 mean_t0=0.818471 min=0.818471 max=0.818471
+    conjForm=29/デアル列タ系連用タリ形 n=1 mean_t0=0.698651 min=0.698651 max=0.698651
+    conjForm=30/デス列基本形 n=1 mean_t0=0.720815 min=0.720815 max=0.720815
+    conjForm=31/デス列音便基本形 n=1 mean_t0=0.499976 min=0.499976 max=0.499976
+    conjForm=32/デス列基本推量形 n=1 mean_t0=0.573918 min=0.573918 max=0.573918
+    conjForm=33/デス列音便基本推量形 n=1 mean_t0=0.626935 min=0.626935 max=0.626935
+    conjForm=34/デス列基本省略推量形 n=1 mean_t0=0.589451 min=0.589451 max=0.589451
+    conjForm=35/デス列音便基本省略推量形 n=1 mean_t0=0.629453 min=0.629453 max=0.629453
+    conjForm=36/デス列タ形 n=1 mean_t0=0.599669 min=0.599669 max=0.599669
+    conjForm=37/デス列タ系推量形 n=1 mean_t0=0.480988 min=0.480988 max=0.480988
+    conjForm=38/デス列タ系省略推量形 n=1 mean_t0=0.513602 min=0.513602 max=0.513602
+    conjForm=39/デス列タ系条件形 n=1 mean_t0=0.488121 min=0.488121 max=0.488121
+    conjForm=40/デス列タ系連用テ形 n=1 mean_t0=0.365412 min=0.365412 max=0.365412
+    conjForm=41/デス列タ系連用タリ形 n=1 mean_t0=0.408733 min=0.408733 max=0.408733
+
+--- FAMILY baseform='だ' pos=6(名詞) subpos=1(普通名詞) records=1 ---
+  distinct_rnnIds=1 rnnId=2996(n=1)
+  distinct_conjFormIds=1 (1 over full family)
+  reading_filter=none scored_records=1
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  676      だ        だ          0/                 0/                 2996           0.446331
+  FORM_AGGREGATES (scored records):
+    conjForm=0/ n=1 mean_t0=0.446331 min=0.446331 max=0.446331
+
+=== TARGET baseform='そう' records=19 groups=4 ===
+--- FAMILY baseform='そう' pos=2(動詞) subpos=0() records=16 ---
+  distinct_rnnIds=1 rnnId=6239(n=16)
+  distinct_conjFormIds=16 (16 over full family)
+  reading_filter=none scored_records=16
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  14222    そ        そ          12/子音動詞ワ行 1/語幹           6239           -0.126086
+  347      そう     そう       12/子音動詞ワ行 2/基本形        6239           0.664529
+  104395   そわ     そわ       12/子音動詞ワ行 3/未然形        6239           0.631975
+  120293   そおう  そおう    12/子音動詞ワ行 4/意志形        6239           0.649363
+  84122    そお     そお       12/子音動詞ワ行 5/省略意志形  6239           0.264771
+  8925     そえ     そえ       12/子音動詞ワ行 6/命令形        6239           0.563697
+  137764   そえば  そえば    12/子音動詞ワ行 7/基本条件形  6239           0.631097
+  47489    そい     そい       12/子音動詞ワ行 8/基本連用形  6239           0.544483
+  59433    そっ     そっ       12/子音動詞ワ行 9/タ接連用形  6239           0.660997
+  60879    そった  そった    12/子音動詞ワ行 10/タ形          6239           1.109386
+  60143    そったろう そったろう 12/子音動詞ワ行 11/タ系推量形 6239           0.996443
+  59384    そったろ そったろ 12/子音動詞ワ行 12/タ系省略推量形 6239           0.894350
+  62020    そったら そったら 12/子音動詞ワ行 13/タ系条件形 6239           0.890484
+  60680    そって  そって    12/子音動詞ワ行 14/タ系連用テ形 6239           1.206993
+  52813    そったり そったり 12/子音動詞ワ行 15/タ系連用タリ形 6239           0.870692
+  61565    そっちゃ そっちゃ 12/子音動詞ワ行 16/タ系連用チャ形 6239           0.870434
+  FORM_AGGREGATES (scored records):
+    conjForm=1/語幹 n=1 mean_t0=-0.126086 min=-0.126086 max=-0.126086
+    conjForm=2/基本形 n=1 mean_t0=0.664529 min=0.664529 max=0.664529
+    conjForm=3/未然形 n=1 mean_t0=0.631975 min=0.631975 max=0.631975
+    conjForm=4/意志形 n=1 mean_t0=0.649363 min=0.649363 max=0.649363
+    conjForm=5/省略意志形 n=1 mean_t0=0.264771 min=0.264771 max=0.264771
+    conjForm=6/命令形 n=1 mean_t0=0.563697 min=0.563697 max=0.563697
+    conjForm=7/基本条件形 n=1 mean_t0=0.631097 min=0.631097 max=0.631097
+    conjForm=8/基本連用形 n=1 mean_t0=0.544483 min=0.544483 max=0.544483
+    conjForm=9/タ接連用形 n=1 mean_t0=0.660997 min=0.660997 max=0.660997
+    conjForm=10/タ形 n=1 mean_t0=1.109386 min=1.109386 max=1.109386
+    conjForm=11/タ系推量形 n=1 mean_t0=0.996443 min=0.996443 max=0.996443
+    conjForm=12/タ系省略推量形 n=1 mean_t0=0.894350 min=0.894350 max=0.894350
+    conjForm=13/タ系条件形 n=1 mean_t0=0.890484 min=0.890484 max=0.890484
+    conjForm=14/タ系連用テ形 n=1 mean_t0=1.206993 min=1.206993 max=1.206993
+    conjForm=15/タ系連用タリ形 n=1 mean_t0=0.870692 min=0.870692 max=0.870692
+    conjForm=16/タ系連用チャ形 n=1 mean_t0=0.870434 min=0.870434 max=0.870434
+
+--- FAMILY baseform='そう' pos=6(名詞) subpos=1(普通名詞) records=1 ---
+  distinct_rnnIds=1 rnnId=12238(n=1)
+  distinct_conjFormIds=1 (1 over full family)
+  reading_filter=none scored_records=1
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  348      そう     そう       0/                 0/                 12238          0.913950
+  FORM_AGGREGATES (scored records):
+    conjForm=0/ n=1 mean_t0=0.913950 min=0.913950 max=0.913950
+
+--- FAMILY baseform='そう' pos=6(名詞) subpos=5(人名) records=1 ---
+  distinct_rnnIds=1 rnnId=12238(n=1)
+  distinct_conjFormIds=1 (1 over full family)
+  reading_filter=none scored_records=1
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  351      そう     そう       0/                 0/                 12238          0.779467
+  FORM_AGGREGATES (scored records):
+    conjForm=0/ n=1 mean_t0=0.779467 min=0.779467 max=0.779467
+
+--- FAMILY baseform='そう' pos=7(指示詞) subpos=3(副詞形態指示詞) records=1 ---
+  distinct_rnnIds=1 rnnId=161(n=1)
+  distinct_conjFormIds=1 (1 over full family)
+  reading_filter=none scored_records=1
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  344      そう     そう       0/                 0/                 161            1.261777
+  FORM_AGGREGATES (scored records):
+    conjForm=0/ n=1 mean_t0=1.261777 min=1.261777 max=1.261777
+
+=== TARGET baseform='泳ぐ' records=17 groups=1 ===
+--- FAMILY baseform='泳ぐ' pos=2(動詞) subpos=0() records=17 ---
+  distinct_rnnIds=1 rnnId=4134(n=17)
+  distinct_conjFormIds=17 (17 over full family)
+  reading_filter=none scored_records=17
+  score_failures=0
+  id       surface    reading      conjType(id/name)  conjForm(id/name)  rnnId          t0
+  572409   泳        およ       4/子音動詞ガ行 1/語幹           4134           0.065122
+  43450    泳ぐ     およぐ    4/子音動詞ガ行 2/基本形        4134           0.827638
+  1440884  泳が     およが    4/子音動詞ガ行 3/未然形        4134           0.687591
+  1748512  泳ごう  およごう 4/子音動詞ガ行 4/意志形        4134           0.668346
+  1661556  泳ご     およご    4/子音動詞ガ行 5/省略意志形  4134           0.276536
+  173416   泳げ     およげ    4/子音動詞ガ行 6/命令形        4134           0.586209
+  1641793  泳げば  およげば 4/子音動詞ガ行 7/基本条件形  4134           0.710027
+  783278   泳ぎ     およぎ    4/子音動詞ガ行 8/基本連用形  4134           0.701146
+  1721740  泳い     およい    4/子音動詞ガ行 9/タ接連用形  4134           0.488482
+  1741135  泳いだ  およいだ 4/子音動詞ガ行 10/タ形          4134           0.966323
+  1508405  泳いだろう およいだろう 4/子音動詞ガ行 11/タ系推量形 4134           0.793879
+  1766598  泳いだろ およいだろ 4/子音動詞ガ行 12/タ系省略推量形 4134           0.734272
+  1645645  泳いだら およいだら 4/子音動詞ガ行 13/タ系条件形 4134           0.732701
+  1432995  泳いで  およいで 4/子音動詞ガ行 14/タ系連用テ形 4134           0.922815
+  1427397  泳いだり およいだり 4/子音動詞ガ行 15/タ系連用タリ形 4134           0.763090
+  1563411  泳いじゃ およいじゃ 4/子音動詞ガ行 16/タ系連用チャ形 4134           0.720195
+  1459199  泳ぎゃ  およぎゃ 4/子音動詞ガ行 17/音便条件形 4134           0.664508
+  FORM_AGGREGATES (scored records):
+    conjForm=1/語幹 n=1 mean_t0=0.065122 min=0.065122 max=0.065122
+    conjForm=2/基本形 n=1 mean_t0=0.827638 min=0.827638 max=0.827638
+    conjForm=3/未然形 n=1 mean_t0=0.687591 min=0.687591 max=0.687591
+    conjForm=4/意志形 n=1 mean_t0=0.668346 min=0.668346 max=0.668346
+    conjForm=5/省略意志形 n=1 mean_t0=0.276536 min=0.276536 max=0.276536
+    conjForm=6/命令形 n=1 mean_t0=0.586209 min=0.586209 max=0.586209
+    conjForm=7/基本条件形 n=1 mean_t0=0.710027 min=0.710027 max=0.710027
+    conjForm=8/基本連用形 n=1 mean_t0=0.701146 min=0.701146 max=0.701146
+    conjForm=9/タ接連用形 n=1 mean_t0=0.488482 min=0.488482 max=0.488482
+    conjForm=10/タ形 n=1 mean_t0=0.966323 min=0.966323 max=0.966323
+    conjForm=11/タ系推量形 n=1 mean_t0=0.793879 min=0.793879 max=0.793879
+    conjForm=12/タ系省略推量形 n=1 mean_t0=0.734272 min=0.734272 max=0.734272
+    conjForm=13/タ系条件形 n=1 mean_t0=0.732701 min=0.732701 max=0.732701
+    conjForm=14/タ系連用テ形 n=1 mean_t0=0.922815 min=0.922815 max=0.922815
+    conjForm=15/タ系連用タリ形 n=1 mean_t0=0.763090 min=0.763090 max=0.763090
+    conjForm=16/タ系連用チャ形 n=1 mean_t0=0.720195 min=0.720195 max=0.720195
+    conjForm=17/音便条件形 n=1 mean_t0=0.664508 min=0.664508 max=0.664508
+

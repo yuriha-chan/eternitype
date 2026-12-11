@@ -75,7 +75,9 @@ std::vector<Candidate> ConversionEngine::convert(
   ProductionScorer scorer{*rnn_, *dic_, &gen, unknownPenalty_,
                           StemRule{stemPenalty_, stemPosId_, stemConjFormId_}};
   DictionarySurfaces surfaces{*dic_, &gen};
-  BeamDecoder decoder{scorer, surfaces};
+  FormLegality formLegality;
+  DictionaryCells cells{*dic_};
+  BeamDecoder decoder{scorer, surfaces, &formLegality, &cells};
   std::vector<Candidate> candidates = decoder.decode(constraint, options);
   if (options.linear_weight == 0.0f) {
     return candidates;

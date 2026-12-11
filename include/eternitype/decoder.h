@@ -25,7 +25,8 @@
 #include <vector>
 
 #include "eternitype/constraint.h"
-#include "eternitype/rnn_scorer.h"  // RnnState, RnnStepResult
+#include "eternitype/form_legality.h"  // MorphemeCell (Unit 21)
+#include "eternitype/rnn_scorer.h"     // RnnState, RnnStepResult
 
 namespace eternitype {
 
@@ -96,14 +97,29 @@ class SurfaceLookup {
   virtual std::string_view surface(MorphemeId id) const = 0;
 };
 
+// Supplies the (pos, conjType, conjForm) triple for a morpheme id.
+// Synthetic ids have no dictionary cell; implementations return
+// MorphemeCell{} (all zero).
+class MorphemeCellLookup {
+ public:
+  virtual ~MorphemeCellLookup() = default;
+  virtual MorphemeCell cell(MorphemeId id) const = 0;
+};
+
 // §10.2 constrained beam decoder over INPUT POSITIONS. Scoped to the
 // exact-reading constraint family (§8): constraint state values are input
 // consumption positions in [0, inputLength()]. §16 constraints extend
 // this decoder in later units.
 class BeamDecoder {
  public:
-  // Both references must outlive the decoder and every decode() call.
-  BeamDecoder(const DecoderScorer& scorer, const SurfaceLookup& surfaces);
+  // The scorer and surfaces references must outlive the decoder and every
+  // decode() call. `formLegality` and `cells` are optional and must be both
+  // null or both non-null. When either is null, the decoder's local term is
+  // byte-identical to the pre-form-legality behavior. When both are non-null,
+  // they must also outlive the decoder and every decode() call.
+  BeamDecoder(const DecoderScorer& scorer, const SurfaceLookup& surfaces,
+              const FormLegality* formLegality = nullptr,
+              const MorphemeCellLookup* cells = nullptr);
 
   // §10.2/§10.3. Approximate n-best — no exactness guarantee.
   // Empty input -> exactly one (empty) candidate; no-match -> {}.
@@ -114,6 +130,8 @@ class BeamDecoder {
  private:
   const DecoderScorer* scorer_;
   const SurfaceLookup* surfaces_;
+  const FormLegality* formLegality_;
+  const MorphemeCellLookup* cells_;
 };
 
 }  // namespace eternitype

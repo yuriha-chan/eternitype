@@ -198,4 +198,14 @@ std::string_view DictionarySurfaces::surface(MorphemeId id) const {
   return std::string_view(sp.data(), sp.size());
 }
 
+DictionaryCells::DictionaryCells(const MorphemeDictionary& dic) : dic_(&dic) {}
+
+MorphemeCell DictionaryCells::cell(MorphemeId id) const {
+  if (id >= dic_->size()) {
+    return MorphemeCell{};
+  }
+  const Morpheme& morpheme = dic_->at(id);
+  return MorphemeCell{morpheme.pos, morpheme.conjType, morpheme.conjForm};
+}
+
 }  // namespace eternitype

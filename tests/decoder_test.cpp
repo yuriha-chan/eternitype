@@ -41,11 +41,26 @@ using eternitype::Constraint;
 using eternitype::ConstraintState;
 using eternitype::ConversionOptions;
 using eternitype::DecoderScorer;
+using eternitype::FormLegality;
+using eternitype::FormRecordView;
+using eternitype::FormTableView;
+using eternitype::FormVerdict;
+using eternitype::HostAttachmentView;
+using eternitype::HostClassView;
+using eternitype::HostRowView;
+using eternitype::LicenceView;
+using eternitype::MorphemeCell;
+using eternitype::MorphemeCellLookup;
 using eternitype::MorphemeId;
 using eternitype::RnnState;
 using eternitype::RnnStepResult;
 using eternitype::SurfaceLookup;
 using eternitype::Transition;
+using eternitype::kAnyConjType;
+using eternitype::kDiscouragedPenalty;
+using eternitype::kIllegitPenalty;
+using eternitype::kNoHostRow;
+using eternitype::kSuppressedPenalty;
 
 struct FakeScorer final : DecoderScorer {
   std::map<std::pair<int32_t, MorphemeId>, float> pairScore;
@@ -168,6 +183,89 @@ struct FakeConstraint final : Constraint {
 
   size_t inputLength() const override { return length; }
 };
+
+// Unit 21 (IMPLPLAN-21 §6.2): the cell lookup over the synthetic universe.
+struct FakeCells final : MorphemeCellLookup {
+  std::map<MorphemeId, MorphemeCell> byId;
+
+  MorphemeCell cell(MorphemeId id) const override {
+    const auto it = byId.find(id);
+    if (it == byId.end()) {
+      return MorphemeCell{};
+    }
+    return it->second;
+  }
+};
+
+// Unit 21 (IMPLPLAN-21 §6.1/§6.2): the synthetic FormTableView reused by the
+// decoder accounting cases.
+constexpr LicenceView kFormLicences[] = {
+    {"x", FormVerdict::kLegit},
+    {"z", FormVerdict::kSuppressed},
+};
+
+constexpr HostClassView kFormHostClasses[] = {
+    {2, 1, 3, false},
+    {2, kAnyConjType, 14, true},
+};
+
+constexpr HostRowView kFormHostRows[] = {
+    {FormVerdict::kIllegit, &kFormHostClasses[0], 1},
+    {FormVerdict::kIllegit, &kFormHostClasses[1], 1},
+};
+
+constexpr HostAttachmentView kFormAttachments[] = {
+    {103, 0},
+    {110, 1},
+};
+
+constexpr FormRecordView kFormRecords[] = {
+    {101, FormVerdict::kSuppressed, nullptr, 0},
+    {102, FormVerdict::kIllegit, &kFormLicences[0], 1},
+    {103, FormVerdict::kLegit, nullptr, 0},
+    {104, FormVerdict::kLegit, nullptr, 0},
+    {105, FormVerdict::kIllegit, &kFormLicences[1], 1},
+    {106, FormVerdict::kDiscouraged, nullptr, 0},
+    {107, FormVerdict::kLegit, nullptr, 0},
+    {108, FormVerdict::kLegit, nullptr, 0},
+    {109, FormVerdict::kLegit, nullptr, 0},
+    {110, FormVerdict::kLegit, nullptr, 0},
+};
+
+FormTableView formTableView() {
+  return FormTableView{
+      kFormRecords, sizeof(kFormRecords) / sizeof(kFormRecords[0]),
+      kFormHostRows, sizeof(kFormHostRows) / sizeof(kFormHostRows[0]),
+      kFormAttachments,
+      sizeof(kFormAttachments) / sizeof(kFormAttachments[0])};
+}
+
+FormLegality formLegality() { return FormLegality(formTableView()); }
+
+ConversionOptions formOptions(float localWeight = 1.0f) {
+  ConversionOptions options;
+  options.rnn_weight = 0.0f;
+  options.linear_weight = 0.0f;
+  options.local_weight = localWeight;
+  options.beam_width = 8;
+  options.nbest = 1;
+  return options;
+}
+
+FakeCells formCells() {
+  FakeCells cells;
+  cells.byId[101] = MorphemeCell{2, 1, 3};
+  cells.byId[102] = MorphemeCell{14, 1, 1};
+  cells.byId[103] = MorphemeCell{2, 1, 3};
+  cells.byId[104] = MorphemeCell{2, 1, 4};
+  cells.byId[105] = MorphemeCell{2, 1, 3};
+  cells.byId[106] = MorphemeCell{2, 1, 3};
+  cells.byId[107] = MorphemeCell{2, 1, 3};
+  cells.byId[108] = MorphemeCell{2, 1, 4};
+  cells.byId[109] = MorphemeCell{9, 0, 0};
+  cells.byId[110] = MorphemeCell{2, 1, 14};
+  return cells;
+}
 
 Transition edge(MorphemeId morpheme, uint64_t next, float penalty = 0.0f) {
   return Transition{morpheme, ConstraintState{next}, penalty};
@@ -1132,4 +1230,296 @@ TEST_CASE("Unit20 case D-C23: caps do not disturb a diversity-rich universe",
   CHECK(result[0].surface == "丙尾");
   CHECK(result[1].surface == "乙尾");
   CHECK(result[2].surface == "甲尾");
+}
+
+// Unit 21 (IMPLPLAN-21 §6.2): fake-universe form-legality accounting.
+
+TEST_CASE("Unit21 DC-1: entry charge for a non-licence row", "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+  FakeConstraint constraint;
+  constraint.length = 1;
+  constraint.acceptValue = 1;
+  constraint.transitions[0] = {edge(101, 1)};
+
+  const FormLegality form = formLegality();
+  FakeCells cells = formCells();
+  const BeamDecoder decoder(scorer, surfaces, &form, &cells);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, formOptions());
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].local_score == -kSuppressedPenalty);
+}
+
+TEST_CASE("Unit21 DC-2: deferred row and licence refund", "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+  surfaces.byId[102] = "a";
+  surfaces.byId[104] = "x";
+  FakeConstraint constraint;
+  constraint.length = 2;
+  constraint.acceptValue = 2;
+  constraint.transitions[0] = {edge(102, 1)};
+  constraint.transitions[1] = {edge(104, 2)};
+
+  const FormLegality form = formLegality();
+  FakeCells cells = formCells();
+  const BeamDecoder decoder(scorer, surfaces, &form, &cells);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, formOptions());
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].local_score == 0.0f);
+}
+
+TEST_CASE("Unit21 DC-3: deferred row with no licence match", "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+  surfaces.byId[102] = "a";
+  surfaces.byId[108] = "y";
+  FakeConstraint constraint;
+  constraint.length = 2;
+  constraint.acceptValue = 2;
+  constraint.transitions[0] = {edge(102, 1)};
+  constraint.transitions[1] = {edge(108, 2)};
+
+  const FormLegality form = formLegality();
+  FakeCells cells = formCells();
+  const BeamDecoder decoder(scorer, surfaces, &form, &cells);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, formOptions());
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].local_score == -kIllegitPenalty);
+}
+
+TEST_CASE("Unit21 DC-4: host match charges nothing", "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+  surfaces.byId[107] = "a";
+  surfaces.byId[103] = "b";
+  FakeConstraint constraint;
+  constraint.length = 2;
+  constraint.acceptValue = 2;
+  constraint.transitions[0] = {edge(107, 1)};
+  constraint.transitions[1] = {edge(103, 2)};
+
+  const FormLegality form = formLegality();
+  FakeCells cells = formCells();
+  const BeamDecoder decoder(scorer, surfaces, &form, &cells);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, formOptions());
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].local_score == 0.0f);
+}
+
+TEST_CASE("Unit21 DC-5: host mismatch charges the host verdict",
+          "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+  surfaces.byId[104] = "a";
+  surfaces.byId[103] = "b";
+  FakeConstraint constraint;
+  constraint.length = 2;
+  constraint.acceptValue = 2;
+  constraint.transitions[0] = {edge(104, 1)};
+  constraint.transitions[1] = {edge(103, 2)};
+
+  const FormLegality form = formLegality();
+  FakeCells cells = formCells();
+  const BeamDecoder decoder(scorer, surfaces, &form, &cells);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, formOptions());
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].local_score == -kIllegitPenalty);
+}
+
+TEST_CASE("Unit21 DC-6: host row is not charged as a class penalty",
+          "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+  surfaces.byId[104] = "a";
+  surfaces.byId[103] = "b";
+  FakeConstraint constraint;
+  constraint.length = 2;
+  constraint.acceptValue = 2;
+  constraint.transitions[0] = {edge(104, 1)};
+  constraint.transitions[1] = {edge(103, 2)};
+
+  const FormLegality form = formLegality();
+  FakeCells cells = formCells();
+  const BeamDecoder decoder(scorer, surfaces, &form, &cells);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, formOptions());
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].local_score == -kIllegitPenalty);
+  CHECK(result[0].local_score != -2.0f * kIllegitPenalty);
+}
+
+TEST_CASE("Unit21 DC-7: a non-licence previous row is charged once",
+          "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+  surfaces.byId[101] = "a";
+  surfaces.byId[104] = "b";
+  FakeConstraint constraint;
+  constraint.length = 2;
+  constraint.acceptValue = 2;
+  constraint.transitions[0] = {edge(101, 1)};
+  constraint.transitions[1] = {edge(104, 2)};
+
+  const FormLegality form = formLegality();
+  FakeCells cells = formCells();
+  const BeamDecoder decoder(scorer, surfaces, &form, &cells);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, formOptions());
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].local_score == -kSuppressedPenalty);
+}
+
+TEST_CASE("Unit21 DC-8: a deferred final row is charged at completion",
+          "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+  surfaces.byId[102] = "a";
+  FakeConstraint constraint;
+  constraint.length = 1;
+  constraint.acceptValue = 1;
+  constraint.transitions[0] = {edge(102, 1)};
+
+  const FormLegality form = formLegality();
+  FakeCells cells = formCells();
+  const BeamDecoder decoder(scorer, surfaces, &form, &cells);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, formOptions());
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].local_score == -kIllegitPenalty);
+}
+
+TEST_CASE("Unit21 DC-9: completion ignores a final row's licences",
+          "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+  surfaces.byId[105] = "a";
+  FakeConstraint constraint;
+  constraint.length = 1;
+  constraint.acceptValue = 1;
+  constraint.transitions[0] = {edge(105, 1)};
+
+  const FormLegality form = formLegality();
+  FakeCells cells = formCells();
+  const BeamDecoder decoder(scorer, surfaces, &form, &cells);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, formOptions());
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].local_score == -kIllegitPenalty);
+  CHECK(result[0].local_score != -kSuppressedPenalty);
+}
+
+TEST_CASE("Unit21 DC-10: an empty candidate has no form penalty",
+          "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+  FakeConstraint constraint;
+  constraint.length = 0;
+  constraint.acceptValue = 0;
+
+  const FormLegality form = formLegality();
+  FakeCells cells = formCells();
+  const BeamDecoder decoder(scorer, surfaces, &form, &cells);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, formOptions());
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].local_score == 0.0f);
+}
+
+TEST_CASE("Unit21 DC-11: a synthetic candidate satisfies a surface licence",
+          "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+  surfaces.byId[102] = "a";
+  surfaces.byId[999] = "x";
+  FakeConstraint constraint;
+  constraint.length = 2;
+  constraint.acceptValue = 2;
+  constraint.transitions[0] = {edge(102, 1)};
+  constraint.transitions[1] = {edge(999, 2)};
+
+  const FormLegality form = formLegality();
+  FakeCells cells = formCells();
+  const BeamDecoder decoder(scorer, surfaces, &form, &cells);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, formOptions());
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].local_score == 0.0f);
+}
+
+TEST_CASE("Unit21 DC-12: the first morpheme is not host-checked",
+          "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+  surfaces.byId[103] = "a";
+  FakeConstraint constraint;
+  constraint.length = 1;
+  constraint.acceptValue = 1;
+  constraint.transitions[0] = {edge(103, 1)};
+
+  const FormLegality form = formLegality();
+  FakeCells cells = formCells();
+  const BeamDecoder decoder(scorer, surfaces, &form, &cells);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, formOptions());
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].local_score == 0.0f);
+}
+
+TEST_CASE("Unit21 DC-13: the local weight scales form penalties",
+          "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+  FakeConstraint constraint;
+  constraint.length = 1;
+  constraint.acceptValue = 1;
+  constraint.transitions[0] = {edge(101, 1)};
+
+  const FormLegality form = formLegality();
+  FakeCells cells = formCells();
+  const BeamDecoder decoder(scorer, surfaces, &form, &cells);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, formOptions(2.0f));
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].local_score == -kSuppressedPenalty);
+  CHECK(result[0].score == -2.0f * kSuppressedPenalty);
+}
+
+TEST_CASE("Unit21 DC-14: split て-form host matches", "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+  surfaces.byId[109] = "て";
+  surfaces.byId[110] = "a";
+  FakeConstraint constraint;
+  constraint.length = 2;
+  constraint.acceptValue = 2;
+  constraint.transitions[0] = {edge(109, 1)};
+  constraint.transitions[1] = {edge(110, 2)};
+
+  const FormLegality form = formLegality();
+  FakeCells cells = formCells();
+  const BeamDecoder decoder(scorer, surfaces, &form, &cells);
+  const std::vector<Candidate> result =
+      decoder.decode(constraint, formOptions());
+
+  REQUIRE(result.size() == 1);
+  CHECK(result[0].local_score == 0.0f);
 }

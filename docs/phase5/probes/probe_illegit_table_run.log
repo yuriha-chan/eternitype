@@ -1,0 +1,32 @@
+13:52:56.238 T src/core/analysis/rnn_scorer_gbeam.cc:440 Loaded RNN model header: nce_bias=5.62844 scale=0.0176
+MODEL third_party/jumanpp/model/jumandic.jppmdl
+DICTIONARY_RECORDS 1778692
+TOP_LEXEMES 100
+TOTAL_RECORDS 2488
+VERDICTS legit=2217 discouraged=18 suppressed=182 illegit=71
+UNRESOLVED_HOSTS 0
+STEM_SHARED 24
+  STEM_SHARED lexeme=れる surface=れ
+  STEM_SHARED lexeme=られる surface=られ
+  STEM_SHARED lexeme=いる surface=い
+  STEM_SHARED lexeme=みる surface=み
+  STEM_SHARED lexeme=できる surface=でき
+  STEM_SHARED lexeme=見る surface=見
+  STEM_SHARED lexeme=遅れる surface=遅れ
+  STEM_SHARED lexeme=させる surface=させ
+  STEM_SHARED lexeme=教える surface=教え
+  STEM_SHARED lexeme=すぎる surface=すぎ
+  STEM_SHARED lexeme=起きる surface=起き
+  STEM_SHARED lexeme=生まれる surface=生まれ
+  STEM_SHARED lexeme=出る surface=出
+  STEM_SHARED lexeme=過ぎる surface=過ぎ
+  STEM_SHARED lexeme=出来る surface=出来
+  STEM_SHARED lexeme=考える surface=考え
+  STEM_SHARED lexeme=くれる surface=くれ
+  STEM_SHARED lexeme=もらえる surface=もらえ
+  STEM_SHARED lexeme=まい surface=まい
+  STEM_SHARED lexeme=いる surface=い
+  STEM_SHARED lexeme=いる surface=い
+  STEM_SHARED lexeme=見える surface=見え
+  STEM_SHARED lexeme=消える surface=消え
+  STEM_SHARED lexeme=求める surface=求め
