@@ -45,7 +45,7 @@ Per-unit cycle records live in `docs/phase*/WALKTHROUGH.md`, not here.
 - [ ] Phase B: incremental search-time features (if feasible)
 
 ## Phase 6 — Context (§15)
-- [x] Unit 21: closed-set conjugation-form penalties (top-100 lexemes; verdicts 2/4/10, licence bigrams, host restrictions) — IMPLPLAN-21; ctest 15/15
+- [x] Unit 21: closed-set conjugation-form penalties (top-100 lexemes; verdicts 2/4/10, licence bigrams, host restrictions) — IMPLPLAN-21; ctest 15/15; eval delta: A top1 0.00→0.14, C 0.14→0.29, C-stock 0.29 (docs/phase5/eval/post21)
 - [ ] ConversionSession: commit-driven state carryover, EOS handling
 
 ## Phase 7 — Prediction (§16.1)

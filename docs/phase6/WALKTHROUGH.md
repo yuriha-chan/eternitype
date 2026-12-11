@@ -53,7 +53,31 @@ to the pre-unit behaviour, which is why every earlier suite passed unchanged.
 `イルカが泳ぐ切れいなう味` no longer appears in the top 10; the pathological
 `切れ(63236) → い(58)` chain is absent at every width probed (up to beam 512 /
 nbest 2000), while the clean `イルカが泳ぐきれいな海` parse is returned
-unpenalised. Forcing `きょうあいな…`-class inputs is unaffected.
+unpenalised.
+
+Full §18 sweep after the unit (`docs/phase5/eval/post21/`, same 24 rows × 7
+sentences; the pre-unit table stays at `docs/phase5/eval/accuracy.*`). Only
+input 2 changed in the A/C configs:
+
+| config | Top-1 (beam 8..256) | Top-5 | ranking failures |
+|---|---|---|---|
+| A (α1 β0) | 0.00 → **0.14** at every beam | 0.43 → 0.57 | 5 → 4 |
+| C (α1 β1) | 0.14 → **0.29** at every beam | 0.43 → 0.57 | 4 → 3 |
+| C-stock | 0.29 → 0.29 | 0.43 → 0.57 | 3 → 3 |
+| B (β1 only) | 0.00 unchanged | 0.14 → 0.00 at beam 64 | 2 → 2 |
+
+- A: input 2's gold moves from rank 6 to rank **1** at every beam
+  (`イルカが泳ぐきれいな海`); C: rank 9 → **1**. The unpenalised gold was
+  always generated; the pathological chain was holding the top slot.
+- C-stock: input 2's gold moves rank 10 → 4–6 (top-5 at beams 8–64 and 256)
+  but Top-1 is `イルカがおよぐキレイな海` — with the RNN weight at 0.0176 the
+  linear term's preference for kana-copy surfaces decides, the residual
+  variant/realisation class already recorded after Unit 20.
+- B regression at beam 64: input 7's gold (`うまくいか無かった。`) leaves the
+  top 10 because the linear-only ranking now also pays a form penalty. It
+  remains oracle-visible; B is a diagnostic config (Top-1 0.00 everywhere).
+  Recorded rather than adjusted: the verdicts are user-set, and the linear-only
+  mixture is not a candidate default.
 
 ### Gates
 
