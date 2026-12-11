@@ -73,11 +73,23 @@ input 2 changed in the A/C configs:
   but Top-1 is `イルカがおよぐキレイな海` — with the RNN weight at 0.0176 the
   linear term's preference for kana-copy surfaces decides, the residual
   variant/realisation class already recorded after Unit 20.
-- B regression at beam 64: input 7's gold (`うまくいか無かった。`) leaves the
-  top 10 because the linear-only ranking now also pays a form penalty. It
-  remains oracle-visible; B is a diagnostic config (Top-1 0.00 everywhere).
-  Recorded rather than adjusted: the verdicts are user-set, and the linear-only
-  mixture is not a candidate default.
+- **B at beam 64 (linear-only): input 7's gold leaves the top 10 — a decoder
+  n-best truncation artifact, not a penalty on the gold.** Verified with the
+  live probe `docs/phase6/probes/probe_b7.cpp` (+ run log): every record of the
+  gold chain (`し` / `たが` / `、` / `うまく` / `いか` / `なかった` / `。`) is
+  `legit`, `local_score == 0.0`, no host row; the same holds for the
+  `うまくいか無かった。` realisation. The cause is structural: in a
+  `rnn_weight == 0` config the decoder's own score is `α·rnn + γ·local`, i.e.
+  only the local term, because the linear term is added by the engine's
+  post-decode re-rank (design §12 Phase A). All unpenalised candidates tie at
+  0, so the decoder's `nbest` cut is decided by the morpheme-chain tie-break.
+  The form penalties changed which hypotheses survive the width-64 beam, and
+  the gold landed at decoder-list position 11 (instrumented copy:
+  `width=64 unique=40 … rank=11`), outside the `nbest=10` cut; at the same
+  width with `nbest=40` it is returned at engine rank 5, and at beams 128/256
+  the row is unchanged. Consequence for reading the harness: β-only numbers
+  reflect a score-blind decoder truncation, not linear-ranking quality, and
+  should not be used to judge the linear model.
 
 ### Gates
 

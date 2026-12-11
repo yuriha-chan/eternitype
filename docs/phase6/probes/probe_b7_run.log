@@ -1,0 +1,78 @@
+16:56:34.292 T src/core/analysis/rnn_scorer_gbeam.cc:440 Loaded RNN model header: nce_bias=5.62844 scale=0.0176
+16:56:42.585 T src/core/analysis/rnn_scorer_gbeam.cc:440 Loaded RNN model header: nce_bias=5.62844 scale=0.0176
+=== nbest 10: 10 candidates ===
+[ 0] したが、うまクイカなかった。 score=-0.88158 rnn=-44.9935 lin=-0.8816 local=0.0000
+[ 1] したが、上手クイカなかった。 score=-0.90891 rnn=-40.6788 lin=-0.9089 local=0.0000
+[ 2] したが、うまクイカ亡かった。 score=-1.12938 rnn=-50.9376 lin=-1.1294 local=0.0000
+[ 3] したが、うまクイカ無かった。 score=-1.61927 rnn=-49.0637 lin=-1.6193 local=0.0000
+[ 4] したが、上手クイカ無かった。 score=-1.64186 rnn=-45.6460 lin=-1.6419 local=0.0000
+[ 5] したが、う間クイカなかった。 score=-3.18233 rnn=-50.0896 lin=-3.1823 local=0.0000
+[ 6] したが、う真クイカなかった。 score=-3.39118 rnn=-50.3926 lin=-3.3912 local=0.0000
+[ 7] したが、う真クイカ亡かった。 score=-3.63898 rnn=-56.8990 lin=-3.6390 local=0.0000
+[ 8] したが、う間クイカ無かった。 score=-3.92002 rnn=-54.9485 lin=-3.9200 local=0.0000
+[ 9] したが、う真クイカ無かった。 score=-4.21203 rnn=-55.2946 lin=-4.2120 local=0.0000
+gold present: no
+
+=== nbest 40: 40 candidates ===
+[ 0] したが、うまく伊香なかった。 score=-0.87816 rnn=-43.6412 lin=-0.8782 local=0.0000
+[ 1] したが、うまクイカなかった。 score=-0.88158 rnn=-44.9935 lin=-0.8816 local=0.0000
+[ 2] したが、上手クイカなかった。 score=-0.90891 rnn=-40.6788 lin=-0.9089 local=0.0000
+[ 3] したが、うまくいか亡かった。 score=-0.92710 rnn=-46.1606 lin=-0.9271 local=0.0000
+[ 4] したが、うまく伊香無かった。 score=-1.01254 rnn=-47.2568 lin=-1.0125 local=0.0000
+[ 5] したが、うまくいかなかった。 score=-1.08382 rnn=-34.7036 lin=-1.0838 local=0.0000  <== gold
+[ 6] したが、うまクイカ亡かった。 score=-1.12938 rnn=-50.9376 lin=-1.1294 local=0.0000
+[ 7] したが、上手クイカ亡かった。 score=-1.15671 rnn=-48.6677 lin=-1.1567 local=0.0000
+[ 8] したが、うまくいか無かった。 score=-1.32651 rnn=-38.5344 lin=-1.3265 local=0.0000
+[ 9] した画、うまクイカなかった。 score=-1.54013 rnn=-45.0950 lin=-1.5401 local=0.0000
+[10] した画、上手クイカなかった。 score=-1.56746 rnn=-41.3128 lin=-1.5675 local=0.0000
+[11] したが、うまクイカ無かった。 score=-1.61927 rnn=-49.0637 lin=-1.6193 local=0.0000
+[12] したが、上手クイカ無かった。 score=-1.64186 rnn=-45.6460 lin=-1.6419 local=0.0000
+[13] した画、うまくいかなかった。 score=-1.74237 rnn=-35.0632 lin=-1.7424 local=0.0000
+[14] した画、うまクイカ亡かった。 score=-1.78793 rnn=-50.5759 lin=-1.7879 local=0.0000
+[15] した画、上手クイカ亡かった。 score=-1.81527 rnn=-49.4857 lin=-1.8153 local=0.0000
+[16] した画、うまくいか無かった。 score=-1.98506 rnn=-38.9655 lin=-1.9851 local=0.0000
+[17] し他が、上手クイカなかった。 score=-2.07875 rnn=-45.5102 lin=-2.0787 local=0.0000
+[18] し他が、うまクイカなかった。 score=-2.14585 rnn=-50.3984 lin=-2.1459 local=0.0000
+[19] した画、うまクイカ無かった。 score=-2.27782 rnn=-49.4426 lin=-2.2778 local=0.0000
+[20] した画、上手クイカ無かった。 score=-2.30041 rnn=-46.3810 lin=-2.3004 local=0.0000
+[21] し他が、上手クイカ亡かった。 score=-2.32655 rnn=-53.6313 lin=-2.3266 local=0.0000
+[22] し他が、うまクイカ亡かった。 score=-2.39365 rnn=-56.1543 lin=-2.3937 local=0.0000
+[23] し他が、上手クイカ無かった。 score=-2.81169 rnn=-50.8829 lin=-2.8117 local=0.0000
+[24] し他が、うまクイカ無かった。 score=-2.88354 rnn=-54.8513 lin=-2.8835 local=0.0000
+[25] したが、う間クイカなかった。 score=-3.18233 rnn=-50.0896 lin=-3.1823 local=0.0000
+[26] したが、う真クイカなかった。 score=-3.39118 rnn=-50.3926 lin=-3.3912 local=0.0000
+[27] したが、う真クイカ亡かった。 score=-3.63898 rnn=-56.8990 lin=-3.6390 local=0.0000
+[28] した画、う間クイカなかった。 score=-3.84088 rnn=-50.9601 lin=-3.8409 local=0.0000
+[29] したが、う間クイカ無かった。 score=-3.92002 rnn=-54.9485 lin=-3.9200 local=0.0000
+[30] した画、う真クイカなかった。 score=-4.04973 rnn=-51.0219 lin=-4.0497 local=0.0000
+[31] したが、う真クイカ無かった。 score=-4.21203 rnn=-55.2946 lin=-4.2120 local=0.0000
+[32] した画、う真クイカ亡かった。 score=-4.29753 rnn=-57.1315 lin=-4.2975 local=0.0000
+[33] し他が、う間クイカなかった。 score=-4.53021 rnn=-54.2793 lin=-4.5302 local=0.0000
+[34] した画、う間クイカ無かった。 score=-4.57857 rnn=-55.7377 lin=-4.5786 local=0.0000
+[35] し他が、う真クイカなかった。 score=-4.72160 rnn=-54.9825 lin=-4.7216 local=0.0000
+[36] した画、う真クイカ無かった。 score=-4.87059 rnn=-55.8633 lin=-4.8706 local=0.0000
+[37] し他が、う真クイカ亡かった。 score=-4.96940 rnn=-61.3341 lin=-4.9694 local=0.0000
+[38] し他が、う間クイカ無かった。 score=-5.26789 rnn=-59.2036 lin=-5.2679 local=0.0000
+[39] し他が、う真クイカ無かった。 score=-5.54246 rnn=-59.9477 lin=-5.5425 local=0.0000
+gold present: yes
+
+
+=== chain for したが、うまくいか無かった。 ===
+score=-1.32651 local=0.0000
+  0: id=321 surface=し pos=9 conjType=0 conjForm=0 verdict=legit licences=0 hostRow=4294967295
+  1: id=78162 surface=たが pos=6 conjType=0 conjForm=0 verdict=legit licences=0 hostRow=4294967295
+  2: id=611268 surface=、 pos=1 conjType=0 conjForm=0 verdict=legit licences=0 hostRow=4294967295
+  3: id=160821 surface=うまく pos=3 conjType=18 conjForm=7 verdict=legit licences=0 hostRow=4294967295
+  4: id=14131 surface=いか pos=8 conjType=0 conjForm=0 verdict=legit licences=0 hostRow=4294967295
+  5: id=1288630 surface=無かった pos=14 conjType=18 conjForm=8 verdict=legit licences=0 hostRow=4294967295
+  6: id=945691 surface=。 pos=1 conjType=0 conjForm=0 verdict=legit licences=0 hostRow=4294967295
+
+=== chain for したが、うまくいかなかった。 ===
+score=-1.08382 local=0.0000
+  0: id=321 surface=し pos=9 conjType=0 conjForm=0 verdict=legit licences=0 hostRow=4294967295
+  1: id=78162 surface=たが pos=6 conjType=0 conjForm=0 verdict=legit licences=0 hostRow=4294967295
+  2: id=611268 surface=、 pos=1 conjType=0 conjForm=0 verdict=legit licences=0 hostRow=4294967295
+  3: id=160821 surface=うまく pos=3 conjType=18 conjForm=7 verdict=legit licences=0 hostRow=4294967295
+  4: id=14131 surface=いか pos=8 conjType=0 conjForm=0 verdict=legit licences=0 hostRow=4294967295
+  5: id=96790 surface=なかった pos=3 conjType=18 conjForm=8 verdict=legit licences=0 hostRow=4294967295
+  6: id=945691 surface=。 pos=1 conjType=0 conjForm=0 verdict=legit licences=0 hostRow=4294967295
