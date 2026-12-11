@@ -175,11 +175,23 @@ Transition edge(MorphemeId morpheme, uint64_t next, float penalty = 0.0f) {
 
 ConversionOptions oracleOptions(size_t nbest) {
   ConversionOptions options;
+  options.rnn_weight = 1.0f;
   options.nbest = nbest;
   return options;
 }
 
 }  // namespace
+
+// Unit 20 (IMPLPLAN-20 §1): the decoder cases pin the fixed op order with
+// literal arithmetic under the historical alpha = 1.0 weighting, so they set
+// weights explicitly instead of relying on the production defaults (now the
+// measured C-stock mixture).
+ConversionOptions unitAlphaOptions() {
+  ConversionOptions options;
+  options.rnn_weight = 1.0f;
+  options.linear_weight = 0.0f;
+  return options;
+}
 
 TEST_CASE("Unit9 case 1: empty input yields exactly one empty candidate",
           "[decoder]") {
@@ -196,7 +208,7 @@ TEST_CASE("Unit9 case 1: empty input yields exactly one empty candidate",
 
   const BeamDecoder decoder(scorer, surfaces);
   const std::vector<Candidate> result =
-      decoder.decode(constraint, ConversionOptions{});
+      decoder.decode(constraint, unitAlphaOptions());
 
   REQUIRE(result.size() == 1);
   CHECK(result[0].surface.empty());
@@ -233,7 +245,7 @@ TEST_CASE("Unit9 case 2: single chain scores and reconstructs backpointers",
 
   const BeamDecoder decoder(scorer, surfaces);
   const std::vector<Candidate> result =
-      decoder.decode(constraint, ConversionOptions{});
+      decoder.decode(constraint, unitAlphaOptions());
 
   REQUIRE(result.size() == 1);
   CHECK(result[0].morphemes == std::vector<MorphemeId>{m1, m2, m3});
@@ -267,7 +279,7 @@ TEST_CASE("Unit9 case 3: branch competition ranks by total score",
 
   const BeamDecoder decoder(scorer, surfaces);
   const std::vector<Candidate> result =
-      decoder.decode(constraint, ConversionOptions{});
+      decoder.decode(constraint, unitAlphaOptions());
 
   REQUIRE(result.size() == 2);
   CHECK(result[0].morphemes == std::vector<MorphemeId>{mB});
@@ -304,6 +316,7 @@ TEST_CASE("Unit9 case 4: width-1 pruning exposes the beam trap", "[decoder]") {
   const BeamDecoder decoder(scorer, surfaces);
 
   ConversionOptions narrow;
+  narrow.rnn_weight = 1.0f;
   narrow.beam_width = 1;
   narrow.nbest = 1;
   const std::vector<Candidate> narrowResult =
@@ -315,6 +328,7 @@ TEST_CASE("Unit9 case 4: width-1 pruning exposes the beam trap", "[decoder]") {
   CHECK(narrowResult[0].score == ((0.0f + 1.0f * 5.0f) + 1.0f * 0.2f));
 
   ConversionOptions wide;
+  wide.rnn_weight = 1.0f;
   wide.beam_width = 8;
   const std::vector<Candidate> wideResult = decoder.decode(constraint, wide);
 
@@ -351,7 +365,7 @@ TEST_CASE("Unit9 case 5: identical surfaces keep the best sequence",
 
   const BeamDecoder decoder(scorer, surfaces);
   const std::vector<Candidate> result =
-      decoder.decode(constraint, ConversionOptions{});
+      decoder.decode(constraint, unitAlphaOptions());
 
   REQUIRE(result.size() == 1);
   CHECK(result[0].surface == "かく");
@@ -384,6 +398,7 @@ TEST_CASE("Unit9 case 6: widening on a starved nbest recovers a unique surface",
   const BeamDecoder decoder(scorer, surfaces);
 
   ConversionOptions options;
+  options.rnn_weight = 1.0f;
   options.beam_width = 2;
   options.nbest = 2;
   const std::vector<Candidate> result = decoder.decode(constraint, options);
@@ -419,7 +434,7 @@ TEST_CASE("Unit9 case 7: equal totals fall back to the morpheme-chain tie-break"
 
   const BeamDecoder decoder(scorer, surfaces);
   const std::vector<Candidate> result =
-      decoder.decode(constraint, ConversionOptions{});
+      decoder.decode(constraint, unitAlphaOptions());
 
   REQUIRE(result.size() == 2);
   CHECK(result[0].morphemes == std::vector<MorphemeId>{mA});
@@ -455,6 +470,7 @@ TEST_CASE("Unit9 case 8: rnn_weight scales every RNN contribution",
   const BeamDecoder decoder(scorer, surfaces);
 
   ConversionOptions options;
+  options.rnn_weight = 1.0f;
   options.rnn_weight = 3.0f;
   const std::vector<Candidate> result = decoder.decode(constraint, options);
 
@@ -489,7 +505,7 @@ TEST_CASE("Unit9 case 9: transition penalty is subtracted in op order",
 
   const BeamDecoder decoder(scorer, surfaces);
   const std::vector<Candidate> result =
-      decoder.decode(constraint, ConversionOptions{});
+      decoder.decode(constraint, unitAlphaOptions());
 
   REQUIRE(result.size() == 1);
   CHECK(result[0].score == ((((0.0f + 1.0f * 1.5f) + 1.0f * (-0.25f)) -
@@ -524,7 +540,7 @@ TEST_CASE("Unit9 case 10: long chain reconstructs surface and morphemes",
 
   const BeamDecoder decoder(scorer, surfaces);
   const std::vector<Candidate> result =
-      decoder.decode(constraint, ConversionOptions{});
+      decoder.decode(constraint, unitAlphaOptions());
 
   const float expectedRnn =
       ((((0.1f + 0.1f) + 0.1f) + 0.1f) + 0.1f) + 0.1f;
@@ -550,7 +566,7 @@ TEST_CASE("Unit9 case 11: no reachable completion yields no candidates",
 
   const BeamDecoder decoder(scorer, surfaces);
   const std::vector<Candidate> result =
-      decoder.decode(constraint, ConversionOptions{});
+      decoder.decode(constraint, unitAlphaOptions());
 
   CHECK(result.empty());
 }
@@ -600,6 +616,7 @@ TEST_CASE("Unit9 case 12: wide beam equals the exhaustive reference",
   const BeamDecoder decoder(scorer, surfaces);
 
   ConversionOptions options;
+  options.rnn_weight = 1.0f;
   options.beam_width = 512;
   options.nbest = 10;
   const std::vector<Candidate> beamResult = decoder.decode(constraint, options);
@@ -664,6 +681,7 @@ TEST_CASE("Unit9 case 13: pruned results stay valid against the exhaustive map",
   const BeamDecoder decoder(scorer, surfaces);
 
   ConversionOptions options;
+  options.rnn_weight = 1.0f;
   options.beam_width = 2;
   options.nbest = 10;
   const std::vector<Candidate> result = decoder.decode(constraint, options);
@@ -765,6 +783,7 @@ TEST_CASE("Unit11 case D-C15: local score accumulates and gamma scales the "
   const BeamDecoder decoder(scorer, surfaces);
 
   ConversionOptions options;
+  options.rnn_weight = 1.0f;
   options.local_weight = 2.0f;
   const std::vector<Candidate> result = decoder.decode(constraint, options);
 
@@ -809,6 +828,7 @@ TEST_CASE("Unit11 case D-C16: gamma zero removes local from the total",
   const BeamDecoder decoder(scorer, surfaces);
 
   ConversionOptions options;
+  options.rnn_weight = 1.0f;
   options.local_weight = 0.0f;
   const std::vector<Candidate> result = decoder.decode(constraint, options);
 
@@ -847,6 +867,7 @@ TEST_CASE("Unit12 case D-C17: the decoder scores through one batch call",
   constraint.transitions[2] = {edge(m3, 3)};
 
   ConversionOptions options;
+  options.rnn_weight = 1.0f;
   options.nbest = 1;
 
   const BeamDecoder decoder(scorer, surfaces);
@@ -892,7 +913,7 @@ TEST_CASE("Unit12 case D-C18: a scorer without stepBatch uses the default "
 
   const BeamDecoder decoder(scorer, surfaces);
   const std::vector<Candidate> result =
-      decoder.decode(constraint, ConversionOptions{});
+      decoder.decode(constraint, unitAlphaOptions());
 
   REQUIRE(result.size() == 1);
   CHECK(result[0].morphemes == std::vector<MorphemeId>{m1, m2, m3});
@@ -926,6 +947,7 @@ TEST_CASE("Unit12 case D-C19: widening stops when the unique count cannot "
   constraint.transitions[1] = {edge(mEnd, 2)};
 
   ConversionOptions options;
+  options.rnn_weight = 1.0f;
   options.beam_width = 1;
   options.nbest = 2;
 
@@ -965,6 +987,7 @@ TEST_CASE("Unit12 case D-C20: a satisfying widen keeps growing to nbest",
   constraint.transitions[1] = {edge(mEnd, 2)};
 
   ConversionOptions options;
+  options.rnn_weight = 1.0f;
   options.beam_width = 1;
   options.nbest = 2;
 

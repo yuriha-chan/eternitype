@@ -29,13 +29,17 @@
 
 namespace eternitype {
 
+// The shipped model's own RNN weight (jumandic.conf.in --feature-weight-rnn),
+// adopted as the engine default per the §18 measurement (IMPLPLAN-20 §1).
+inline constexpr float kStockRnnWeight = 0.0176f;
+
 // §13 conversion options. beam_width >= 1, nbest >= 0 are preconditions.
 struct ConversionOptions {
   size_t beam_width = 64;
   size_t nbest = 10;
-  float rnn_weight = 1.0f;     // alpha
-  float linear_weight = 0.0f;  // beta  (Phase 5 wires the linear scorer)
-  float local_weight = 1.0f;   // gamma (S_local ~ 0 in the MVP, design §3)
+  float rnn_weight = kStockRnnWeight;  // alpha (IMPLPLAN-20: measured best)
+  float linear_weight = 1.0f;          // beta  (IMPLPLAN-20: measured best)
+  float local_weight = 1.0f;   // gamma (S_local: unknown/stem penalties)
 };
 
 // §13 one conversion result.

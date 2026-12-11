@@ -151,8 +151,8 @@ TEST_CASE("Unit14 case 2: defaults apply with only model and input", "[cli]") {
   CHECK(args.model_path == "M");
   CHECK(args.options.beam_width == 64u);
   CHECK(args.options.nbest == 10u);
-  CHECK(args.options.rnn_weight == 1.0f);
-  CHECK(args.options.linear_weight == 0.0f);
+  CHECK(args.options.rnn_weight == jime::kStockRnnWeight);
+  CHECK(args.options.linear_weight == 1.0f);
   CHECK(args.options.local_weight == 1.0f);
   CHECK(args.unknown_penalty == 3.0f);
   CHECK(args.cache_path.empty());

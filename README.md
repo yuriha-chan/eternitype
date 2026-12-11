@@ -70,8 +70,8 @@ eternitype --model PATH [--beam N] [--nbest N] [--json]
 | `--json` | off | output scores too; single-shot = pretty JSON, stdin mode = one JSON object per line (JSONL) |
 | `--cache PATH` | memory-only | persist the reading index across runs |
 | `--unknown-penalty F` | 3.0 | score penalty per unknown (input-fragment) morpheme |
-| `--rnn-weight F` | 1.0 | α — RNN LM weight |
-| `--linear-weight F` | 0.0 | β — linear model weight (scorer not yet implemented; reserved for Phase 5) |
+| `--rnn-weight F` | 0.0176 | α — RNN LM weight (the model's own calibration; the measured-best default) |
+| `--linear-weight F` | 1.0 | β — linear model weight (post-generation re-rank; `--linear-weight 0` skips it) |
 | `--local-weight F` | 1.0 | γ — local-score weight (the unknown penalty term) |
 | *positional* | — | single-shot input; if absent, read lines from stdin (one conversion per line, model loaded once) |
 

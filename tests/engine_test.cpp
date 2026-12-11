@@ -458,13 +458,18 @@ TEST_CASE("Unit16 case E-Q2: a dictionary stem candidate carries the stem "
   }
 }
 
-TEST_CASE("Unit17 case E-C18: beta 0 is the untouched A configuration",
+// Unit 20 (IMPLPLAN-20 §1): the production defaults are now the measured
+// C-stock mixture; the "A configuration" (alpha 1, beta 0) stays reachable and
+// beta 0 still skips the re-rank entirely.
+TEST_CASE("Unit17 case E-C18: beta 0 skips the re-rank; defaults are C-stock",
           "[engine]") {
   const SharedFixture& fx = shared();
   REQUIRE(fx.loaded);
 
   const jime::ConversionEngine& eng = fx.engine();
   const jime::ConversionOptions defaultOptions;
+  const jime::ConversionOptions explicitCStock{64, 10, jime::kStockRnnWeight,
+                                               1.0f, 1.0f};
   const jime::ConversionOptions explicitBetaZero{64, 10, 1.0f, 0.0f, 1.0f};
 
   const char* inputs[] = {"きょうはいしゃにいく", "はし"};
@@ -472,17 +477,20 @@ TEST_CASE("Unit17 case E-C18: beta 0 is the untouched A configuration",
     INFO("input " << input);
     const std::vector<jime::Candidate> defaults =
         eng.convert(input, defaultOptions);
+    const std::vector<jime::Candidate> cStock =
+        eng.convert(input, explicitCStock);
     const std::vector<jime::Candidate> explicitZero =
         eng.convert(input, explicitBetaZero);
 
     REQUIRE(!defaults.empty());
-    for (const jime::Candidate& c : defaults) {
-      CHECK(c.linear_score == 0.0f);
-    }
+    REQUIRE(!explicitZero.empty());
+    // The defaults are the C-stock mixture (IMPLPLAN-20 §1).
+    checkSameCandidates(defaults, cStock);
+    // beta 0 leaves the linear term out of score and out of the fields.
     for (const jime::Candidate& c : explicitZero) {
       CHECK(c.linear_score == 0.0f);
+      CHECK(c.score == expectedScore(c, explicitBetaZero));
     }
-    checkSameCandidates(explicitZero, defaults);
   }
 }
 
