@@ -1006,3 +1006,130 @@ TEST_CASE("Unit12 case D-C20: a satisfying widen keeps growing to nbest",
   CHECK(result[1].score == ((0.0f + 1.0f * 0.5f) + 1.0f * 0.2f));
   CHECK(constraint.expandCalls == constraint.inputLength() * 2);
 }
+
+// Unit 20 (IMPLPLAN-20 §2): per-position diversity caps. Observables are the
+// completed candidate lists only — no decoder internals are inspected.
+
+TEST_CASE("Unit20 case D-C21: exact-surface cap keeps a rival surface alive",
+          "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+  FakeConstraint constraint;
+  constraint.length = 2;
+  constraint.acceptValue = 2;
+
+  std::vector<Transition> first;
+  // Thirty same-surface chains: with a bounded beam of any width up to the
+  // widen cap, they alone fill every slot and widen-stop ends the search with
+  // a single candidate — the defect this cap addresses.
+  for (int i = 0; i < 30; ++i) {
+    const MorphemeId m = static_cast<MorphemeId>(200 + i);
+    scorer.stepScore[m] = 30.0f - static_cast<float>(i);
+    surfaces.byId[m] = "同";
+    first.push_back(edge(m, 1));
+  }
+  const MorphemeId other = 210;
+  scorer.stepScore[other] = 0.0f;
+  surfaces.byId[other] = "別";
+  first.push_back(edge(other, 1));
+  const MorphemeId end = 211;
+  scorer.stepScore[end] = 0.0f;
+  surfaces.byId[end] = "末";
+  constraint.transitions[0] = first;
+  constraint.transitions[1] = {edge(end, 2)};
+
+  const BeamDecoder decoder(scorer, surfaces);
+  ConversionOptions options = unitAlphaOptions();
+  options.beam_width = 3;
+  options.nbest = 2;
+  const std::vector<Candidate> result = decoder.decode(constraint, options);
+
+  // Without the cap every width keeps only 同 chains and the widen-stop
+  // returns one candidate; the exact-surface cap (kSurfaceDiversityCap = 2)
+  // leaves one slot for 別.
+  REQUIRE(result.size() == 2);
+  CHECK(result[0].surface == "同末");
+  CHECK(result[1].surface == "別末");
+}
+
+TEST_CASE("Unit20 case D-C22: segmentation cap admits a rival segmentation",
+          "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+  FakeConstraint constraint;
+  constraint.length = 3;
+  constraint.acceptValue = 3;
+
+  // Segmentation A: a0..a8 (one codepoint each) then s then f.
+  std::vector<Transition> first;
+  for (int i = 0; i < 9; ++i) {
+    const MorphemeId m = static_cast<MorphemeId>(300 + i);
+    scorer.stepScore[m] = 9.0f - static_cast<float>(i);
+    surfaces.byId[m] = "a" + std::to_string(i);
+    first.push_back(edge(m, 1));
+  }
+  // Segmentation B jumps straight to position 2 (two codepoints, surface b).
+  const MorphemeId b = 320;
+  scorer.stepScore[b] = 0.5f;
+  surfaces.byId[b] = "b";
+  first.push_back(edge(b, 2));
+  constraint.transitions[0] = first;
+
+  const MorphemeId s = 321;
+  scorer.stepScore[s] = 0.0f;
+  surfaces.byId[s] = "s";
+  constraint.transitions[1] = {edge(s, 2)};
+
+  const MorphemeId f = 322;
+  scorer.stepScore[f] = 0.0f;
+  surfaces.byId[f] = "f";
+  constraint.transitions[2] = {edge(f, 3)};
+
+  const BeamDecoder decoder(scorer, surfaces);
+  ConversionOptions options = unitAlphaOptions();
+  options.beam_width = 9;
+  // nbest == beam width so a satisfying run never widens: at this size the
+  // only observable difference is whether b's chain survived position 2.
+  options.nbest = 9;
+  const std::vector<Candidate> result = decoder.decode(constraint, options);
+
+  // At position 2, nine equal-segmentation chains would fill the beam and
+  // evict b; the segmentation cap (kSegmentationDiversityCap = 8) keeps b.
+  REQUIRE(result.size() == 9);
+  CHECK(result[0].surface == "a0sf");
+  CHECK(result[8].surface == "bf");
+}
+
+TEST_CASE("Unit20 case D-C23: caps do not disturb a diversity-rich universe",
+          "[decoder]") {
+  FakeScorer scorer;
+  FakeSurfaces surfaces;
+  FakeConstraint constraint;
+  constraint.length = 2;
+  constraint.acceptValue = 2;
+
+  std::vector<Transition> first;
+  const MorphemeId ids[] = {400, 401, 402};
+  const char* texts[] = {"甲", "乙", "丙"};
+  const float scores[] = {1.0f, 2.0f, 3.0f};
+  for (int i = 0; i < 3; ++i) {
+    scorer.stepScore[ids[i]] = scores[i];
+    surfaces.byId[ids[i]] = texts[i];
+    first.push_back(edge(ids[i], 1));
+  }
+  const MorphemeId end = 410;
+  scorer.stepScore[end] = 0.0f;
+  surfaces.byId[end] = "尾";
+  constraint.transitions[0] = first;
+  constraint.transitions[1] = {edge(end, 2)};
+
+  const BeamDecoder decoder(scorer, surfaces);
+  ConversionOptions options = unitAlphaOptions();
+  options.beam_width = 8;
+  const std::vector<Candidate> result = decoder.decode(constraint, options);
+
+  REQUIRE(result.size() == 3);
+  CHECK(result[0].surface == "丙尾");
+  CHECK(result[1].surface == "乙尾");
+  CHECK(result[2].surface == "甲尾");
+}

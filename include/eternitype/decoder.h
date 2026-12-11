@@ -42,6 +42,13 @@ struct ConversionOptions {
   float local_weight = 1.0f;   // gamma (S_local: unknown/stem penalties)
 };
 
+// Unit 20 (IMPLPLAN-20 §2): per-position diversity caps. At most this many
+// surviving hypotheses may share one exact surface prefix, and at most this
+// many may share one reading segmentation (cumulative boundary sequence).
+// The caps are policy, not identity: completion still dedupes real surfaces.
+inline constexpr size_t kSurfaceDiversityCap = 2;
+inline constexpr size_t kSegmentationDiversityCap = 8;
+
 // §13 one conversion result.
 struct Candidate {
   std::string surface;                // concatenated morpheme surfaces

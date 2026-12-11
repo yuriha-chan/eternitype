@@ -176,3 +176,46 @@ coverage ceiling, not ranking failures. Input 2's gold appears only at beam 256
 recorded: none of the seven inputs is ≤10 cp, so the 50 ms short-sentence
 target is not exercised; at default settings the starved-input widen path puts
 inputs 4/5 over the 200 ms long-sentence target.
+
+## Unit 20 — measured defaults + beam diversity (IMPLPLAN-20) — COMPLETE 2026-12-11
+
+User decisions (question tool, 2026-12-11): engine/CLI defaults = C-stock
+(alpha 0.0176, beta 1.0, gamma 1.0); beam diversity = BOTH caps (exact-surface
+and reading-segmentation).
+
+Stage A (commit 8b4bc25): ConversionOptions defaults now use the named
+constant kStockRnnWeight (the model's own --feature-weight-rnn). RED observed
+in the CLI default case (1.0 vs 0.0176, 0.0 vs 1.0); decoder cases now set
+alpha explicitly so their literal arithmetic stays independent of the
+production defaults; E-C18 rescoped to "beta 0 skips the re-rank; defaults are
+C-stock"; README flag table updated. Full ctest 14/14.
+
+Stage B: per-position survivor selection in src/decoder/beam_decoder.cpp.
+Hypotheses carry two FNV-1a rollups (surface prefix, boundary sequence);
+the incoming pool for a position is sorted best-first and accepted greedily
+under kSurfaceDiversityCap = 2 and kSegmentationDiversityCap = 8, then the
+remaining slots are filled best-first (the caps never shrink the beam). The
+fill pass is load-bearing: it keeps the §17.3 large-width exhaustive
+equivalence intact (12 same-segmentation distinct-surface chains at width 512
+must all survive). Tie-break is unchanged (total DESC, id ASC).
+
+- RED: D-C21 (surface cap) and D-C22 (segmentation cap) written as public-API
+  observables; both must fail against the bounded-heap decoder. First drafts
+  were rescued by widen-on-starvation (D-C21) and by nbest > width (D-C22) —
+  the final universes make the rival survive only because of the cap: 30
+  same-surface chains vs one rival at width 3/nbest 2, and nine
+  same-segmentation chains vs one rival at width 9/nbest 9.
+- GREEN: one runSearch rewrite; an existing §17.3 case (Unit9 case 12, beam
+  512 vs exhaustive) initially failed under unconditional caps — fixed by the
+  fill pass, which is the design correction recorded above.
+- D-C23 (diversity-rich universe unaffected) stays green before and after.
+- REFACTOR (lead): `drain`/`finalPool` renamed to `survivors`/`finalSurvivors`
+  (the old name described the removed heap); no other structural change.
+
+Observed after Stage B at defaults (beam 64, no flags):
+- くけいせんたくりょういき -> 矩形選択領域 (gold, rank 1)
+- いるかがおよぐきれいなうみ -> ten candidates now, gold イルカが泳ぐきれいな海
+  present (rank 10); top-1 is still イルカが泳ぐ切れいなう味 (probe_beam's
+  saturation defect), and the linear term scores every fragmented variant
+  ABOVE the gold suffix (lin -0.71 vs -3.08), so the ordering problem is
+  scoring, not beam occupancy — registered as C-5 for the next unit.

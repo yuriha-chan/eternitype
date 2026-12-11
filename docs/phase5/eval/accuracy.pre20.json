@@ -1,0 +1,3435 @@
+{
+  "schema": "eternitype.eval.accuracy.v1",
+  "generated_at": "2026-12-10T23:37:19Z",
+  "binary": "build/eternitype/eternitype",
+  "model": "third_party/jumanpp/model/jumandic.jppmdl",
+  "data": {
+    "input": "docs/example/input",
+    "gold": "docs/example/gold",
+    "sentences": 7,
+    "gold_complete": true,
+    "accepted_variants": 11
+  },
+  "beams": [
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "nbest": 10,
+  "oracle_nbest": 1000,
+  "configs": [
+    {
+      "id": "A",
+      "rnn_weight": 1.0,
+      "linear_weight": 0.0,
+      "local_weight": 1.0
+    },
+    {
+      "id": "B",
+      "rnn_weight": 0.0,
+      "linear_weight": 1.0,
+      "local_weight": 1.0
+    },
+    {
+      "id": "C",
+      "rnn_weight": 1.0,
+      "linear_weight": 1.0,
+      "local_weight": 1.0
+    },
+    {
+      "id": "C-stock",
+      "rnn_weight": 0.0176,
+      "linear_weight": 1.0,
+      "local_weight": 1.0
+    }
+  ],
+  "rows": [
+    {
+      "config": "A",
+      "beam": 8,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.0,
+      "top5": 0.428571,
+      "top10": 0.428571,
+      "oracle": 0.428571,
+      "cer_mean": 0.328927,
+      "constraint_violations": 0,
+      "ranking_failures": 3,
+      "same_seg_errors": 1,
+      "diff_seg_errors": 2,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 5,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.3333333333333333,
+          "top1_surface": "く系選択領域",
+          "segmentation": "proxy-diff"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 1,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.2727272727272727,
+          "top1_surface": "イルカが泳ぐ着れいなう見",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 8,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.375,
+          "top1_surface": "京あいな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "りりしい表情で更新する義状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.42857142857142855,
+          "top1_surface": "修文を子とするために開かれた浅はかな種くが書い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 9,
+          "rank": 4,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.25,
+          "top1_surface": "ごちゃごちゃうるさいオヤジ",
+          "segmentation": "proxy-same"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 3,
+          "rank": 3,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.14285714285714285,
+          "top1_surface": "舌が、うまくいかなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    },
+    {
+      "config": "A",
+      "beam": 16,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.0,
+      "top5": 0.428571,
+      "top10": 0.428571,
+      "oracle": 0.428571,
+      "cer_mean": 0.328927,
+      "constraint_violations": 0,
+      "ranking_failures": 3,
+      "same_seg_errors": 1,
+      "diff_seg_errors": 2,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 5,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.3333333333333333,
+          "top1_surface": "く系選択領域",
+          "segmentation": "proxy-diff"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 1,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.2727272727272727,
+          "top1_surface": "イルカが泳ぐ着れいなう見",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.375,
+          "top1_surface": "京あいな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "りりしい表情で更新する義状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.42857142857142855,
+          "top1_surface": "修文を子とするために開かれた浅はかな種くが書い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 9,
+          "rank": 4,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.25,
+          "top1_surface": "ごちゃごちゃうるさいオヤジ",
+          "segmentation": "proxy-same"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 3,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.14285714285714285,
+          "top1_surface": "舌が、うまくいかなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    },
+    {
+      "config": "A",
+      "beam": 32,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.0,
+      "top5": 0.428571,
+      "top10": 0.428571,
+      "oracle": 0.428571,
+      "cer_mean": 0.33573,
+      "constraint_violations": 0,
+      "ranking_failures": 3,
+      "same_seg_errors": 1,
+      "diff_seg_errors": 2,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 5,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.3333333333333333,
+          "top1_surface": "く系選択領域",
+          "segmentation": "proxy-diff"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 1,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.2727272727272727,
+          "top1_surface": "イルカが泳ぐ着れいなう見",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.375,
+          "top1_surface": "京あいな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "りりしい表情で更新する義状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.47619047619047616,
+          "top1_surface": "秋分を子とするために開かれた朝は夏な宿が買い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 9,
+          "rank": 4,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.25,
+          "top1_surface": "ごちゃごちゃうるさいオヤジ",
+          "segmentation": "proxy-same"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 3,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.14285714285714285,
+          "top1_surface": "舌が、うまくいかなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    },
+    {
+      "config": "A",
+      "beam": 64,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.0,
+      "top5": 0.428571,
+      "top10": 0.428571,
+      "oracle": 0.428571,
+      "cer_mean": 0.33573,
+      "constraint_violations": 0,
+      "ranking_failures": 3,
+      "same_seg_errors": 1,
+      "diff_seg_errors": 2,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 5,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.3333333333333333,
+          "top1_surface": "く系選択領域",
+          "segmentation": "proxy-diff"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 1,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.2727272727272727,
+          "top1_surface": "イルカが泳ぐ着れいなう見",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.375,
+          "top1_surface": "京あいな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "りりしい表情で更新する義状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.47619047619047616,
+          "top1_surface": "週分を子とするために開かれた朝は夏な宿が買い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 4,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.25,
+          "top1_surface": "ごちゃごちゃうるさいオヤジ",
+          "segmentation": "proxy-same"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 3,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.14285714285714285,
+          "top1_surface": "舌が、うまくいかなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    },
+    {
+      "config": "A",
+      "beam": 128,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.0,
+      "top5": 0.428571,
+      "top10": 0.428571,
+      "oracle": 0.428571,
+      "cer_mean": 0.328927,
+      "constraint_violations": 0,
+      "ranking_failures": 3,
+      "same_seg_errors": 1,
+      "diff_seg_errors": 2,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 5,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.3333333333333333,
+          "top1_surface": "く系選択領域",
+          "segmentation": "proxy-diff"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 1,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.2727272727272727,
+          "top1_surface": "イルカが泳ぐ着れいなう見",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.375,
+          "top1_surface": "京あいな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "りりしい表情で更新する義状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.42857142857142855,
+          "top1_surface": "修文を子とするために開かれた浅はかな種くが書い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 4,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.25,
+          "top1_surface": "ごちゃごちゃうるさいオヤジ",
+          "segmentation": "proxy-same"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 3,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.14285714285714285,
+          "top1_surface": "舌が、うまくいかなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    },
+    {
+      "config": "A",
+      "beam": 256,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.142857,
+      "top5": 0.571429,
+      "top10": 0.571429,
+      "oracle": 0.571429,
+      "cer_mean": 0.289966,
+      "constraint_violations": 0,
+      "ranking_failures": 3,
+      "same_seg_errors": 1,
+      "diff_seg_errors": 2,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 5,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.3333333333333333,
+          "top1_surface": "く系選択領域",
+          "segmentation": "proxy-diff"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "イルカが泳ぐきれいな海",
+          "segmentation": "hit"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.375,
+          "top1_surface": "京あいな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "りりしい表情で更新する義状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.42857142857142855,
+          "top1_surface": "修文を子とするために開かれた浅はかな種くが書い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 4,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.25,
+          "top1_surface": "ごちゃごちゃうるさいオヤジ",
+          "segmentation": "proxy-same"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 3,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.14285714285714285,
+          "top1_surface": "舌が、うまくいかなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    },
+    {
+      "config": "B",
+      "beam": 8,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "oracle": 0.0,
+      "cer_mean": 0.990801,
+      "constraint_violations": 0,
+      "ranking_failures": 0,
+      "same_seg_errors": 0,
+      "diff_seg_errors": 0,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 1.6666666666666667,
+          "top1_surface": "苦ケイせんたくりょう域",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.7272727272727273,
+          "top1_surface": "いる嗅がおよぐ奇れいな宇美",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 1.375,
+          "top1_surface": "キョウアイナタニ真野聚落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 1.2857142857142858,
+          "top1_surface": "利李詩いひょうじょ腕こうしんスルギ状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.9047619047619048,
+          "top1_surface": "腫宇文を琴刷るタメにひら狩れたあさ墓な竪狗ガカイ",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.3333333333333333,
+          "top1_surface": "呉ちゃゴチャうるさい親父",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.6428571428571429,
+          "top1_surface": "詞タガ、宇摩クイカ亡かった。",
+          "segmentation": "no-oracle"
+        }
+      ]
+    },
+    {
+      "config": "B",
+      "beam": 16,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "oracle": 0.0,
+      "cer_mean": 0.990801,
+      "constraint_violations": 0,
+      "ranking_failures": 0,
+      "same_seg_errors": 0,
+      "diff_seg_errors": 0,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 1.6666666666666667,
+          "top1_surface": "苦ケイせんたくりょう域",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.7272727272727273,
+          "top1_surface": "いる嗅がおよぐ奇れいな宇美",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 1.375,
+          "top1_surface": "キョウアイナタニ真野聚落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 1.2857142857142858,
+          "top1_surface": "利李詩いひょうじょ腕こうしんスルギ状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.9047619047619048,
+          "top1_surface": "腫宇文を琴刷るタメにひら狩れたあさ墓な竪狗ガカイ",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.3333333333333333,
+          "top1_surface": "呉ちゃゴチャうるさい親父",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.6428571428571429,
+          "top1_surface": "詞タガ、宇摩クイカ亡かった。",
+          "segmentation": "no-oracle"
+        }
+      ]
+    },
+    {
+      "config": "B",
+      "beam": 32,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "oracle": 0.0,
+      "cer_mean": 0.8641,
+      "constraint_violations": 0,
+      "ranking_failures": 0,
+      "same_seg_errors": 0,
+      "diff_seg_errors": 0,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 1.5,
+          "top1_surface": "区けい洗たくりょう域",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.7272727272727273,
+          "top1_surface": "いる嗅がおよぐ奇れいな宇美",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 1.0,
+          "top1_surface": "羌愛菜タニ真野聚落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 1.0,
+          "top1_surface": "李利子意表じょうでこう進スルギ状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.7619047619047619,
+          "top1_surface": "酒宇文をコトするタメに平かれたあさ墓な竪狗ガカイ",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.4166666666666667,
+          "top1_surface": "ご茶ゴチャうるさい親父",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.6428571428571429,
+          "top1_surface": "詞タガ、宇摩クイカ亡かった。",
+          "segmentation": "no-oracle"
+        }
+      ]
+    },
+    {
+      "config": "B",
+      "beam": 64,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "oracle": 0.0,
+      "cer_mean": 0.686905,
+      "constraint_violations": 0,
+      "ranking_failures": 0,
+      "same_seg_errors": 0,
+      "diff_seg_errors": 0,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.16666666666666666,
+          "top1_surface": "く形選択領域",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.6,
+          "top1_surface": "いる加賀泳ぐ綺麗な宇美",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 1.375,
+          "top1_surface": "きょうアイナタニ真野聚落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 1.2142857142857142,
+          "top1_surface": "りりしいひょう序うでこう進スルギじょうたい",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.7619047619047619,
+          "top1_surface": "守卯ぶんをことするタメにひら枯れた浅はかなしゅく瓦解",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.3333333333333333,
+          "top1_surface": "呉ちゃゴチャうるさい親父",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.35714285714285715,
+          "top1_surface": "氏たが、うまクイカ亡かった。",
+          "segmentation": "no-oracle"
+        }
+      ]
+    },
+    {
+      "config": "B",
+      "beam": 128,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "oracle": 0.142857,
+      "cer_mean": 0.740136,
+      "constraint_violations": 0,
+      "ranking_failures": 1,
+      "same_seg_errors": 0,
+      "diff_seg_errors": 1,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.3333333333333333,
+          "top1_surface": "く型選択領域",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.8,
+          "top1_surface": "いる加賀およぐ綺麗な宇美",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 1.25,
+          "top1_surface": "きょう愛菜タニ真野聚落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.8571428571428571,
+          "top1_surface": "りりし意表序うで更新スルギ状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.7142857142857143,
+          "top1_surface": "主うぶんをことするタメに比良かれた浅はかなしゅく瓦解",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": true,
+          "cer": 0.5833333333333334,
+          "top1_surface": "ご茶ゴチャうるさい老爺",
+          "segmentation": "proxy-diff"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.6428571428571429,
+          "top1_surface": "師多賀、上手クイカ亡かった。",
+          "segmentation": "no-oracle"
+        }
+      ]
+    },
+    {
+      "config": "B",
+      "beam": 256,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "oracle": 0.142857,
+      "cer_mean": 0.705318,
+      "constraint_violations": 0,
+      "ranking_failures": 1,
+      "same_seg_errors": 1,
+      "diff_seg_errors": 0,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "区けい選択領域",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.8181818181818182,
+          "top1_surface": "いる加賀およぐ綺れいな宇美",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 1.25,
+          "top1_surface": "きょうあいなタニ真野聚落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.7857142857142857,
+          "top1_surface": "り李し意表序腕昂進スルギ状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.7619047619047619,
+          "top1_surface": "しゅうブンを糊塗するタメに平刈れたあさはかなしゅく瓦解",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": true,
+          "cer": 0.25,
+          "top1_surface": "ごちゃ五ちゃうるさい老爺",
+          "segmentation": "proxy-same"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5714285714285714,
+          "top1_surface": "し多賀、宇摩クイカ亡かった。",
+          "segmentation": "no-oracle"
+        }
+      ]
+    },
+    {
+      "config": "C",
+      "beam": 8,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.142857,
+      "top5": 0.428571,
+      "top10": 0.428571,
+      "oracle": 0.428571,
+      "cer_mean": 0.281308,
+      "constraint_violations": 0,
+      "ranking_failures": 2,
+      "same_seg_errors": 1,
+      "diff_seg_errors": 1,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "矩形選択領域",
+          "segmentation": "hit"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 1,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.2727272727272727,
+          "top1_surface": "イルカが泳ぐ着れいなう見",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 8,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.375,
+          "top1_surface": "京あいな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "りりしい表情で更新する義状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.42857142857142855,
+          "top1_surface": "修文を子とするために開かれた浅はかな種躯が書い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 9,
+          "rank": 3,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.25,
+          "top1_surface": "ごちゃごちゃうるさいオヤジ",
+          "segmentation": "proxy-same"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 3,
+          "rank": 3,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.14285714285714285,
+          "top1_surface": "舌が、うまくいかなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    },
+    {
+      "config": "C",
+      "beam": 16,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.142857,
+      "top5": 0.428571,
+      "top10": 0.428571,
+      "oracle": 0.428571,
+      "cer_mean": 0.281308,
+      "constraint_violations": 0,
+      "ranking_failures": 2,
+      "same_seg_errors": 1,
+      "diff_seg_errors": 1,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "矩形選択領域",
+          "segmentation": "hit"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 1,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.2727272727272727,
+          "top1_surface": "イルカが泳ぐ着れいなう見",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.375,
+          "top1_surface": "京あいな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "りりしい表情で更新する義状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.42857142857142855,
+          "top1_surface": "修文を子とするために開かれた浅はかな種躯が書い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 9,
+          "rank": 3,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.25,
+          "top1_surface": "ごちゃごちゃうるさいオヤジ",
+          "segmentation": "proxy-same"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 4,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.14285714285714285,
+          "top1_surface": "舌が、うまくいかなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    },
+    {
+      "config": "C",
+      "beam": 32,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.142857,
+      "top5": 0.428571,
+      "top10": 0.428571,
+      "oracle": 0.428571,
+      "cer_mean": 0.294913,
+      "constraint_violations": 0,
+      "ranking_failures": 2,
+      "same_seg_errors": 1,
+      "diff_seg_errors": 1,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "矩形選択領域",
+          "segmentation": "hit"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 1,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.2727272727272727,
+          "top1_surface": "イルカが泳ぐ着れいなう見",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.375,
+          "top1_surface": "京あいな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "りりしい表情で更新する義状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5238095238095238,
+          "top1_surface": "秋分を子とするために開かれた朝は夏な竪狗が買い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 9,
+          "rank": 3,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.25,
+          "top1_surface": "ごちゃごちゃうるさいオヤジ",
+          "segmentation": "proxy-same"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 4,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.14285714285714285,
+          "top1_surface": "舌が、うまくいかなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    },
+    {
+      "config": "C",
+      "beam": 64,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.142857,
+      "top5": 0.428571,
+      "top10": 0.428571,
+      "oracle": 0.428571,
+      "cer_mean": 0.294913,
+      "constraint_violations": 0,
+      "ranking_failures": 2,
+      "same_seg_errors": 1,
+      "diff_seg_errors": 1,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "矩形選択領域",
+          "segmentation": "hit"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 1,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.2727272727272727,
+          "top1_surface": "イルカが泳ぐ着れいなう見",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.375,
+          "top1_surface": "京あいな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "りりしい表情で更新する義状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5238095238095238,
+          "top1_surface": "週分を子とするために開かれた朝は夏な竪狗が買い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 3,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.25,
+          "top1_surface": "ごちゃごちゃうるさいオヤジ",
+          "segmentation": "proxy-same"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 4,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.14285714285714285,
+          "top1_surface": "舌が、うまくいかなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    },
+    {
+      "config": "C",
+      "beam": 128,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.142857,
+      "top5": 0.428571,
+      "top10": 0.428571,
+      "oracle": 0.428571,
+      "cer_mean": 0.281308,
+      "constraint_violations": 0,
+      "ranking_failures": 2,
+      "same_seg_errors": 1,
+      "diff_seg_errors": 1,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "矩形選択領域",
+          "segmentation": "hit"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 1,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.2727272727272727,
+          "top1_surface": "イルカが泳ぐ着れいなう見",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.375,
+          "top1_surface": "京あいな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "りりしい表情で更新する義状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.42857142857142855,
+          "top1_surface": "秋分を子とするために開かれた浅はかな種躯が買い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 3,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.25,
+          "top1_surface": "ごちゃごちゃうるさいオヤジ",
+          "segmentation": "proxy-same"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 4,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.14285714285714285,
+          "top1_surface": "舌が、うまくいかなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    },
+    {
+      "config": "C",
+      "beam": 256,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.285714,
+      "top5": 0.571429,
+      "top10": 0.571429,
+      "oracle": 0.571429,
+      "cer_mean": 0.242347,
+      "constraint_violations": 0,
+      "ranking_failures": 2,
+      "same_seg_errors": 1,
+      "diff_seg_errors": 1,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "矩形選択領域",
+          "segmentation": "hit"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "イルカが泳ぐきれいな海",
+          "segmentation": "hit"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.375,
+          "top1_surface": "京あいな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "りりしい表情で更新する義状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.42857142857142855,
+          "top1_surface": "秋分を子とするために開かれた浅はかな種躯が買い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 3,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.25,
+          "top1_surface": "ごちゃごちゃうるさいオヤジ",
+          "segmentation": "proxy-same"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 4,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.14285714285714285,
+          "top1_surface": "舌が、うまくいかなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    },
+    {
+      "config": "C-stock",
+      "beam": 8,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.285714,
+      "top5": 0.428571,
+      "top10": 0.428571,
+      "oracle": 0.428571,
+      "cer_mean": 0.263451,
+      "constraint_violations": 0,
+      "ranking_failures": 1,
+      "same_seg_errors": 0,
+      "diff_seg_errors": 1,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "矩形選択領域",
+          "segmentation": "hit"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 1,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.2727272727272727,
+          "top1_surface": "イルカが泳ぐ着れいなう見",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 8,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "今日会いな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "りりしい表情で更新する義状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.42857142857142855,
+          "top1_surface": "修文を子とするために開かれた浅はかな種躯が書い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 9,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "ごちゃごちゃうるさい親父",
+          "segmentation": "hit"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 3,
+          "rank": 3,
+          "top1_hit": false,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.14285714285714285,
+          "top1_surface": "下が、うまくいかなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    },
+    {
+      "config": "C-stock",
+      "beam": 16,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.285714,
+      "top5": 0.285714,
+      "top10": 0.428571,
+      "oracle": 0.428571,
+      "cer_mean": 0.273655,
+      "constraint_violations": 0,
+      "ranking_failures": 1,
+      "same_seg_errors": 0,
+      "diff_seg_errors": 1,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "矩形選択領域",
+          "segmentation": "hit"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 1,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.2727272727272727,
+          "top1_surface": "イルカが泳ぐ着れいなう見",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "今日会いな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "りりしい表情で更新する義状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.42857142857142855,
+          "top1_surface": "修文を子とするために開かれた浅はかな種躯が書い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 9,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "ごちゃごちゃうるさい親父",
+          "segmentation": "hit"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 9,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.21428571428571427,
+          "top1_surface": "下が、うまく行かなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    },
+    {
+      "config": "C-stock",
+      "beam": 32,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.285714,
+      "top5": 0.285714,
+      "top10": 0.428571,
+      "oracle": 0.428571,
+      "cer_mean": 0.28726,
+      "constraint_violations": 0,
+      "ranking_failures": 1,
+      "same_seg_errors": 0,
+      "diff_seg_errors": 1,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "矩形選択領域",
+          "segmentation": "hit"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 1,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.2727272727272727,
+          "top1_surface": "イルカが泳ぐ着れいなう見",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "今日会いな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "りりしい表情で更新する義状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5238095238095238,
+          "top1_surface": "秋分を子とするために開かれた朝は夏な竪狗が買い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 9,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "ごちゃごちゃうるさい親父",
+          "segmentation": "hit"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 9,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.21428571428571427,
+          "top1_surface": "下が、うまく行かなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    },
+    {
+      "config": "C-stock",
+      "beam": 64,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.285714,
+      "top5": 0.285714,
+      "top10": 0.428571,
+      "oracle": 0.428571,
+      "cer_mean": 0.277056,
+      "constraint_violations": 0,
+      "ranking_failures": 1,
+      "same_seg_errors": 0,
+      "diff_seg_errors": 1,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "矩形選択領域",
+          "segmentation": "hit"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 1,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.2727272727272727,
+          "top1_surface": "イルカが泳ぐ着れいなう見",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "今日会いな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.42857142857142855,
+          "top1_surface": "りりしい表情で更新する儀状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 2,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5238095238095238,
+          "top1_surface": "週分を子とするために開かれた朝は夏な竪狗が買い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "ごちゃごちゃうるさい親父",
+          "segmentation": "hit"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 9,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.21428571428571427,
+          "top1_surface": "下が、うまく行かなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    },
+    {
+      "config": "C-stock",
+      "beam": 128,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.285714,
+      "top5": 0.285714,
+      "top10": 0.428571,
+      "oracle": 0.428571,
+      "cer_mean": 0.263451,
+      "constraint_violations": 0,
+      "ranking_failures": 1,
+      "same_seg_errors": 0,
+      "diff_seg_errors": 1,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "矩形選択領域",
+          "segmentation": "hit"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 1,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.2727272727272727,
+          "top1_surface": "イルカが泳ぐ着れいなう見",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "今日会いな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.42857142857142855,
+          "top1_surface": "りりしい表情で更新する儀状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.42857142857142855,
+          "top1_surface": "秋分を子とするために開かれた浅はかな種躯が買い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "ごちゃごちゃうるさい親父",
+          "segmentation": "hit"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 9,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.21428571428571427,
+          "top1_surface": "下が、うまく行かなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    },
+    {
+      "config": "C-stock",
+      "beam": 256,
+      "sentences": 7,
+      "evaluable": 7,
+      "gold_missing": 0,
+      "top1": 0.428571,
+      "top5": 0.428571,
+      "top10": 0.571429,
+      "oracle": 0.571429,
+      "cer_mean": 0.22449,
+      "constraint_violations": 0,
+      "ranking_failures": 1,
+      "same_seg_errors": 0,
+      "diff_seg_errors": 1,
+      "per_sentence": [
+        {
+          "index": 1,
+          "input": "くけいせんたくりょういき",
+          "gold": [
+            "矩形選択領域"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "矩形選択領域",
+          "segmentation": "hit"
+        },
+        {
+          "index": 2,
+          "input": "いるかがおよぐきれいなうみ",
+          "gold": [
+            "イルカが泳ぐきれいな海",
+            "イルカが泳ぐ綺麗な海"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "イルカが泳ぐ綺麗な海",
+          "segmentation": "hit"
+        },
+        {
+          "index": 3,
+          "input": "きょうあいなたにまのしゅうらく",
+          "gold": [
+            "狭隘な谷間の集落"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.5,
+          "top1_surface": "今日会いな谷間の集落",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 4,
+          "input": "りりしいひょうじょうでこうしんするぎじょうたい",
+          "gold": [
+            "凛々しい表情で行進する儀仗隊"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.42857142857142855,
+          "top1_surface": "りりしい表情で更新する儀状態",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 5,
+          "input": "しゅうぶんをことするためにひらかれたあさはかなしゅくがかい",
+          "gold": [
+            "醜聞を糊塗するために開かれた浅はかな祝賀会"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": null,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": false,
+          "oracle_hit": false,
+          "cer": 0.42857142857142855,
+          "top1_surface": "秋分を子とするために開かれた浅はかな種躯が買い",
+          "segmentation": "no-oracle"
+        },
+        {
+          "index": 6,
+          "input": "ごちゃごちゃうるさいおやじ",
+          "gold": [
+            "ごちゃごちゃうるさい親父",
+            "ごちゃごちゃ五月蝿い親父",
+            "ごちゃごちゃ煩い親父",
+            "ごちゃごちゃ五月蠅い親父"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 1,
+          "top1_hit": true,
+          "top5_hit": true,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.0,
+          "top1_surface": "ごちゃごちゃうるさい親父",
+          "segmentation": "hit"
+        },
+        {
+          "index": 7,
+          "input": "したが、うまくいかなかった。",
+          "gold": [
+            "したが、うまくいかなかった。"
+          ],
+          "status": "ok",
+          "candidate_count": 10,
+          "rank": 9,
+          "top1_hit": false,
+          "top5_hit": false,
+          "top10_hit": true,
+          "oracle_hit": true,
+          "cer": 0.21428571428571427,
+          "top1_surface": "下が、うまく行かなかった。",
+          "segmentation": "proxy-diff"
+        }
+      ]
+    }
+  ]
+}

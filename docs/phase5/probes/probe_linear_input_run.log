@@ -1,0 +1,131 @@
+
+===== INPUT 'いるかがおよぐきれいなうみ' =====
+normalized: 'いるかがおよぐきれいなうみ' (13 codepoints), dicSize=1778692, candidates=10
+  #   surface                         rnn_score   engine_lin     surf_lin     read_lin   eRk   sRk   rRk  status
+  1   イルカが泳ぐ切れいなう味  -19.96801    -0.707019    -0.707019    -2.317043     1     1     1  
+  2   イルカが泳ぐ切れいなう見  -20.36568    -0.778728    -0.778728    -2.410157     2     2     2  
+  3   イルカが泳ぐ切れいなうみ  -20.51179    -1.398536    -1.398536    -2.588793     3     3     3  
+  4   イルカが泳ぐ着れいなう味  -18.77838    -1.707842    -1.707842    -3.425933     4     4     4  
+  5   イルカが泳ぐ着れいなう見  -18.74313    -1.779550    -1.779550    -3.519047     5     5     5  
+  6   イルカが泳ぐきれいなう味  -19.00385    -2.302864    -2.302864    -3.606559     6     6     6  
+  7   イルカが泳ぐ着れいなうみ  -19.18786    -2.399359    -2.399359    -3.697683     7     7     7  
+  8   イルカが泳ぐ着れいな海  -19.63460    -2.485833    -2.485833    -3.861690     8     8     8  
+  9   イルカが泳ぐ来れいな海  -20.59466    -2.785546    -2.785546    -4.171632     9     9    10  
+  10  イルカが泳ぐきれいな海  -19.83714    -3.080856    -3.080856    -4.042315    10    10     9  
+  engine order: イルカが泳ぐ切れいなう味(-0.7070) イルカが泳ぐ切れいなう見(-0.7787) イルカが泳ぐ切れいなうみ(-1.3985) イルカが泳ぐ着れいなう味(-1.7078) イルカが泳ぐ着れいなう見(-1.7796) イルカが泳ぐきれいなう味(-2.3029) イルカが泳ぐ着れいなうみ(-2.3994) イルカが泳ぐ着れいな海(-2.4858) イルカが泳ぐ来れいな海(-2.7855) イルカが泳ぐきれいな海(-3.0809)
+  surface order: イルカが泳ぐ切れいなう味(-0.7070) イルカが泳ぐ切れいなう見(-0.7787) イルカが泳ぐ切れいなうみ(-1.3985) イルカが泳ぐ着れいなう味(-1.7078) イルカが泳ぐ着れいなう見(-1.7796) イルカが泳ぐきれいなう味(-2.3029) イルカが泳ぐ着れいなうみ(-2.3994) イルカが泳ぐ着れいな海(-2.4858) イルカが泳ぐ来れいな海(-2.7855) イルカが泳ぐきれいな海(-3.0809)
+  reading order: イルカが泳ぐ切れいなう味(-2.3170) イルカが泳ぐ切れいなう見(-2.4102) イルカが泳ぐ切れいなうみ(-2.5888) イルカが泳ぐ着れいなう味(-3.4259) イルカが泳ぐ着れいなう見(-3.5190) イルカが泳ぐきれいなう味(-3.6066) イルカが泳ぐ着れいなうみ(-3.6977) イルカが泳ぐ着れいな海(-3.8617) イルカが泳ぐきれいな海(-4.0423) イルカが泳ぐ来れいな海(-4.1716)
+  GOLD 'イルカが泳ぐきれいな海': engineRank=10 surfRank=10 readRank=9  (read=-4.042315, surf=-3.080856, rnn=-19.83714)
+  -- stock (in-process, kana input) top-1 --
+     [0] entryPtrRaw=7422572 surface='いるか' linear(at0)=0.650884 rnn(at1)=-10.089375
+     [1] entryPtrRaw=10786744 surface='が' linear(at0)=-0.078561 rnn(at1)=-1.928970
+     [2] entryPtrRaw=9309392 surface='およぐ' linear(at0)=-0.252392 rnn(at1)=-10.681114
+     [3] entryPtrRaw=11598748 surface='きれいな' linear(at0)=-0.333510 rnn(at1)=-7.652864
+     [4] entryPtrRaw=33467919 surface='うみ' linear(at0)=-0.391536 rnn(at1)=-9.198541
+     EOS entryPtrRaw=-2147483646 linear(at0)=0.270700 rnn(at1)=-2.096720
+     reading-replica of stock path (validation):
+       [0] 'いるか' stock=0.650884 replica=0.650884 diff=0
+       [1] 'が' stock=-0.078561 replica=-0.078561 diff=7.45058e-09
+       [2] 'およぐ' stock=-0.252392 replica=-0.252392 diff=-2.98023e-08
+       [3] 'きれいな' stock=-0.333510 replica=-0.333510 diff=-2.98023e-08
+       [4] 'うみ' stock=-0.391536 replica=-0.391536 diff=0
+       EOS stock=0.270700 replica=0.270700 diff=0
+       reading-replica vs stock: PASS (max |diff|=2.98023e-08)
+     gold ids->raws: 7422612 10786744 9308872 28841306 4366974 28842028 20499478 9460382
+     stock raws     : 7422572 10786744 9309392 11598748 33467919
+     stock kana parse == gold segmentation: NO
+     stock canonical rendering: 'いるかがおよぐきれいなうみ'
+     gold  surface            : 'イルカが泳ぐきれいな海'
+     stock records:
+       id=237704 raw=7422572 surface='いるか' reading='いるか' pos=6 subpos=1 conjType=0 conjForm=0
+       id=3635 raw=10786744 surface='が' reading='が' pos=9 subpos=1 conjType=0 conjForm=0
+       id=28110 raw=9309392 surface='およぐ' reading='およぐ' pos=2 subpos=0 conjType=4 conjForm=2
+       id=104222 raw=11598748 surface='きれいな' reading='きれいな' pos=3 subpos=0 conjType=21 conjForm=3
+       id=22020 raw=33467919 surface='うみ' reading='うみ' pos=6 subpos=1 conjType=0 conjForm=0
+     gold records:
+       id=1250737 raw=7422612 surface='イルカ' reading='いるか' pos=6 subpos=1 conjType=0 conjForm=0
+       id=3635 raw=10786744 surface='が' reading='が' pos=9 subpos=1 conjType=0 conjForm=0
+       id=43450 raw=9308872 surface='泳ぐ' reading='およぐ' pos=2 subpos=0 conjType=4 conjForm=2
+       id=102 raw=28841306 surface='き' reading='き' pos=14 subpos=7 conjType=14 conjForm=8
+       id=57666 raw=4366974 surface='れ' reading='れ' pos=14 subpos=7 conjType=1 conjForm=1
+       id=58 raw=28842028 surface='い' reading='い' pos=14 subpos=7 conjType=1 conjForm=1
+       id=8995 raw=20499478 surface='な' reading='な' pos=14 subpos=5 conjType=18 conjForm=1
+       id=250813 raw=9460382 surface='海' reading='うみ' pos=6 subpos=1 conjType=0 conjForm=0
+
+===== INPUT 'くけいせんたくりょういき' =====
+normalized: 'くけいせんたくりょういき' (12 codepoints), dicSize=1778692, candidates=10
+  #   surface                         rnn_score   engine_lin     surf_lin     read_lin   eRk   sRk   rRk  status
+  1   矩形選択領域              -21.54422     1.520293     1.520293     0.138532     1     1     1  
+  2   く形選択領域              -25.05449     1.094918     1.094918    -0.047909     2     2     2  
+  3   区型選択領域              -22.86507     0.863387     0.863387    -0.681594     3     3     3  
+  4   躯型選択領域              -20.80089    -0.952301    -0.952301    -2.434627     4     4     5  
+  5   躯系選択領域              -20.63527    -1.035840    -1.035840    -2.563181     5     5     6  
+  6   く系選択領域              -20.63527    -1.200848    -1.200848    -2.401172     6     6     4  
+  7   躯型洗濯量行き           -24.48273    -1.589793    -1.589793    -3.047385     7     7     8  
+  8   く型選択領域              -20.80089    -1.690157    -1.690157    -2.853949     8     8     7  
+  9   く型洗濯量行き           -24.48273    -2.355891    -2.355891    -3.466707     9     9    10  
+  10  く系選択料いき           -25.10090    -2.361119    -2.361119    -3.116553    10    10     9  
+  engine order: 矩形選択領域(1.5203) く形選択領域(1.0949) 区型選択領域(0.8634) 躯型選択領域(-0.9523) 躯系選択領域(-1.0358) く系選択領域(-1.2008) 躯型洗濯量行き(-1.5898) く型選択領域(-1.6902) く型洗濯量行き(-2.3559) く系選択料いき(-2.3611)
+  surface order: 矩形選択領域(1.5203) く形選択領域(1.0949) 区型選択領域(0.8634) 躯型選択領域(-0.9523) 躯系選択領域(-1.0358) く系選択領域(-1.2008) 躯型洗濯量行き(-1.5898) く型選択領域(-1.6902) く型洗濯量行き(-2.3559) く系選択料いき(-2.3611)
+  reading order: 矩形選択領域(0.1385) く形選択領域(-0.0479) 区型選択領域(-0.6816) く系選択領域(-2.4012) 躯型選択領域(-2.4346) 躯系選択領域(-2.5632) く型選択領域(-2.8539) 躯型洗濯量行き(-3.0474) く系選択料いき(-3.1166) く型洗濯量行き(-3.4667)
+  GOLD '矩形選択領域': engineRank=1 surfRank=1 readRank=1  (read=0.138532, surf=1.520293, rnn=-21.54422)
+  -- stock (in-process, kana input) top-1 --
+     [0] entryPtrRaw=11875788 surface='くけい' linear(at0)=0.686927 rnn(at1)=-14.575262
+     [1] entryPtrRaw=16359853 surface='せんたく' linear(at0)=-0.517838 rnn(at1)=-19.854860
+     [2] entryPtrRaw=28434566 surface='りょういき' linear(at0)=-0.454319 rnn(at1)=-25.408079
+     EOS entryPtrRaw=-2147483646 linear(at0)=0.322124 rnn(at1)=-3.783625
+     reading-replica of stock path (validation):
+       [0] 'くけい' stock=0.686927 replica=0.686927 diff=0
+       [1] 'せんたく' stock=-0.517838 replica=-0.517838 diff=0
+       [2] 'りょういき' stock=-0.454319 replica=-0.454319 diff=0
+       EOS stock=0.322124 replica=0.322124 diff=0
+       reading-replica vs stock: PASS (max |diff|=0)
+     gold ids->raws: 11875708 16359732 28434446
+     stock raws     : 11875788 16359853 28434566
+     stock kana parse == gold segmentation: NO
+     stock canonical rendering: 'くけいせんたくりょういき'
+     gold  surface            : '矩形選択領域'
+     stock records:
+       id=242175 raw=11875788 surface='くけい' reading='くけい' pos=6 subpos=1 conjType=0 conjForm=0
+       id=60582 raw=16359853 surface='せんたく' reading='せんたく' pos=6 subpos=2 conjType=0 conjForm=0
+       id=135332 raw=28434566 surface='りょういき' reading='りょういき' pos=6 subpos=1 conjType=0 conjForm=0
+     gold records:
+       id=1399447 raw=11875708 surface='矩形' reading='くけい' pos=6 subpos=1 conjType=0 conjForm=0
+       id=1249402 raw=16359732 surface='選択' reading='せんたく' pos=6 subpos=2 conjType=0 conjForm=0
+       id=1321644 raw=28434446 surface='領域' reading='りょういき' pos=6 subpos=1 conjType=0 conjForm=0
+
+===== INPUT 'きょうあいなたにまのしゅうらく' =====
+normalized: 'きょうあいなたにまのしゅうらく' (15 codepoints), dicSize=1778692, candidates=10
+  #   surface                         rnn_score   engine_lin     surf_lin     read_lin   eRk   sRk   rRk  status
+  1   今日会いな谷間の集落  -29.46951     0.067836     0.067836    -0.941919     1     1     1  
+  2   今日開いな谷間の集落  -27.25782    -0.318431    -0.318431    -1.323269     2     2     3  
+  3   京あいな谷間の集落     -25.88496    -0.969871    -0.969871    -1.164740     3     4     2  
+  4   今日開いな他に間の集落  -31.01835    -0.959296    -0.959296    -2.324183     4     3     7  
+  5   京愛な谷間の集落        -27.26144    -1.198018    -1.198018    -1.644250     5     6     4  
+  6   京あいな他に真野集落  -32.47501    -1.185276    -1.185276    -1.875036     6     5     5  
+  7   京あいな他に間の集落  -31.29979    -1.639111    -1.639111    -2.165654     7     7     6  
+  8   京あいなた仁万の集落  -31.94138    -2.286485    -2.286485    -2.502016     8     8     8  
+  9   今日開いな他に真の集落  -31.11713    -3.601230    -3.601230    -4.938073     9     9    10  
+  10  京あいな他に真の集落  -30.74310    -4.279321    -4.279321    -4.779543    10    10     9  
+  engine order: 今日会いな谷間の集落(0.0678) 今日開いな谷間の集落(-0.3184) 今日開いな他に間の集落(-0.9593) 京あいな谷間の集落(-0.9699) 京あいな他に真野集落(-1.1853) 京愛な谷間の集落(-1.1980) 京あいな他に間の集落(-1.6391) 京あいなた仁万の集落(-2.2865) 今日開いな他に真の集落(-3.6012) 京あいな他に真の集落(-4.2793)
+  surface order: 今日会いな谷間の集落(0.0678) 今日開いな谷間の集落(-0.3184) 今日開いな他に間の集落(-0.9593) 京あいな谷間の集落(-0.9699) 京あいな他に真野集落(-1.1853) 京愛な谷間の集落(-1.1980) 京あいな他に間の集落(-1.6391) 京あいなた仁万の集落(-2.2865) 今日開いな他に真の集落(-3.6012) 京あいな他に真の集落(-4.2793)
+  reading order: 今日会いな谷間の集落(-0.9419) 京あいな谷間の集落(-1.1647) 今日開いな谷間の集落(-1.3233) 京愛な谷間の集落(-1.6442) 京あいな他に真野集落(-1.8750) 京あいな他に間の集落(-2.1657) 今日開いな他に間の集落(-2.3242) 京あいなた仁万の集落(-2.5020) 京あいな他に真の集落(-4.7795) 今日開いな他に真の集落(-4.9381)
+  GOLD '狭隘な谷間の集落': NOT among the 10 candidates
+  -- stock (in-process, kana input) top-1 --
+     [0] entryPtrRaw=62473998 surface='きょうあい' linear(at0)=1.113516 rnn(at1)=-18.124559
+     [1] entryPtrRaw=20499418 surface='な' linear(at0)=-0.557513 rnn(at1)=-0.969231
+     [2] entryPtrRaw=17371188 surface='たにま' linear(at0)=-0.511354 rnn(at1)=-19.480333
+     [3] entryPtrRaw=21233238 surface='の' linear(at0)=-0.337003 rnn(at1)=1.491488
+     [4] entryPtrRaw=62689809 surface='しゅうらく' linear(at0)=0.015789 rnn(at1)=-18.632126
+     EOS entryPtrRaw=-2147483646 linear(at0)=0.204501 rnn(at1)=-2.719011
+     reading-replica of stock path (validation):
+       [0] 'きょうあい' stock=1.113516 replica=1.113516 diff=0
+       [1] 'な' stock=-0.557513 replica=-0.557513 diff=0
+       [2] 'たにま' stock=-0.511354 replica=-0.511354 diff=1.19209e-07
+       [3] 'の' stock=-0.337003 replica=-0.337003 diff=0
+       [4] 'しゅうらく' stock=0.015789 replica=0.015789 diff=0
+       EOS stock=0.204501 replica=0.204501 diff=0
+       reading-replica vs stock: PASS (max |diff|=1.19209e-07)
+     gold not in candidate set; cannot compare
+
+probe verdict: GATE-PASS

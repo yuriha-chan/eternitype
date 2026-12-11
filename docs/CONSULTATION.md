@@ -5,25 +5,38 @@ Affected work is annotated as blocked (B) or proceeding (P).
 
 ## Open items
 
-### C-5 [B] Scoring calibration and engine default weights
-Measured (Unit 19, docs/phase5/eval/accuracy.md): RNN-only (design §3 defaults alpha=1
-beta=0) scores Top-1 0.00; stock-like weighting (alpha=0.0176, beta=1.0, gamma=1.0) scores
-Top-1 0.29 (0.43 at beam 256) and is the best measured config. Cause is structural: the
-per-step score is an unnormalized NCE logit (positive values for frequent auxiliaries), so
-summing logits across segmentations with different step counts is not length-comparable —
-the user's observed "scoring is broken" (着れいな preferred over きれいな mid-path).
-Changing engine default weights was reserved to the User (pending since Unit 15);
-per-step normalisation was measured to invert the correct choice and is not proposed.
+### C-5 [B] Conversion scoring cannot rank surface realizations (user requirement m1742)
+User requirement (m1742): "sequence 着れい is not natural Japanese, regardless of
+subsequent morphemes. scoring is broken for some reason." Diagnosis after Units 19/20:
+the engine now GENERATES the gold chain for the problem input (beam diversity fixed that),
+but scores it 6th-10th. Two measured causes, neither fixable by weights:
 
-### C-6 [B] Beam diversity under score ties
-At width 512, one position held only 7 distinct reading segmentations; 512 slots were
-filled by record variants (same reading/surface, different baseform/pos or unkId) that
-score identically. Design §9 forbids merging hypotheses that differ in surface/reading/
-linear history, and §10 dedupes surfaces only at completion — so width is spent before a
-competing segmentation survives (gold きれいな chain reached rank 475 at that position).
-User requirement (m1742): beams must not be saturated by one segmentation. Mechanism
-(per-position exact-surface cap vs per-segmentation cap, K value) is a search-side policy
-decision pending; scoring unchanged by it.
+1. The stock RNN's vocabulary key is (baseform, pos): the surface realization is invisible
+   to the model, so 着/切れ sentence-initial fragments and きれいな/海 are ranked only by
+   lexical-sequence likelihood. Per-step values are unnormalized NCE logits (positive for
+   frequent auxiliaries), and rare words take large negative hits (イルカ -7.77), so the
+   additive sum is dominated by vocabulary frequency rather than conversion suitability.
+2. The linear perceptron scores the CANDIDATE SURFACE text; measured (delegate probe,
+   docs/phase5/INVESTIGATE-linear-input.md) it prefers kana-copy segmentations. Stock
+   itself has the same property: on the KANA input it selects いるか/うみ as kana surfaces
+   (its own linear -0.134 vs -4.042 for the gold sequence). The reading-text variant was
+   tested and FALSIFIED: gold moves only rank 10 -> 9/10 on the problem input and no
+   input's winner changes.
+
+Weight grid at beam 64 on docs/example (13 (alpha,beta) points): no setting ranks the
+problem input's gold first; beta>=0.5 fixes input 1 (矩形) but loses input 6 (親父), and
+alpha=1/beta=0 loses input 1. Max measured Top-1 is 2/7 at alpha=0.0176/beta=1.0
+(current default). Weight choice is therefore not the remedy; a scoring-side mechanism
+(local-quality terms, or a generation-suitability constraint) is a design decision for
+the User. Options and evidence are in the report to the User (docs/phase5/REPORT-scoring.md).
+
+### C-6 [RESOLVED 2026-12-11] Beam diversity under score ties
+Implemented in Unit 20 Stage B (src/decoder/beam_decoder.cpp): per-position survivor
+selection with kSurfaceDiversityCap = 2 and kSegmentationDiversityCap = 8, applied only
+when the incoming pool exceeds the width, followed by a best-first fill pass so the beam
+never shrinks (keeps §17.3 large-width equivalence). Measured effect: the problem input's
+gold is now generated (previously absent), and Top-5/Top-10/oracle rise from
+0.43/0.43/0.43-0.57 to 0.43/0.57/0.71 at beam 64. See C-5 for the residual ranking defect.
 
 ### C-2 [P] Scope of "implement"
 Design defines MVP = Phase 4 (§21) and phases 5–8 beyond. Proceeding in phase order;

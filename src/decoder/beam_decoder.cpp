@@ -24,6 +24,7 @@
 #include <cstdint>
 #include <string>
 #include <string_view>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
@@ -31,6 +32,27 @@ namespace eternitype {
 namespace {
 
 constexpr uint32_t kNone = 0xFFFFFFFFu;
+
+// Unit 20 (IMPLPLAN-20 §2): FNV-1a rollups used ONLY for the diversity caps —
+// never for candidate identity (completion compares real surfaces).
+constexpr uint64_t kFnv64OffsetBasis = 1469598103934665603ull;
+constexpr uint64_t kFnv64Prime = 1099511628211ull;
+
+uint64_t fnvContinue(uint64_t hash, std::string_view bytes) {
+  for (const char ch : bytes) {
+    hash ^= static_cast<unsigned char>(ch);
+    hash *= kFnv64Prime;
+  }
+  return hash;
+}
+
+uint64_t fnvContinueNumber(uint64_t hash, uint64_t value) {
+  for (int shift = 0; shift < 64; shift += 8) {
+    hash ^= (value >> shift) & 0xFFu;
+    hash *= kFnv64Prime;
+  }
+  return hash;
+}
 
 struct Hypothesis {
   ConstraintState state;
@@ -42,34 +64,62 @@ struct Hypothesis {
   float rnn = 0.0f;
   float linear = 0.0f;
   float local = 0.0f;
+  uint64_t surfaceHash = kFnv64OffsetBasis;
+  uint64_t segHash = kFnv64OffsetBasis;
 };
 
-// Min-heap on running total: the root is the WORST hypothesis (lowest
-// total; among equal totals the larger id) and is evicted past the width.
-// The id tie-break makes a bounded cut deterministic: the earlier-inserted
-// hypothesis survives an equal-total pruning tie.
-bool worseFirst(const Hypothesis& a, const Hypothesis& b) {
+// Best-first: higher running total wins; among equal totals the earlier
+// inserted hypothesis (smaller id) wins, matching the pre-Unit-20 cut.
+bool betterFirst(const Hypothesis& a, const Hypothesis& b) {
   if (a.total != b.total) {
     return a.total > b.total;
   }
   return a.id < b.id;
 }
 
-struct BoundedBeam {
-  explicit BoundedBeam(size_t beamWidth) : width(beamWidth) {}
-
-  void push(const Hypothesis& hypothesis) {
-    heap.push_back(hypothesis);
-    std::push_heap(heap.begin(), heap.end(), worseFirst);
-    if (heap.size() > width) {
-      std::pop_heap(heap.begin(), heap.end(), worseFirst);
-      heap.pop_back();
+// Unit 20 (IMPLPLAN-20 §5): survivor selection. The incoming pool for one
+// position is sorted best-first and accepted greedily while both diversity
+// counters stay under their caps, until the beam width is reached. Post-hoc
+// trimming of a bounded cut cannot restore a hypothesis evicted by a
+// saturated family, so the caps act DURING selection.
+std::vector<Hypothesis> selectSurvivors(std::vector<Hypothesis> incoming,
+                                        size_t width) {
+  std::sort(incoming.begin(), incoming.end(), betterFirst);
+  if (incoming.size() <= width) {
+    // Not saturated: every candidate fits, so the caps are moot. This keeps
+    // the §17.3 exhaustive-equivalence gate intact at large widths.
+    return incoming;
+  }
+  std::vector<Hypothesis> survivors;
+  survivors.reserve(width);
+  std::vector<bool> accepted(incoming.size(), false);
+  std::unordered_map<uint64_t, size_t> surfaceCounts;
+  std::unordered_map<uint64_t, size_t> segCounts;
+  for (size_t i = 0; i < incoming.size() && survivors.size() < width; ++i) {
+    const Hypothesis& hyp = incoming[i];
+    size_t& surfaceCount = surfaceCounts[hyp.surfaceHash];
+    if (surfaceCount >= kSurfaceDiversityCap) {
+      continue;
+    }
+    size_t& segCount = segCounts[hyp.segHash];
+    if (segCount >= kSegmentationDiversityCap) {
+      continue;
+    }
+    ++surfaceCount;
+    ++segCount;
+    accepted[i] = true;
+    survivors.push_back(std::move(incoming[i]));
+  }
+  // The caps prioritize diversity among the survivors; they never shrink the
+  // beam. Remaining slots are filled best-first from the capped-out tail.
+  for (size_t i = 0; i < incoming.size() && survivors.size() < width; ++i) {
+    if (!accepted[i]) {
+      survivors.push_back(std::move(incoming[i]));
     }
   }
-
-  std::vector<Hypothesis> heap;
-  size_t width;
-};
+  std::sort(survivors.begin(), survivors.end(), betterFirst);
+  return survivors;
+}
 
 struct SearchResult {
   std::vector<Candidate> top;
@@ -97,11 +147,8 @@ SearchResult runSearch(const Constraint& constraint,
   const float beta = options.linear_weight;
   const float gamma = options.local_weight;
 
-  std::vector<BoundedBeam> beams;
-  beams.reserve(inputLength + 1);
-  for (size_t i = 0; i <= inputLength; ++i) {
-    beams.emplace_back(width);
-  }
+  std::vector<std::vector<Hypothesis>> beams;
+  beams.resize(inputLength + 1);
 
   std::vector<Hypothesis> hyps;
   std::vector<RnnState> states;
@@ -112,28 +159,34 @@ SearchResult runSearch(const Constraint& constraint,
   initial.rnnHandle = 0;
   initial.id = static_cast<uint32_t>(hyps.size());
   hyps.push_back(initial);
-  beams[initial.state.value].push(initial);
+  beams[initial.state.value].push_back(initial);
 
   for (size_t pos = 0; pos < inputLength; ++pos) {
-    if (beams[pos].heap.empty()) {
+    if (beams[pos].empty()) {
       continue;
     }
-    const ConstraintState state = beams[pos].heap.front().state;
+    // Unit 20 (IMPLPLAN-20 §5): truncate and diversify when the position is
+    // complete — every predecessor of `pos` has a smaller index.
+    const std::vector<Hypothesis> survivors =
+        selectSurvivors(std::move(beams[pos]), width);
+    beams[pos].clear();
+    if (survivors.empty()) {
+      continue;
+    }
+    const ConstraintState state = survivors.front().state;
     const std::vector<Transition> transitions = constraint.expand(state);
     if (transitions.empty()) {
       continue;
     }
-    std::vector<Hypothesis> drain = std::move(beams[pos].heap);
-    beams[pos].heap.clear();
     // Unit 12 (§9 batching): one scorer call per position. Survivor state
     // pointers stay valid only until the first states.push_back in the
     // consume loop below, so they are never touched after stepBatch.
     std::vector<const RnnState*> survStates;
-    survStates.reserve(drain.size());
+    survStates.reserve(survivors.size());
     std::vector<BatchRequest> requests;
-    requests.reserve(drain.size() * transitions.size());
-    for (size_t d = 0; d < drain.size(); ++d) {
-      survStates.push_back(&states[drain[d].rnnHandle]);
+    requests.reserve(survivors.size() * transitions.size());
+    for (size_t d = 0; d < survivors.size(); ++d) {
+      survStates.push_back(&states[survivors[d].rnnHandle]);
       for (const Transition& tr : transitions) {
         requests.push_back({static_cast<uint32_t>(d), tr.morpheme});
       }
@@ -141,7 +194,7 @@ SearchResult runSearch(const Constraint& constraint,
     const std::vector<RnnStepResult> results =
         scorer.stepBatch(survStates, requests);
     size_t resultIndex = 0;
-    for (const Hypothesis& hyp : drain) {
+    for (const Hypothesis& hyp : survivors) {
       for (const Transition& tr : transitions) {
         const RnnStepResult& res = results[resultIndex++];
         const float linear = 0.0f;
@@ -162,15 +215,22 @@ SearchResult runSearch(const Constraint& constraint,
         next.local = hyp.local + res.local_score;
         next.parent = hyp.id;
         next.last = tr.morpheme;
+        next.surfaceHash =
+            fnvContinue(hyp.surfaceHash, surfaces.surface(tr.morpheme));
+        next.segHash = fnvContinueNumber(
+            fnvContinueNumber(hyp.segHash, static_cast<uint64_t>(pos)),
+            tr.next_state.value);
         next.id = static_cast<uint32_t>(hyps.size());
         hyps.push_back(next);
-        beams[tr.next_state.value].push(next);
+        beams[tr.next_state.value].push_back(next);
       }
     }
   }
 
   std::vector<Candidate> completed;
-  for (const Hypothesis& hyp : beams[inputLength].heap) {
+  const std::vector<Hypothesis> finalSurvivors =
+      selectSurvivors(std::move(beams[inputLength]), width);
+  for (const Hypothesis& hyp : finalSurvivors) {
     if (!constraint.accepting(hyp.state)) {
       continue;
     }

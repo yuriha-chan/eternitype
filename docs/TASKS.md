@@ -41,6 +41,7 @@ Per-unit cycle records live in `docs/phase*/WALKTHROUGH.md`, not here.
 - [x] Unit 17: engine-layer Phase-A re-rank wiring (§12; β≠0 re-rank via LinearScorer, β=0 skip) — IMPLPLAN-17 + §9a/§9b; RED 27|25|2 exact, GREEN 27/27, ctest 14/14
 - [x] Unit 18: 1-mora unknown S_local surcharge ×kOneMoraUnknownFactor=2.0 (user m1591) — IMPLPLAN-18; RED exact (exits 3/4/1), GREEN one-line localScoreFor change, ctest 14/14
 - [x] Unit 19: A/B/C model comparison harness (§18) — scripts/eval_{gold,common,accuracy,perf}.py + docs/phase5/eval/*; CLI JSON normalized/readings fields; 168 accuracy entries (A 0.00 / C 0.14 / C-stock 0.29 Top-1), 24 perf rows, RSS 541 MB baseline
+- [x] Unit 20: measured defaults (C-stock alpha=0.0176/beta=1.0 via kStockRnnWeight) + per-position beam diversity caps (surface 2, segmentation 8, fill-pass keeps §17.3 exactness) — IMPLPLAN-20; ctest 14/14
 - [ ] Phase B: incremental search-time features (if feasible)
 
 ## Phase 6 — Context (§15)
