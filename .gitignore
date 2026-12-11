@@ -5,3 +5,7 @@ build/
 # Restored from the pinned release tarball + our validated build-system patch;
 # see docs/SETUP.md and docs/patches/.
 third_party/jumanpp/
+
+# python caches
+__pycache__/
+*.pyc

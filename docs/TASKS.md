@@ -40,7 +40,7 @@ Per-unit cycle records live in `docs/phase*/WALKTHROUGH.md`, not here.
 - [x] Unit 16: conversion-quality fixes (user-directed 2026-12-10): EOS-free segment ranking (35e87ef); verb-stem S_local penalty, default 3.0 (dd5ab16); bad-reading record exclusion R1k|R2|R3|F4a|F4b (84,735 records)
 - [x] Unit 17: engine-layer Phase-A re-rank wiring (§12; β≠0 re-rank via LinearScorer, β=0 skip) — IMPLPLAN-17 + §9a/§9b; RED 27|25|2 exact, GREEN 27/27, ctest 14/14
 - [x] Unit 18: 1-mora unknown S_local surcharge ×kOneMoraUnknownFactor=2.0 (user m1591) — IMPLPLAN-18; RED exact (exits 3/4/1), GREEN one-line localScoreFor change, ctest 14/14
-- [ ] Unit 19: A/B/C model comparison harness (§18)
+- [x] Unit 19: A/B/C model comparison harness (§18) — scripts/eval_{gold,common,accuracy,perf}.py + docs/phase5/eval/*; CLI JSON normalized/readings fields; 168 accuracy entries (A 0.00 / C 0.14 / C-stock 0.29 Top-1), 24 perf rows, RSS 541 MB baseline
 - [ ] Phase B: incremental search-time features (if feasible)
 
 ## Phase 6 — Context (§15)

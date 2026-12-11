@@ -5,6 +5,26 @@ Affected work is annotated as blocked (B) or proceeding (P).
 
 ## Open items
 
+### C-5 [B] Scoring calibration and engine default weights
+Measured (Unit 19, docs/phase5/eval/accuracy.md): RNN-only (design §3 defaults alpha=1
+beta=0) scores Top-1 0.00; stock-like weighting (alpha=0.0176, beta=1.0, gamma=1.0) scores
+Top-1 0.29 (0.43 at beam 256) and is the best measured config. Cause is structural: the
+per-step score is an unnormalized NCE logit (positive values for frequent auxiliaries), so
+summing logits across segmentations with different step counts is not length-comparable —
+the user's observed "scoring is broken" (着れいな preferred over きれいな mid-path).
+Changing engine default weights was reserved to the User (pending since Unit 15);
+per-step normalisation was measured to invert the correct choice and is not proposed.
+
+### C-6 [B] Beam diversity under score ties
+At width 512, one position held only 7 distinct reading segmentations; 512 slots were
+filled by record variants (same reading/surface, different baseform/pos or unkId) that
+score identically. Design §9 forbids merging hypotheses that differ in surface/reading/
+linear history, and §10 dedupes surfaces only at completion — so width is spent before a
+competing segmentation survives (gold きれいな chain reached rank 475 at that position).
+User requirement (m1742): beams must not be saturated by one segmentation. Mechanism
+(per-position exact-surface cap vs per-segmentation cap, K value) is a search-side policy
+decision pending; scoring unchanged by it.
+
 ### C-2 [P] Scope of "implement"
 Design defines MVP = Phase 4 (§21) and phases 5–8 beyond. Proceeding in phase order;
 0–4 committed first. No user clarification requested yet — phase order is itself specified.

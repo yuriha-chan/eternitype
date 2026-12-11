@@ -18,6 +18,7 @@
 // comparisons (faithful relay); rankings/surfaces/scores are never pinned.
 #include "eternitype/cli.h"
 #include "eternitype/engine.h"
+#include "eternitype/normalize.h"
 
 #include "catch.hpp"
 
@@ -266,6 +267,16 @@ TEST_CASE("Unit14 case 7: single-shot JSON carries candidates and scores",
   CHECK(countOccurrences(output, "\"surface\":") == cands.size());
   CHECK(countOccurrences(output, "\"score\":") == cands.size());
   CHECK(output.find("\"morphemes\": [") != std::string::npos);
+
+  // Unit 19 (IMPLPLAN-19 §4.2): per-candidate readings arrays plus the
+  // engine's normalized input echo for the harness's constraint check.
+  // The needle is safe unescaped: the input contains no JSON-escapable
+  // characters and normalizes to itself.
+  const std::string normalized = jime::toUtf8(jime::normalize(args.input));
+  CHECK(countOccurrences(output, "\"readings\":") == cands.size());
+  CHECK(countOccurrences(output, "\"normalized\":") == 1u);
+  CHECK(output.find("\"normalized\": \"" + normalized + "\"") !=
+        std::string::npos);
 }
 
 TEST_CASE("Unit14 case 8: stdin plain relays one block per input line",

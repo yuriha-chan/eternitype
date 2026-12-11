@@ -16,6 +16,7 @@
 // conversion loop over an already-loaded engine.
 // BINDING plan: docs/phase4/IMPLPLAN-14-cli.md.
 #include "eternitype/cli.h"
+#include "eternitype/normalize.h"
 
 #include <cerrno>
 #include <cmath>
@@ -119,12 +120,31 @@ void writeJsonMorphemes(std::ostream& out, const ConversionEngine& engine,
   out << ']';
 }
 
+// Unit 19 (IMPLPLAN-19 §4.1): per-morpheme normalized readings for the
+// harness's independent constraint-violation check.
+void writeJsonReadings(std::ostream& out, const ConversionEngine& engine,
+                       const std::string& rawInput,
+                       const Candidate& candidate) {
+  out << '[';
+  for (size_t i = 0; i < candidate.morphemes.size(); ++i) {
+    if (i != 0) {
+      out << ',';
+    }
+    writeJsonString(out, toUtf8(engine.readingOf(rawInput,
+                                                candidate.morphemes[i])));
+  }
+  out << ']';
+}
+
 void writeJsonPretty(std::ostream& out, const ConversionEngine& engine,
                      const std::string& rawInput,
                      const std::vector<Candidate>& candidates) {
   out << "{\n";
   out << "  \"input\": ";
   writeJsonString(out, rawInput);
+  out << ",\n";
+  out << "  \"normalized\": ";
+  writeJsonString(out, toUtf8(normalize(rawInput)));
   out << ",\n";
   out << "  \"candidates\": [";
   if (!candidates.empty()) {
@@ -140,6 +160,9 @@ void writeJsonPretty(std::ostream& out, const ConversionEngine& engine,
       out << ",\n";
       out << "      \"morphemes\": ";
       writeJsonMorphemes(out, engine, rawInput, candidate);
+      out << ",\n";
+      out << "      \"readings\": ";
+      writeJsonReadings(out, engine, rawInput, candidate);
       out << ",\n";
       out << "      \"score\": " << candidate.score << ",\n";
       out << "      \"rnn_score\": " << candidate.rnn_score << ",\n";
@@ -158,6 +181,8 @@ void writeJsonCompact(std::ostream& out, const ConversionEngine& engine,
                       const std::vector<Candidate>& candidates) {
   out << "{\"input\":";
   writeJsonString(out, rawInput);
+  out << ",\"normalized\":";
+  writeJsonString(out, toUtf8(normalize(rawInput)));
   out << ",\"candidates\":[";
   for (size_t i = 0; i < candidates.size(); ++i) {
     if (i != 0) {
@@ -168,6 +193,8 @@ void writeJsonCompact(std::ostream& out, const ConversionEngine& engine,
     writeJsonString(out, candidate.surface);
     out << ",\"morphemes\":";
     writeJsonMorphemes(out, engine, rawInput, candidate);
+    out << ",\"readings\":";
+    writeJsonReadings(out, engine, rawInput, candidate);
     out << ",\"score\":" << candidate.score;
     out << ",\"rnn_score\":" << candidate.rnn_score;
     out << ",\"linear_score\":" << candidate.linear_score;

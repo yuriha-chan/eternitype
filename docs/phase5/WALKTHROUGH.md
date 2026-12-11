@@ -136,3 +136,43 @@ Implementation_Notes.UnknownMora_{RED,GREEN}.
   per the Unit-16 consolidation).
 - Smoke firsthand: ۶۶۶ (no-match) → 1 candidate, 3 synthetic fragments,
   local_score −18.0 = 3×(−3.0×2.0), score −37.2143 = −19.2143 + −18.0.
+
+## Unit 19 — §18 evaluation harness (accuracy + performance) — COMPLETE 2026-12-11
+
+Deliverable scripts (plan: IMPLPLAN-19; §9 amendment record):
+`scripts/eval_gold.py` (gold parser), `scripts/eval_common.py` (shared runner
+over the CLI's stdin JSONL mode), `scripts/eval_accuracy.py`,
+`scripts/eval_perf.py`. Artifacts under docs/phase5/eval/: accuracy.{json,csv,md}
+(schema eternitype.eval.accuracy.v1) and perf.{json,csv,md}
+(eternitype.eval.perf.v1). The harness REPORTS; it never recommends (§8).
+
+- Gold parser (audited): variants derive only from the gold file's own
+  annotations — "X or Y" alternatives and "# surface form selection:" lists;
+  "# vocab" items and ・-tails are never accepted. Gate totals: 7 inputs,
+  7 evaluable, 11 accepted variants (8 data + 3 derived).
+- Constraint-check baseline amendment (§9): the plan compared candidate
+  readings to a "NFKC-normalized input", which Python cannot produce (kata→hira
+  is our pipeline, not NFKC). CLI JSON now emits top-level "normalized"
+  (= toUtf8(normalize(input))) and per-candidate "readings", both modes, always;
+  tests/cli_test.cpp asserts their presence and count. Violations stayed 0 on
+  every one of the 168 entries.
+- Accuracy sweep: 4 configs (A=α1β0, B=α0β1, C=α1β1, C-stock=α0.0176β1) ×
+  beams 8..256 × 7 sentences; nbest 10 plus an oracle pass at nbest 1000.
+  Self-test (wrong-gold temp copy) verified the metric path. All invariants
+  pass (top1≤top5≤top10≤oracle, top10⊆oracle, gold_missing==0).
+- Perf sweep: 24 rows × 7 sentences, warm latency via stdin with warmup 2 and
+  repeats 5; single-shot longest input for process wall / peak RSS / CPU.
+  process_wall 6.9–9.5 s vs warm means 16–2936 ms (load never leaks into the
+  warm span); peak RSS 541 MB baseline, 702–741 MB on the beam-128/256 widen
+  rows; measure_rss.sh independently reproduced 541.5 MB / 7114.7 ms.
+
+Measured §18 results (recorded, not acted upon): A Top-1 0.00 (0.14 at beam
+256), C 0.14, C-stock 0.29 (0.43 at beam 256); oracle 0.43–0.57 for A/C/C-stock.
+B (linear-only) collapses (oracle 0.00–0.14): the perceptron cannot rank OUR
+kana-constrained candidate space even though it ranks stock's lattice well.
+Inputs 3/4/5 are oracle_miss at nearly all settings — the known dictionary
+coverage ceiling, not ranking failures. Input 2's gold appears only at beam 256
+(search pruning; diagnosed in the beam investigation). Perf coverage gap
+recorded: none of the seven inputs is ≤10 cp, so the 50 ms short-sentence
+target is not exercised; at default settings the starved-input widen path puts
+inputs 4/5 over the 200 ms long-sentence target.
